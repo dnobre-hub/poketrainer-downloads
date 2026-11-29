@@ -11,3 +11,5 @@ Este repositório contém a página de apresentação e os downloads. O código-
 Projeto independente, sem afiliação ou endosso das marcas e plataformas mencionadas. Confira as notas da versão antes de instalar.
 
 A página usa o tema atual do hub, em marrom, cobre e dourado. As prévias são demonstrações; o instalador público continua seguindo a release publicada no GitHub.
+
+A apresentação inclui animações de rolagem e um vídeo de demonstração do celular (18 s, H.264, sem áudio). As contas, os valores, a compra e os avisos são fictícios. A cena usada para renderizar o vídeo está em `demo/`; o vídeo está em `assets/demo/phone-showcase.mp4`. Nenhuma demonstração envia comandos a contas reais. A reprodução automática respeita a preferência de movimento reduzido e pausa fora da tela.
