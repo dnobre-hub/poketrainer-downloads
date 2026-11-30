@@ -2,6 +2,15 @@
 
 O nome visual do produto permanece **POKETRAINER V2**. A versão técnica do aplicativo atual é **2.0.0**. Revisões desta página ou da documentação não criam uma nova versão do instalador.
 
+## Página — apresentação como HUD — 2026-11-30
+
+- Composição como uma central de treinador, com moldura de dispositivo e tema cobre.
+- Visor de Pokédex com seleção de Charizard, Eevee, Gengar e Snorlax; ilustrações completas e tipos de cada Pokémon.
+- Menus com ícones vetoriais próprios, botões com relevo e atalhos para os painéis.
+- Prints do PC posicionados depois da abertura, dentro de um visor de jogo.
+- Fonte de títulos Oxanium servida localmente, novas molduras para os módulos e navegação que indica a seção atual.
+- Layout verificado em PC, tablet e celular. Esta revisão muda apenas a página; a versão do aplicativo e os fontes da edição pública continuam em 2.0.0.
+
 ## Repositório e página — 2026-11-30
 
 - Código-fonte da edição pública para PC disponível em `desktop/`, sob licença MIT para o código próprio.
