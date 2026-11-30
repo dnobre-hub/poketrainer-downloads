@@ -2,6 +2,11 @@
 
 O nome visual do produto permanece **POKETRAINER V2**. A versão técnica do aplicativo atual é **2.0.0**. Revisões desta página ou da documentação não criam uma nova versão do instalador.
 
+## Página — títulos com relevo dourado — 2026-11-30
+
+- Títulos com letras arredondadas e encorpadas, degradê do amarelo claro ao dourado e sombra curta.
+- Tipografia aplicada à abertura e aos títulos dos painéis, preservando o layout.
+
 ## Página — letras douradas — 2026-11-30
 
 - Dourado claro restaurado nos destaques de texto, marca e navegação, com o layout atual mantido.
