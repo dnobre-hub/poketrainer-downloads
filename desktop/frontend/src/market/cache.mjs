@@ -1,0 +1,4 @@
+const DB='superpokeidle-market-v1';
+async function database(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('snapshots');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+export async function loadMarket(){const db=await database();try{return await new Promise((resolve,reject)=>{const r=db.transaction('snapshots').objectStore('snapshots').get('public-market');r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error);});}finally{db.close();}}
+export async function saveMarket(snapshot){const db=await database();try{await new Promise((resolve,reject)=>{const t=db.transaction('snapshots','readwrite');t.objectStore('snapshots').put(snapshot,'public-market');t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error);});}finally{db.close();}}

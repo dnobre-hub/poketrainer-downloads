@@ -1,0 +1,18 @@
+
+.main-nav .main-links{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.main-nav .gpm-top-tools{margin-left:auto;display:flex;align-items:center;gap:7px}
+.main-nav .gpm-top-tool{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font:700 12px Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.main-nav .gpm-top-tool:hover{border-color:#db9763;background:var(--soft-orange)}
+.main-nav .gpm-top-tool:disabled{opacity:.45;cursor:wait}
+.gpm-settings-backdrop{position:fixed;inset:0;z-index:9999;background:#000a;display:grid;place-items:center;padding:20px}
+.gpm-settings-panel{width:min(440px,100%);background:#1e1a17;color:#f4f4f4;border:1px solid #47403a;border-radius:14px;box-shadow:0 20px 55px #0009;padding:20px;font:13px Arial,sans-serif}
+.gpm-settings-panel header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+.gpm-settings-panel header small{color:#da9561;font-weight:700}
+.gpm-settings-panel h2{font-size:19px;margin:5px 0 15px}
+.gpm-settings-panel header button{border:0;background:transparent;color:#aaa;cursor:pointer}
+.gpm-settings-row{padding:13px 0;border-top:1px solid #37383a;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gpm-settings-row input{accent-color:#da9561;width:18px;height:18px}
+.gpm-settings-panel p{line-height:1.55;color:#a9a9ae;font-size:12px}
+.gpm-settings-update{width:100%;border:0;border-radius:9px;background:#db9763;color:#141414;font-weight:800;padding:12px;cursor:pointer;margin-top:9px}
+.gm-kick-reward{padding:5px 7px;border-radius:6px;border:1px solid #5eab27;background:#243a20;color:#b3fa8d;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+@media(max-width:870px){.main-nav .gpm-top-tools{gap:4px}.main-nav .gpm-top-tool{padding:0 7px;font-size:11px}}

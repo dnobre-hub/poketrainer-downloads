@@ -1,0 +1,4 @@
+const DB='superpokeidle-hunt-v1';
+function database(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('accounts');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+export async function loadHuntSnapshot(account){const db=await database();try{return await new Promise((resolve,reject)=>{const r=db.transaction('accounts').objectStore('accounts').get(Number(account));r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error)})}finally{db.close()}}
+export async function saveHuntSnapshot(account,snapshot){const db=await database();const copy={...snapshot,pokemons:snapshot.pokemons.map(({sprite,...p})=>p)};try{await new Promise((resolve,reject)=>{const t=db.transaction('accounts','readwrite');t.objectStore('accounts').put(copy,Number(account));t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)})}finally{db.close()}}

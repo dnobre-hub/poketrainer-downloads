@@ -1,0 +1,54 @@
+/* POKETRAINER V6 — limita as abas à faixa horizontal, sem scrollbars. */
+.account-strip {
+  overflow: hidden !important;
+  min-width: 0;
+  overscroll-behavior: none;
+}
+
+.account-list {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+}
+.account-list::-webkit-scrollbar { display: none; }
+
+.sortable-account {
+  position: relative;
+  flex-shrink: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+  transition: box-shadow .18s ease, background-color .2s ease, border-color .2s ease;
+}
+.sortable-account .account-select {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  min-width: 0;
+}
+.sortable-account .account-select:active { cursor: grabbing; }
+.sortable-account.is-dragging {
+  box-shadow: 0 12px 26px #0009, 0 0 0 1px #d27e3d88;
+  opacity: .97;
+  filter: brightness(1.08);
+}
+.sortable-account:not(.is-dragging):hover { border-color: #d27e3d80; }
+.sortable-account .account-grip { flex-shrink: 0; opacity: .5; margin-right: 3px; }
+.sortable-account:hover .account-grip { opacity: .9; color: var(--orange); }
+.sortable-account .account-select span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 150px;
+}
+.sortable-account .account-select small { white-space: nowrap; flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .sortable-account { transition: none !important; }
+}

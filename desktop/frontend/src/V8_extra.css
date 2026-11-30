@@ -1,0 +1,8 @@
+/* POKETRAINER V8 — complementos apenas para o Live Manager. */
+.stream-link-settings { margin: 16px 0; padding: 14px 16px; border: 1px solid rgba(162,148,137,.18); border-radius: 15px; background: rgba(140,123,110,.055); }
+.stream-link-settings > strong { display:block; margin-bottom:4px; font-size:14px; }
+.stream-link-settings > p { margin: 0 0 12px; font-size:12px; opacity:.7; }
+.stream-link-settings form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.stream-link-settings input, .stream-link-settings select { min-width:125px; flex:1 1 135px; border-radius:10px; padding:9px 11px; border:1px solid rgba(162,148,137,.25); background:var(--surface,#372e28); color:inherit; }
+.stream-link-settings button, .refresh-streams-btn { border:none; border-radius:10px; padding:10px 14px; background:#d27e3d; color:#fff; font-weight:600; cursor:pointer; }
+.stream-link-settings button:hover, .refresh-streams-btn:hover { filter:brightness(1.1); }

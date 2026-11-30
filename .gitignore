@@ -1,0 +1,19 @@
+# Only reviewed source files are published. Never include build output or account data.
+**/node_modules/
+**/bin/
+**/obj/
+**/dist/
+**/release*/
+**/Output/
+**/UIProfile/
+**/AccountProfiles/
+**/EBWebView/
+*.user
+*.log
+*.pem
+*.key
+*.pfx
+*.p12
+.env*
+!.env.production
+!*.example

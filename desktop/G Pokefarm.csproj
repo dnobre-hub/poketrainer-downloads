@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>G_Pokefarm</RootNamespace>
+    <AssemblyName>SUPER_POKEIDLE</AssemblyName>
+    <Product>POKETRAINER</Product>
+    <Title>POKETRAINER</Title>
+    <Version>2.0.0</Version>
+    <FileVersion>2.0.0.0</FileVersion>
+    <ApplicationIcon>POKETRAINER.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PublicDistribution>true</PublicDistribution>
+    <DefineConstants>$(DefineConstants);PUBLIC_DISTRIBUTION</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="online-services.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="display\GridGameLayout.js" LogicalName="SUPER_POKEIDLE.GridGameLayout.js" />
+    <EmbeddedResource Include="frontend\src\streamerIdentities.json" LogicalName="SUPER_POKEIDLE.StreamerIdentities.json" />
+    <EmbeddedResource Include="streaming\TwitchBonus.js" LogicalName="SUPER_POKEIDLE.TwitchBonus.js" />
+    <EmbeddedResource Include="streaming\StreamSessionAgent.js" LogicalName="SUPER_POKEIDLE.StreamSessionAgent.js" />
+    <EmbeddedResource Include="streaming\StreamBalanceObserver.js" LogicalName="SUPER_POKEIDLE.StreamBalanceObserver.js" />
+    <EmbeddedResource Include="streaming\TwitchRewards.js" LogicalName="SUPER_POKEIDLE.TwitchRewards.js" />
+    <EmbeddedResource Include="hunt\HuntReader.js" LogicalName="SUPER_POKEIDLE.HuntReader.js" />
+    <EmbeddedResource Include="market\MarketReader.js" LogicalName="SUPER_POKEIDLE.MarketReader.js" />
+    <EmbeddedResource Include="session\PvpReader.js" LogicalName="SUPER_POKEIDLE.PvpReader.js" />
+    <EmbeddedResource Include="session\SessionReader.js" LogicalName="SUPER_POKEIDLE.SessionReader.js" />
+  </ItemGroup>
+  <Target Name="RequirePublicDistribution" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(PublicDistribution)' != 'true'" Text="This repository contains only the public edition. Build with PublicDistribution=true." />
+  </Target>
+  <Target Name="RemoveUnusedWebView2Wpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>

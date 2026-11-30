@@ -1,0 +1,41 @@
+/* Visível somente na conta principal da janela Live Manager. */
+.gp-live-access {
+  position: fixed;
+  z-index: 1200;
+  right: 20px;
+  bottom: 18px;
+  width: min(320px, calc(100vw - 36px));
+  background: #28221e;
+  border: 1px solid #4a413a;
+  border-radius: 13px;
+  box-shadow: 0 13px 42px #000a;
+  color: #f7f2ee;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+.gp-live-access-title {
+  width:100%; display:flex; align-items:center; gap:10px;
+  color:inherit; background: #352e28; border:0; border-bottom:1px solid #483f39;
+  text-align:left; padding:12px 13px; cursor:pointer;
+}
+.gp-live-access.is-closed .gp-live-access-title {border-bottom:0}
+.gp-live-access-icon {width:29px; height:29px; flex:0 0 auto; background:#3f2f22; color:#dc9c6b; border-radius:9px; display:grid; place-items:center}
+.gp-live-access-heading {flex:1; display:flex; flex-direction:column; gap:3px; line-height:1.15}
+.gp-live-access-heading strong {font-size:13px; font-weight:800}
+.gp-live-access-heading small {font-size:10px; color:#cbbfb5}
+.gp-live-access-content {padding:11px 12px 12px}
+.gp-live-access-help {font-size:11px; line-height:1.45; color:#dfd4cb; margin:0 0 10px}
+.gp-live-access-list {display:flex; flex-direction:column; gap:6px}
+.gp-live-access-row {display:flex; gap:9px; align-items:center; background:#352c25; border:1px solid #4b4139; border-radius:8px; padding:9px; cursor:pointer}
+.gp-live-access-row:has(input:checked) {border-color:#795539}
+.gp-live-access-row input {width:17px; height:17px; margin:0; flex:0 0 auto; accent-color:#d8915b; cursor:pointer}
+.gp-live-access-row input:disabled {cursor:wait}
+.gp-live-access-name {flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.gp-live-access-name b {font-size:11px}
+.gp-live-access-name small {font-size:10px; color:#c2b4aa; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+.gp-live-access-state {font-size:10px; font-weight:800; border-radius:5px; padding:4px 6px}
+.gp-live-access-state.allowed {color:#a8f2be; background:#194129}
+.gp-live-access-state.blocked {color:#ded3cb; background:#574c44}
+.gp-live-access-foot {display:flex; align-items:flex-start; gap:7px; margin-top:10px; font-size:10px; line-height:1.4; color:#c4b7ad}
+.gp-live-access-foot svg {flex:none; color:#db9966}
+@media(max-width:700px) {.gp-live-access{right:10px;bottom:10px;width:min(310px,calc(100vw - 20px))}}

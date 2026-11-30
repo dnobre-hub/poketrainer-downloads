@@ -1,0 +1,9 @@
+{
+  "folders": [
+    { "name": "PokeTrainer — edição pública", "path": "desktop" }
+  ],
+  "settings": {
+    "files.exclude": { "**/bin": true, "**/obj": true },
+    "search.exclude": { "**/node_modules": true, "**/dist": true, "release*/**": true }
+  }
+}

@@ -1,0 +1,10 @@
+<Project>
+  <!-- Depois de npm run build, inclui frontend/dist no output e na publicação. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'G Pokefarm' And Exists('$(MSBuildThisFileDirectory)frontend\dist\index.html')">
+    <Content Include="$(MSBuildThisFileDirectory)frontend\dist\**\*">
+      <Link>ui\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

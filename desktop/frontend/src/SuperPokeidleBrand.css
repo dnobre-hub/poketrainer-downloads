@@ -1,0 +1,37 @@
+/* Identidade visual POKETRAINER v1.0.0: somente o topo da interface. */
+.app-titlebar .super-pokeidle-branding {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.app-titlebar .super-brand-ash {
+  width: 54px;
+  height: 42px;
+  max-width: 54px;
+  object-fit: contain;
+  object-position: center;
+  flex: none;
+  border-radius: 0;
+  background: transparent;
+}
+.app-titlebar .super-pokeidle-branding > strong {
+  white-space: nowrap;
+  letter-spacing: .025em;
+  font-weight: 800;
+}
+.app-titlebar .super-pokeidle-branding > .version {
+  white-space: nowrap;
+}
+/* Preferencia visual: nao altera leitura nem armazenamento dos pontos. */
+.super-hide-stream-points .gm-stream-row .gp-tw-points,
+.super-hide-stream-points .gm-stream-row .gm-points {
+  display: none !important;
+}
+@media (max-width: 1000px) {
+  .app-titlebar .super-brand-ash { width: 40px; height: 34px; }
+  .app-titlebar .super-pokeidle-branding { gap: 5px; }
+}
+
+/* Apenas um logotipo no cabeçalho superior; a navegação começa com Início. */
+.main-nav .super-toolbar-identity { display: none !important; }

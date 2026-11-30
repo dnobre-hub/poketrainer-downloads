@@ -6,7 +6,9 @@ Aplicativo gratuito para Windows 10 e 11 de 64 bits. A edição pública não ex
 
 **[Baixar a versão mais recente](https://github.com/dnobre-hub/super-pokeidle-downloads/releases/latest)**
 
-Este repositório contém a página de apresentação e os downloads. O código-fonte completo do aplicativo ainda não é distribuído aqui com uma licença open source.
+Este repositório contém a página, os downloads e o **código-fonte da edição pública para PC**, disponível em [desktop/](desktop/README.md). O código próprio é open source sob a [licença MIT](LICENSE); marcas, personagens, imagens do jogo e dependências mantêm os direitos e licenças de seus titulares. Veja [THIRD_PARTY.md](THIRD_PARTY.md).
+
+Para trabalhar no VS Code, abra [PokeTrainer.code-workspace](PokeTrainer.code-workspace). As instruções de compilação estão no [README da edição pública](desktop/README.md). O [histórico de versões](CHANGELOG.md) registra as releases 1.0.8, 1.0.9 e 2.0.0, além das revisões desta página e dos fontes. A identidade visual permanece **POKETRAINER V2**.
 
 Projeto independente, sem afiliação ou endosso das marcas e plataformas mencionadas. Confira as notas da versão antes de instalar.
 
@@ -17,3 +19,5 @@ A apresentação inclui animações de rolagem e um vídeo de demonstração do 
 O instalador público atual é o **POKETRAINER V2 (2.0.0)**: `POKETRAINER_Setup.exe`, com Pokébola, nova abertura e tema cobre. Não inclui Auto Sniper. O arquivo `SUPER_POKEIDLE_Setup.exe` na release V2 é uma cópia idêntica de compatibilidade com links antigos.
 
 A decoração da página segue um diário de treinador: Charizard na abertura, Eevee e Gengar nas ferramentas, Snorlax no convite de download e uma trilha vetorial original. `journey.css` mantém essa camada visual separada dos controles. As quatro ilustrações transparentes são locais, somam menos de 100 KB e têm créditos em `assets/pokemon/CREDITS.md`. As animações respeitam a preferência por movimento reduzido.
+
+Os prints do PC aparecem um por vez no carrossel de `carousel.js`/`carousel.css`, com transição horizontal, seis seletores, setas, teclado, gesto de arrastar no celular, progresso e pausa. A troca automática para quando o carrossel sai da tela, a aba está oculta, o visitante interage com os controles ou a imagem está ampliada. Com movimento reduzido, a navegação é manual. Sem JavaScript, os seis painéis continuam visíveis como uma galeria.

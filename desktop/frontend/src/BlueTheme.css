@@ -1,0 +1,43 @@
+/* POKETRAINER 1.1: barra de contas vertical e tema azul. */
+:root { accent-color: #d89059; }
+.app { --orange:#d89059; --soft-orange:#453121; --accent:#d89059; }
+.app.light { --soft-orange:#f8ebe1; }
+.home-shell { display:flex; flex:1; min-height:0; min-width:0; overflow:hidden; }
+.home-shell > .workspace { flex:1; min-width:0; min-height:0; }
+.account-rail { width:190px; flex:0 0 190px; display:flex; flex-direction:column; gap:16px; padding:16px 10px; overflow-y:auto; overflow-x:hidden; background:var(--panel); border-right:1px solid var(--line); scrollbar-width:thin; scrollbar-color:#7b563a transparent; }
+.account-rail-heading { display:flex; justify-content:space-between; gap:8px; padding:0 4px; font-size:10px; font-weight:800; letter-spacing:1px; color:#f4e0d1; }
+.account-rail-heading span { color:var(--muted); }
+.account-rail .account-strip { display:flex; flex-direction:column; align-items:stretch; height:auto; min-height:0; gap:9px; padding:0; border:0; background:transparent; overflow:visible!important; flex:none; }
+.account-rail .account-list { flex-direction:column; align-items:stretch; width:100%; max-width:none; gap:8px; overflow:visible!important; flex:none; }
+.account-rail .account-tab { display:flex; width:100%; min-width:0; margin:0; height:58px; border-radius:10px; background:var(--panel2); border:1px solid var(--line); }
+.account-rail .account-tab.active { background:#4f3725; border-color:#dfa477; box-shadow:inset 3px 0 #e0a67a; }
+.account-rail .account-select { position:relative; display:flex; align-items:center; flex:1; min-width:0; flex-wrap:wrap; gap:5px; padding:9px 4px 9px 8px; }
+.account-rail .account-select span { flex:1; max-width:99px; color:var(--text); font-size:12px; }
+.account-rail .account-select small { flex-basis:100%; padding-left:24px; font-size:10px; color:var(--muted); }
+.account-rail .account-close { align-self:center; padding:5px; margin-right:3px; flex:none; }
+.account-rail .add-account { display:flex; justify-content:center; align-items:center; gap:6px; width:100%; min-height:34px; margin:2px 0 0; border:1px dashed #9d653a; border-radius:9px; background:#3f2c1d; color:#faf2ec; font-size:11px; }
+.account-rail .count-label { display:none; }
+.account-rail-tools { border-top:1px solid var(--line); padding-top:14px; }
+.account-rail .hunt-nav.nav-pill { display:flex; width:100%; min-width:0; justify-content:center; gap:10px; min-height:40px; color:white; border-color:#e1ab81; background:linear-gradient(135deg,#d27e3e,#855d3f); box-shadow:0 4px 14px #ae63292b; }
+.account-rail .hunt-nav span { display:inline!important; }
+.account-rail .drop-totals { margin:0; width:100%; max-width:100%; flex-wrap:wrap; white-space:normal; }
+.hunt-dropdown { border:1px solid #b87949; border-radius:14px; box-shadow:0 20px 60px #0009; background:#2c1e14; }
+.hunt-dropdown-title { background:linear-gradient(110deg,#65462f,#412d1e); color:#fff; border-bottom:1px solid #92633f; padding:12px 14px; }
+.hunt-dropdown-title strong { text-shadow:none; }
+.hunt-dropdown-title button { background:#422e1f; border-color:#a97852; color:#fff; border-radius:7px; }
+.hunt-dropdown .hunt-team { background:linear-gradient(155deg,#563c29,#39281b); border:1px solid #a87249; border-radius:11px; box-shadow:none; }
+.hunt-dropdown .hunt-team h2,.hunt-dropdown .hunt-trainer strong,.hunt-dropdown .hunt-selected-heading .hunt-level,.hunt-dropdown .hunt-team .hunt-stat-grid strong { color:#fff; }
+.hunt-dropdown .hunt-team label,.hunt-dropdown .hunt-team .hunt-trainer span,.hunt-dropdown .hunt-team .hunt-stat-grid>span,.hunt-dropdown .hunt-team .hunt-stat-grid small,.hunt-dropdown .hunt-team .hunt-help { color:#efd7c5; }
+.hunt-nav.nav-pill,.hunt-hero-actions .hunt-primary,.hunt-open-game,.hunt-go { color:#fff; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { outline:2px solid #e9c1a2; outline-offset:3px; }
+@media(max-width:1100px) { .account-rail { width:158px; flex-basis:158px; padding:12px 8px; } .account-rail .account-select span { max-width:75px; } }
+@media(prefers-reduced-motion:reduce) { .hunt-dropdown { animation:none; } }
+
+.account-rail .drop-totals { height:auto; padding:8px 5px; gap:5px; border-radius:10px; justify-content:flex-start; }
+.account-rail .drop-totals .drop-totals-scope { display:block; width:100%; }
+.account-rail .drop-totals .drop-totals-clear { margin-left:0; }
+.hunt-dropdown .hunt-simple .hunt-team { background:linear-gradient(155deg,#563c29,#39281b); border-color:#a87249; }
+.hunt-dropdown .hunt-simple .hunt-step { color:white; }
+.hunt-dropdown .hunt-hero-actions .hunt-primary,.hunt-dropdown .hunt-go-button { color:white; }
+
+.hunt-simple .hunt-table-wrap .hunt-best-row { background:#4a3423; }

@@ -1,0 +1,98 @@
+[
+  {
+    "key": "b1",
+    "name": "Poke Ball",
+    "price": 5,
+    "category": "bolas",
+    "container": "#auto-ball-opts",
+    "sprite": "./supplies/b1.png"
+  },
+  {
+    "key": "b2",
+    "name": "Great Ball",
+    "price": 20,
+    "category": "bolas",
+    "container": "#auto-ball-opts",
+    "sprite": "./supplies/b2.png"
+  },
+  {
+    "key": "b3",
+    "name": "Super Ball",
+    "price": 50,
+    "category": "bolas",
+    "container": "#auto-ball-opts",
+    "sprite": "./supplies/b3.png"
+  },
+  {
+    "key": "b4",
+    "name": "Ultra Ball",
+    "price": 130,
+    "category": "bolas",
+    "container": "#auto-ball-opts",
+    "sprite": "./supplies/b4.png"
+  },
+  {
+    "key": "i200",
+    "name": "Small Potion",
+    "price": 50,
+    "category": "potions",
+    "container": "#auto-potion-opts",
+    "sprite": "./supplies/i200.png"
+  },
+  {
+    "key": "i201",
+    "name": "Great Potion",
+    "price": 150,
+    "category": "potions",
+    "container": "#auto-potion-opts",
+    "sprite": "./supplies/i201.png"
+  },
+  {
+    "key": "i202",
+    "name": "Ultra Potion",
+    "price": 400,
+    "category": "potions",
+    "container": "#auto-potion-opts",
+    "sprite": "./supplies/i202.png"
+  },
+  {
+    "key": "i203",
+    "name": "Hyper Potion",
+    "price": 800,
+    "category": "potions",
+    "container": "#auto-potion-opts",
+    "sprite": "./supplies/i203.png"
+  },
+  {
+    "key": "i204",
+    "name": "Ultimate Potion",
+    "price": 1500,
+    "category": "potions",
+    "container": "#auto-potion-opts",
+    "sprite": "./supplies/i204.png"
+  },
+  {
+    "key": "i70070",
+    "name": "Golden Potion",
+    "price": 2500,
+    "category": "potions",
+    "container": "#auto-potion-opts",
+    "sprite": "./supplies/i70070.png"
+  },
+  {
+    "key": "i205",
+    "name": "Revive",
+    "price": 600,
+    "category": "revives",
+    "container": "#auto-revive-opts",
+    "sprite": "./supplies/i205.png"
+  },
+  {
+    "key": "i206",
+    "name": "Max Revive",
+    "price": 2500,
+    "category": "revives",
+    "container": "#auto-revive-opts",
+    "sprite": "./supplies/i206.png"
+  }
+]

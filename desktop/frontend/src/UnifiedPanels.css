@@ -1,0 +1,43 @@
+/* One scrollbar treatment for the hub UI and its portaled panels. */
+html,body,body *{scrollbar-color:#bc8952 #291c21!important;scrollbar-width:thin!important}
+body ::-webkit-scrollbar{width:8px!important;height:8px!important;background:#291c21!important}
+body ::-webkit-scrollbar-thumb{background:#bc8952!important;border:2px solid #291c21!important;border-radius:8px!important}
+body ::-webkit-scrollbar-thumb:hover{background:#e6b76d!important}
+body ::-webkit-scrollbar-corner{background:#291c21!important}
+.functions-menu,.live-dropdown,.gpm-hunt-panel,.sniper-panel,.mkt-panel,.hub-panel,.sp-settings-dialog,.grid-layout-picker{box-sizing:border-box;border-radius:15px!important;box-shadow:none!important;animation:none!important;color-scheme:dark}
+.hub-panel-backdrop.hub-panel-anchored{background:transparent;pointer-events:none;padding:0}
+.hub-panel-anchored>.hub-panel{pointer-events:auto;margin:0;min-height:230px}
+.mkt-panel{max-width:900px}
+.mkt-panel .mkt-layout{grid-template-columns:200px minmax(0,1fr)}
+.mkt-panel .mkt-price-cards strong{font-size:23px}
+.mkt-panel .mkt-header{flex-wrap:wrap}
+.mkt-panel .mkt-tabs{flex-wrap:wrap}
+.functions-trigger{border:1px solid #765039!important;background:linear-gradient(145deg,#38282c,#291d22)!important;border-radius:10px!important;box-shadow:0 2px 0 #140d10!important}
+.functions-trigger:hover,.functions-trigger[aria-expanded=true]{border-color:#d4a05d!important;background:#4c3025!important}
+/* Header removed: retain the workspace height and move metrics below accounts. */
+.app.copper-theme.compact-hub{grid-template-rows:43px minmax(0,1fr)}
+.compact-hub>.main-nav{grid-row:1}
+.compact-hub>.account-rail{grid-row:1/3}
+.compact-hub>.home-shell,.compact-hub>.complete-session{grid-row:2}
+.compact-hub:has(>.hub-update-notice){grid-template-rows:auto 43px minmax(0,1fr)}
+.compact-hub:has(>.hub-update-notice)>.main-nav{grid-row:2}
+.compact-hub:has(>.hub-update-notice)>.account-rail{grid-row:2/4}
+.compact-hub:has(>.hub-update-notice)>.home-shell,.compact-hub:has(>.hub-update-notice)>.complete-session{grid-row:3}
+.account-rail>.rail-metrics{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;padding:10px 6px;margin:0;border:1px solid #604333;border-radius:10px;background:#291c21;flex:none}
+.rail-metrics>span{display:grid;grid-template-columns:13px minmax(0,1fr);gap:3px 5px;align-items:center;font-size:9px;color:#c2a98f}
+.rail-metrics>span b{grid-column:1/-1;text-align:right;font-size:10px;letter-spacing:0;color:#f1d8b3;white-space:nowrap}
+.rail-metrics svg{width:12px;height:12px;color:#d4aa70}
+.grid-metrics{display:flex;align-items:center;gap:7px;font-size:10px;color:#dfc7a4;padding:0 9px;white-space:nowrap}
+.grid-metrics svg{color:#c79c66}
+.functions-menu-items{gap:10px!important;align-items:stretch}
+.functions-menu-items>*{min-width:0!important;max-width:100%;margin:0!important}
+.functions-menu-items>.gpm-root{display:contents!important}
+.functions-menu-items button{box-sizing:border-box!important;margin:0!important;width:100%!important;min-width:0!important;box-shadow:none!important;border-radius:11px!important}
+.functions-menu-items .gpm-top-tool,.functions-menu-items .nav-pill{height:86px!important;padding:10px 7px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important}
+.functions-menu-items button:not(.selected):not(:hover){background:linear-gradient(145deg,#38282c,#291d22)!important;border-color:#60454a!important;color:#faeee0!important}
+.functions-menu-items button:hover,.functions-menu-items button.selected{background:linear-gradient(145deg,#674329,#493021)!important;border-color:#d5a35f!important}
+.functions-menu-items button:focus-visible{outline:2px solid #efc67b;outline-offset:2px}
+.hud-charizard{display:block;object-fit:contain;object-position:center;width:100%;height:140px;background:none!important;border:none!important;border-radius:0!important;clip-path:none!important;image-rendering:auto;margin:4px auto 0;flex:none;filter:drop-shadow(0 5px 5px #0004)}
+.launcher-pokemon-scene>.hud-charizard{height:210px;width:200px;max-width:100%;position:relative;z-index:1;filter:drop-shadow(0 8px 7px #210e2255)}
+
+#hunt-dropdown{border-radius:15px!important;box-shadow:none!important}

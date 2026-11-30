@@ -1,0 +1,41 @@
+.evolution-panel{width:min(1160px,calc(100vw - 140px));height:min(790px,calc(100vh - 40px))}
+.evo-controls{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.evo-controls select,.evo-selectors select,.evo-search{border:1px solid #875f40;border-radius:8px;background:#2d1f15;color:#f8ece3;padding:9px 11px;min-width:0;font-size:11px}
+.evo-controls select{max-width:300px;flex:1}
+.evo-controls button{margin-left:auto}
+.evo-selectors{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px}
+.evo-selectors label{display:grid;gap:7px;font-size:10px;color:#d7af90;min-width:0}
+.evo-selectors select{width:100%}
+.evo-search{display:flex;align-items:center;gap:8px}
+.evo-search input{width:100%;min-width:0;color:#f9ede4;background:transparent;border:0;outline:none;font-size:11px}
+.evo-search-results{display:flex;flex-wrap:wrap;gap:6px;padding:12px;margin-bottom:13px;border:1px solid #785439;border-radius:9px;background:#3a281b}
+.evo-search-results button{font-size:10px;color:#f6e5d8;background:#543b28;border:1px solid #95633d;border-radius:6px;padding:7px 9px}
+.evo-family-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 14px;color:#f9efe7}
+.evo-family-heading b{font-size:16px}.evo-family-heading span{font-size:9px;color:#caa487}
+.evo-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:start}
+.evo-stage{min-width:0;border:1px solid #724f35;border-radius:11px;padding:13px;background:linear-gradient(150deg,#493322,#36261a)}
+.evo-stage.is-selected{border-color:#dea172;box-shadow:inset 0 0 0 1px #d78c5244}
+.evo-stage-number{font-size:8px;letter-spacing:1px;color:#bd997d}
+.evo-portrait{height:100px;display:grid;place-items:center;margin:5px 0;color:#b3815b}
+.evo-portrait img{width:96px;height:96px;object-fit:contain;image-rendering:pixelated}
+.evo-species-name{display:block;width:100%;text-align:center;font-size:13px;font-weight:750;border:0;background:transparent;color:#fbf3ed;padding:4px;cursor:pointer}
+.evo-types{display:flex;justify-content:center;gap:4px;margin:9px 0 14px;flex-wrap:wrap}
+.evo-types span{font-size:8px;background:#6b4b33;border:1px solid #875f40;color:#f4dfce;border-radius:4px;padding:3px 6px}
+.evo-base-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.evo-base-stats>div{padding:7px;background:#2e2016;border:1px solid #61442d;border-radius:6px}
+.evo-base-stats small{display:block;font-size:7px;color:#bc997e}.evo-base-stats b{display:block;font-size:12px;color:#f7e8dc;margin-top:4px}
+.evo-requirement{display:grid;gap:6px;margin-top:12px;border-top:1px solid #735036;padding-top:12px;font-size:10px;line-height:1.5}
+.evo-requirement>b{font-size:10px;color:#f2d9c6}.evo-requirement small{font-size:9px;color:#cca98e}.evo-requirement em{font-style:normal;font-size:9px;color:#e6b894}
+.evo-root{font-size:9px;text-align:center;margin:14px 0 3px;color:#bd987b}
+.evo-warning{font-size:10px;line-height:1.6;border:1px solid #977358;border-radius:7px;padding:9px;background:#483222;color:#f1d7c3}
+.evo-footnote{margin:20px 0 0;font-size:10px}
+.evo-loading{display:grid;justify-items:center;gap:14px;padding:50px 20px;color:#e2ae86}.evo-loading b{font-size:12px}.evo-loading span{font-size:10px;color:#c6a58b}
+.evo-query-form{display:flex;align-items:flex-end;gap:12px;margin-bottom:13px}
+.evo-query-form>label{display:grid;gap:7px;flex:1;min-width:0;font-size:10px;color:#d7af90}
+.evo-query-form .evo-search{min-height:39px}
+.evo-query-form>button{min-height:39px;flex:none}
+.evo-empty{display:grid;justify-items:center;gap:14px;padding:65px 20px;color:#c79269}.evo-empty b{color:#eed0b9;font-size:14px}.evo-empty span{font-size:11px;color:#bf9b7f}
+.account-rail .account-rail-tools .evo-nav{height:43px;min-height:43px;flex-direction:column;gap:3px}
+.account-rail .account-rail-tools .evo-nav>span{display:block!important;font-size:8px;font-weight:800;letter-spacing:1px;color:#ecc8ad}
+.grid-view .main-nav .evo-nav{min-width:29px;padding:3px 7px}
+@media(max-width:850px){.evolution-panel{width:calc(100vw - 32px)}.evo-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.evo-family-heading{align-items:flex-start;flex-direction:column;gap:5px}}

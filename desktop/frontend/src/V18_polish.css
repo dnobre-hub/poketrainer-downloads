@@ -1,0 +1,8 @@
+/* V18 — botão de recarregar sem deslocar o restante da navegação. */
+.gpm-reload-btn{gap:7px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.gpm-reload-btn:hover:not(:disabled){border-color:#dd9f6f;color:#e6b894;background:#da95611b}
+.gpm-reload-btn:disabled{cursor:wait;opacity:.58}
+@keyframes gpm-reload-spin{to{transform:rotate(360deg)}}
+.gpm-spin{animation:gpm-reload-spin 1s linear infinite}
+@media(max-width:760px){.gpm-reload-btn span{display:none}}
+@media(prefers-reduced-motion:reduce){.gpm-spin{animation:none}}

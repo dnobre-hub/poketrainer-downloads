@@ -1,0 +1,209 @@
+[
+  {
+    "id": "rodil",
+    "name": "Rodil",
+    "Twitch": "Rodil",
+    "Kick": "Rodil",
+    "aliases": []
+  },
+  {
+    "id": "tftoddy",
+    "name": "TFToddy",
+    "Twitch": "TFToddy",
+    "Kick": "tftoddy",
+    "aliases": []
+  },
+  {
+    "id": "kennzy",
+    "name": "Kennzy",
+    "Twitch": "Kennzy",
+    "Kick": "Kennzy",
+    "aliases": [
+      "kenny"
+    ]
+  },
+  {
+    "id": "patopapao",
+    "name": "PatoPapao",
+    "Twitch": "PatoPapao",
+    "Kick": "PatoPapao2",
+    "aliases": [
+      "patopapao2"
+    ]
+  },
+  {
+    "id": "matta",
+    "name": "matta",
+    "Twitch": "matta",
+    "Kick": "matta",
+    "aliases": []
+  },
+  {
+    "id": "faturetosl",
+    "name": "FaturetoSL",
+    "Twitch": "FaturetoSL",
+    "Kick": "FaturetoSL",
+    "aliases": []
+  },
+  {
+    "id": "denissnidertv",
+    "name": "DenisSniderTV",
+    "Twitch": "DenisSniderTV",
+    "Kick": "DenisSnider",
+    "aliases": [
+      "denissnider"
+    ]
+  },
+  {
+    "id": "ookina",
+    "name": "ookina",
+    "Twitch": "ookina",
+    "Kick": "ookina8",
+    "aliases": [
+      "ookina8"
+    ]
+  },
+  {
+    "id": "axt",
+    "name": "AxT",
+    "Twitch": "aXtLOL",
+    "Kick": "AxT",
+    "aliases": [
+      "axt",
+      "axtlol"
+    ]
+  },
+  {
+    "id": "clovaobengala",
+    "name": "ClovaoBengala",
+    "Twitch": "ClovaoBengala",
+    "Kick": "clovaobengalalol",
+    "aliases": [
+      "clovaobengalalol"
+    ]
+  },
+  {
+    "id": "biscoitao",
+    "name": "Biscoitao",
+    "Twitch": "Biscoitao",
+    "Kick": "Biscoitao",
+    "aliases": []
+  },
+  {
+    "id": "cogu",
+    "name": "cogu",
+    "Twitch": "cogu",
+    "Kick": "cogu",
+    "aliases": []
+  },
+  {
+    "id": "luccatv",
+    "name": "LuccaTV",
+    "Twitch": "LuccaTV",
+    "Kick": "LuccaTV",
+    "aliases": []
+  },
+  {
+    "id": "techzz",
+    "name": "Techzz",
+    "Twitch": "Techzz",
+    "Kick": "techzz",
+    "aliases": []
+  },
+  {
+    "id": "guaxilol1",
+    "name": "Guaxilol1",
+    "Twitch": "Guaxilol1",
+    "Kick": "Guaxilol1",
+    "aliases": [
+      "guaxioli1"
+    ]
+  },
+  {
+    "id": "dersin2k",
+    "name": "dersin2k",
+    "Twitch": "dersin2k",
+    "Kick": "dersin2k",
+    "aliases": []
+  },
+  {
+    "id": "mecmeno",
+    "name": "mecmeno",
+    "Twitch": "mecmeno",
+    "Kick": "mecmeno",
+    "aliases": [
+      "mecmeco"
+    ]
+  },
+  {
+    "id": "yetz",
+    "name": "yetz",
+    "Twitch": "yeTz",
+    "Kick": "yetz",
+    "aliases": []
+  },
+  {
+    "id": "revolta",
+    "name": "revolta",
+    "Twitch": "revolta",
+    "Kick": "Revolta",
+    "aliases": []
+  },
+  {
+    "id": "daniels",
+    "name": "Daniels",
+    "Twitch": "Daniels",
+    "Kick": "daniels",
+    "aliases": []
+  },
+  {
+    "id": "fnblol",
+    "name": "fnblol",
+    "Twitch": "fnblol9",
+    "Kick": "fnblol",
+    "aliases": [
+      "fnblol9"
+    ]
+  },
+  {
+    "id": "surskity",
+    "name": "Surskity",
+    "Twitch": "Surskity11",
+    "Kick": "surskity",
+    "aliases": [
+      "surskity11",
+      "surskity1"
+    ]
+  },
+  {
+    "id": "yulla",
+    "name": "Yulla",
+    "Twitch": null,
+    "Kick": "Yulla",
+    "aliases": [],
+    "listed": false
+  },
+  {
+    "id": "yoda",
+    "name": "YoDa",
+    "Twitch": null,
+    "Kick": "YoDa",
+    "aliases": []
+  },
+  {
+    "id": "gragolandia",
+    "name": "Gragolandia",
+    "Twitch": "Gragolandia1",
+    "Kick": "gragolandia",
+    "aliases": [
+      "gragolandia1"
+    ]
+  },
+  {
+    "id": "brtt",
+    "name": "brtt",
+    "Twitch": "brtt",
+    "Kick": "brtt",
+    "aliases": []
+  }
+]

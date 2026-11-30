@@ -1,0 +1,12 @@
+{
+  "product": "POKETRAINER",
+  "displayVersion": "V2",
+  "desktopVersion": "2.0.0",
+  "sourceRevision": 1,
+  "publicSourcePath": "desktop",
+  "publishedDesktopVersions": [
+    "2.0.0",
+    "1.0.9",
+    "1.0.8"
+  ]
+}

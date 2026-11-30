@@ -1,0 +1,52 @@
+.app.launcher-window:has(.launcher-v3){padding:18px 24px;min-width:0;width:100%;background:radial-gradient(ellipse at 80% 15%,#753d2929,transparent 65%),#170f12}
+html:has(.launcher-v3),body:has(.launcher-v3),#root:has(.launcher-v3){min-width:0}
+.app.launcher-window .launcher-v3{max-width:940px;width:100%;margin:auto;font-family:'Segoe UI',sans-serif}
+.launcher-v3 .trainer-launcher-brand{gap:10px;padding:0 2px 12px!important;min-height:30px}
+.launcher-v3 .trainer-launcher-brand .launcher-pokeball-icon{width:30px;height:30px}
+.launcher-v3 .trainer-launcher-brand b{font-size:17px;letter-spacing:.5px}
+.launcher-v3 .trainer-launcher-brand>span:last-of-type{font-size:9px;color:#e6bd83;background:#62452c33;border:1px solid #765338;border-radius:6px;padding:4px 7px}
+.launcher-v3 .trainer-launcher-brand>small{font-size:8px;letter-spacing:1.5px;color:#ad8e7f;margin-left:auto}
+.app .launcher-v3 .launcher-features{margin:0}
+.app .launcher-v3 .launcher-feature{display:block;min-height:0;padding:0;overflow:hidden;border:1px solid #99633f;border-radius:16px;background:#2c1c20;box-shadow:inset 0 0 0 1px #ffffff08}
+.launcher-v3 .launcher-preview-stage{display:flex;position:relative;isolation:isolate;height:221px;padding:13px 13px 0;overflow:hidden;gap:0;background:radial-gradient(ellipse at 80% 35%,#b872314d,transparent 68%),linear-gradient(110deg,#52302b,#39232b 65%,#643b25)}
+.launcher-v3 .launcher-preview-window{position:relative;min-width:0;flex:1;border:1px solid #bd895f;border-bottom:0;border-radius:10px 10px 0 0;overflow:hidden;background:#170f12;box-shadow:0 6px 22px #09030955;z-index:1}
+.launcher-v3 .launcher-preview-chrome{height:21px;display:flex;gap:4px;align-items:center;padding:0 8px;background:#39252b;border-bottom:1px solid #694333}
+.launcher-preview-chrome i{width:4px;height:4px;background:#d8926b;border-radius:50%}.launcher-preview-chrome i:nth-child(2){background:#e7bf67}.launcher-preview-chrome i:nth-child(3){background:#85b897}
+.launcher-v3 .launcher-preview-chrome>span{font-size:6px;letter-spacing:.6px;color:#dcc1ad;margin-left:5px}
+.app .launcher-v3 .launcher-feature .launcher-preview-window>img{width:100%;height:calc(100% - 21px);display:block;object-fit:contain;object-position:center;border:0;border-radius:0;background:#170f12;animation:launcher-screen-in .3s ease-out}
+.launcher-v3 .launcher-pokemon-scene{position:relative;display:flex;align-items:flex-end;justify-content:center;width:204px;flex:none;margin-right:-9px;overflow:visible}
+.launcher-v3 .launcher-adventure-pokemon{width:221px;max-width:none;height:230px;position:relative;z-index:1;flex:none;filter:drop-shadow(0 9px 10px #210e225c)}
+.launcher-scene-orbit{position:absolute;width:179px;height:179px;border:1px solid #e7b76c3b;border-radius:50%;top:9px;left:14px;box-shadow:0 0 0 13px #f1ba5910,0 0 0 27px #f1ba5907}
+.launcher-v3 .launcher-scene-label{position:absolute;display:flex;align-items:center;gap:4px;bottom:7px;color:#ffe2a0;font-size:6px;letter-spacing:.7px;z-index:2;white-space:nowrap}
+.launcher-v3 .launcher-preview-count{position:absolute;right:13px;top:9px;font-size:8px;letter-spacing:1.4px;color:#f5cca2;z-index:2}
+.launcher-v3 .launcher-preview-caption{display:flex;align-items:center;gap:19px;padding:13px 16px!important;min-height:66px;border-top:1px solid #b275442e;background:linear-gradient(90deg,#372127,#2a1b20)}
+.launcher-v3 .launcher-preview-caption>div{min-width:150px;flex:none}
+.launcher-v3 .launcher-preview-caption>div>span{font-size:7px;font-weight:800;letter-spacing:1.2px;color:#f4c278}
+.app .launcher-v3 .launcher-preview-caption h3{margin:4px 0 0;font-size:18px;line-height:1.2;color:#ffe5b6;letter-spacing:-.3px}
+.app .launcher-v3 .launcher-preview-caption p{font-size:11px;line-height:1.6;color:#dbc2b1;margin:0;max-width:340px}
+.launcher-v3 .launcher-preview-caption>small{font-size:7px;line-height:1.5;color:#b19586;max-width:66px;margin-left:auto;text-align:right}
+.launcher-v3 .launcher-carousel-controls{display:flex;gap:12px;align-items:center;margin:7px 0 0;min-height:26px}
+.app .launcher-v3 .launcher-progress-bars{display:flex;gap:7px;flex:1;min-width:0;align-items:center}
+.app .launcher-v3 .launcher-progress-bars>button,.app .launcher-v3 .launcher-progress-bars>button.selected{width:auto;height:22px;padding:7px 0;background:transparent;border:0;border-radius:4px;flex:1;cursor:pointer;display:block}
+.launcher-v3 .launcher-progress-track{display:block;overflow:hidden;height:5px;background:#634439;border-radius:10px;border:1px solid #a5754726}
+.launcher-v3 .launcher-progress-fill{display:block;width:100%;height:100%;border-radius:10px;transform-origin:left center;background:linear-gradient(90deg,#d48743,#ffda80);will-change:transform}
+.launcher-v3 .launcher-progress-bars>button.selected .launcher-progress-track{background:#865c3b66;box-shadow:0 0 8px #efb45317}
+.app .launcher-v3 .launcher-carousel-pause{font:9px 'Segoe UI',sans-serif;display:flex;gap:5px;align-items:center;justify-content:center;background:transparent;border:0;color:#d3b699;min-width:60px;padding:4px 0;cursor:pointer}
+.launcher-v3 .launcher-welcome-copy{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 2px 11px;border-bottom:1px solid #68433366}
+.launcher-welcome-copy>div>span{font-size:7px;letter-spacing:1.2px;color:#e7b36c;display:flex;align-items:center;gap:5px;font-weight:700}
+.launcher-v3 .launcher-welcome-copy h2{margin:7px 0 4px;font-size:23px;line-height:1.2;letter-spacing:-.7px;color:#fff0df}
+.launcher-welcome-copy h2 em{font-style:normal;color:#ffc978}
+.launcher-v3 .launcher-welcome-copy p{font-size:10px;line-height:1.6;color:#bea393;margin:0}
+.launcher-profile-note{display:flex;gap:6px;align-items:center;color:#c4a888;font-size:8px;max-width:140px;line-height:1.5;flex:none}
+.launcher-profile-note svg{color:#d7b47b;flex:none}
+.app .launcher-v3 .trainer-launcher-footer{padding:12px 2px 0!important;gap:20px;align-items:center;flex-direction:row}
+.launcher-v3 .trainer-launcher-footer>span{font-size:8px;line-height:1.4;letter-spacing:1.2px;color:#dcae75}
+.launcher-v3 .trainer-launcher-footer small{font-size:8px;letter-spacing:.2px;color:#b39887;margin-top:4px}
+.app .launcher-v3 .trainer-start{padding:13px 18px;min-width:243px;min-height:46px;border-radius:10px;font:900 12px 'Segoe UI',sans-serif;letter-spacing:.7px;box-shadow:0 4px 0 #8e5828,0 8px 18px #0003;background:linear-gradient(#ffe39b,#f3b64e);color:#4b2c19;border:1px solid #ffe6af;margin:0}
+.launcher-v3 .trainer-start:hover{background:linear-gradient(#ffebba,#ffc968);filter:none}
+.launcher-v3 button:focus-visible{outline:2px solid #ffe3a3;outline-offset:3px}
+@keyframes launcher-screen-in{from{opacity:.55}to{opacity:1}}
+@media(max-height:570px){.app.launcher-window:has(.launcher-v3){padding:13px 20px}.launcher-v3 .launcher-preview-stage{height:192px}.launcher-v3 .launcher-adventure-pokemon{height:203px;width:195px}.launcher-v3 .launcher-welcome-copy{padding-top:8px;padding-bottom:8px}.launcher-v3 .launcher-welcome-copy h2{font-size:21px}}
+@media(max-width:760px){.app.launcher-window:has(.launcher-v3){padding-left:17px;padding-right:17px}.launcher-v3 .launcher-pokemon-scene{width:171px}.launcher-v3 .launcher-adventure-pokemon{width:196px;height:212px}.launcher-v3 .launcher-preview-caption{gap:12px;padding:11px 13px!important}.launcher-v3 .launcher-preview-caption>div{min-width:130px}.app .launcher-v3 .launcher-preview-caption h3{font-size:16px}.app .launcher-v3 .launcher-preview-caption p{font-size:10px}.launcher-profile-note{display:none}.launcher-v3 .trainer-launcher-brand>small{font-size:6px}.launcher-v3 .launcher-scene-label{font-size:5px}.launcher-v3 .launcher-welcome-copy h2{font-size:22px}}
+@media(max-width:560px){.launcher-v3 .launcher-pokemon-scene{width:124px}.launcher-v3 .launcher-adventure-pokemon{width:165px;height:190px}.launcher-v3 .launcher-scene-label,.launcher-v3 .launcher-preview-caption>small,.launcher-v3 .trainer-launcher-brand>small{display:none}.launcher-v3 .launcher-preview-caption{align-items:flex-start;flex-direction:column;gap:6px}.launcher-v3 .launcher-preview-stage{height:190px}.launcher-v3 .trainer-launcher-footer>span{display:none}.app .launcher-v3 .trainer-start{width:100%}.launcher-v3 .launcher-welcome-copy h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.app .launcher-v3 .launcher-feature .launcher-preview-window>img{animation:none}.launcher-v3 .launcher-progress-fill{will-change:auto}}

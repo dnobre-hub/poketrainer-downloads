@@ -1,0 +1,97 @@
+.hunt-dropdown{background:#21171b;border-color:#80573c;overflow:hidden;animation:none;transform:none;color-scheme:dark}
+#hunt-dropdown{animation:none;transform:none;scrollbar-color:#bd8952 #291c21}
+#hunt-dropdown *{scrollbar-color:#bd8952 #291c21;scrollbar-width:thin}
+#hunt-dropdown ::-webkit-scrollbar{width:10px;height:10px;background:#291c21}
+#hunt-dropdown ::-webkit-scrollbar-thumb{background:#bd8952;border:2px solid #291c21;border-radius:8px}
+#hunt-dropdown ::-webkit-scrollbar-thumb:hover{background:#e6b76d}
+#hunt-dropdown ::-webkit-scrollbar-corner{background:#291c21}
+.hunt-dropdown .hunt-v2{position:relative;flex:1;min-height:0;padding:0;overflow:hidden;background:#1c1317;color:#faeee0}
+#hunt-dropdown>.hunt-v2{padding:0;flex:1 1 0;height:0;min-height:0}
+#hunt-dropdown .hunt-v2 .hunt-layout{grid-template-rows:minmax(0,1fr);align-items:stretch}
+#hunt-dropdown .hunt-v2 .hunt-team{align-self:stretch;height:auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable}
+#hunt-dropdown .hunt-v2 .hunt-pokemon-list{max-height:none;overflow:visible;display:flex;flex-direction:column;flex:none;padding:0;scrollbar-gutter:auto}
+#hunt-dropdown .hunt-v2 .hunt-pokemon-list button{height:auto;flex:none;min-height:46px}
+#hunt-dropdown .hunt-v2 .hunt-results{overscroll-behavior-y:contain;scrollbar-gutter:stable}
+.hunt-dropdown .hunt-v2 .hunt-layout{display:grid;grid-template-columns:clamp(260px,27%,345px) minmax(0,1fr);height:100%;min-height:0;gap:0;margin:0;overflow:hidden}
+.hunt-dropdown .hunt-v2 .hunt-team{height:100%;max-height:none;min-height:0;overflow:auto;position:static;background:#2c1e22;border:0;border-right:1px solid #654437;border-radius:0;padding:20px 17px;box-sizing:border-box;scrollbar-width:thin}
+.hunt-v2 .hunt-team h2{font-size:18px;color:#ffcf85;margin:0 0 16px}
+.hunt-v2 .hunt-team label{font-size:12px;color:#d4bfb2}
+.hunt-v2 .hunt-team select,.hunt-v2 .hunt-team input{font-size:12px;padding:11px;border-radius:8px;background:#20161a;border-color:#6e4d3a;color:#faeee0}
+#hunt-dropdown .hunt-v2 .hunt-team select,#hunt-dropdown .hunt-v2 .hunt-team>input{height:40px;min-height:40px;line-height:18px;padding:8px 10px}
+.hunt-v2 .hunt-trainer{padding:12px 0}.hunt-v2 .hunt-trainer strong{font-size:16px}.hunt-v2 .hunt-trainer span{font-size:11px;margin-top:6px;color:#d4bfb2}
+.hunt-v2 .hunt-results{display:block;min-height:0;overflow:auto;padding:20px 22px;background:#1c1317;scrollbar-width:thin}
+.hunt-dropdown .hunt-v2 .hunt-hero h1{display:block;font-size:25px}
+.hunt-v2 .hunt-hero{align-items:center;margin-bottom:14px}.hunt-v2 .hunt-hero h1{font-size:25px;color:#faeee0;letter-spacing:-.5px}.hunt-v2 .hunt-hero p{font-size:12px;line-height:1.6;color:#bea6a0}
+.hunt-v2 .hunt-note{font-size:10px;line-height:1.7;padding:10px;border-radius:8px;border-color:#624437;background:#2c2022;color:#d4bfb2}
+.hunt-v2 .hunt-selected-card{width:100%;flex-direction:column;text-align:center;padding:16px 10px;background:#21161b;border:1px solid #76513c;border-radius:14px;gap:12px;margin:14px 0}
+.hunt-v2 .hunt-selected-card>span{display:flex;align-items:center;flex-direction:column;gap:6px;min-width:0}
+.hunt-v2 .hunt-selected-card>span>b{font-size:21px;line-height:1.3;color:#ffe0ac;white-space:normal}
+.hunt-v2 .hunt-selected-card small{font-size:12px;color:#cfb7a8}.hunt-v2 .hunt-selected-card small strong{font-size:16px;color:#f6c774}
+.hunt-v2 .hunt-pokemon-portrait{width:156px;height:156px;min-width:156px;border-radius:50%;background:radial-gradient(circle,#8f603839,#302024 70%);border:1px solid #654437;display:grid;place-items:center}
+.hunt-v2 .hunt-pokemon-portrait img{width:148px;height:148px;max-width:none;max-height:none;object-fit:contain;image-rendering:pixelated}
+.hunt-v2 .hunt-mini-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 18px}
+.hunt-v2 .hunt-mini-stats>div{padding:10px 5px;border:1px solid #614338;background:#24191d;border-radius:8px}.hunt-v2 .hunt-mini-stats b{font-size:14px;color:#faeee0}.hunt-v2 .hunt-mini-stats small{font-size:9px;color:#c4a797}
+.hunt-v2 .hunt-pokemon-list{max-height:190px;overflow:auto;display:grid;grid-template-columns:1fr;gap:5px;margin-top:8px}
+.hunt-v2 .hunt-pokemon-list button{justify-content:flex-start;gap:8px;min-height:44px;padding:4px 8px;font-size:12px;background:#24191d;border:1px solid #513a32}.hunt-v2 .hunt-pokemon-list button.selected{background:#513522;border-color:#d49c58}
+.hunt-v2 .hunt-pokemon-list img{width:36px;height:36px;object-fit:contain;image-rendering:pixelated}
+.hunt-v2 .hunt-pokemon-list .hunt-compact-name{font-size:12px;white-space:normal;text-align:left}
+.hunt-v2 .hunt-map-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.hunt-v2 .hunt-map-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 11px;min-width:80px;border:1px solid #624437;border-radius:9px;background:#302127;color:#f3dec3;font-size:12px;font-weight:800}
+.hunt-v2 .hunt-map-tabs button.selected{background:#694228;border-color:#e2b16b;color:#ffe8bc}.hunt-v2 .hunt-map-tabs button small{display:block!important;font-size:10px;font-weight:500;color:#c9ae98}
+.hunt-v2 .hunt-goals{gap:7px;flex-wrap:wrap}.hunt-v2 .hunt-goals button{font-size:11px;padding:9px 11px;border-radius:7px}.hunt-v2 .hunt-goals label{font-size:10px}
+.hunt-v2 .hunt-best{border:1px solid #9e733f;border-radius:12px;background:linear-gradient(110deg,#483122,#2a211b);padding:17px;gap:12px;margin:14px 0}
+.hunt-v2 .hunt-best b{font-size:18px;color:#ffdc9b}.hunt-v2 .hunt-best p strong{font-size:23px;color:#a6e6b5}.hunt-v2 .hunt-best small{font-size:11px;line-height:1.5}.hunt-v2 .hunt-best p{font-size:12px;line-height:1.8}
+.hunt-v2 .hunt-table-wrap table{min-width:790px}.hunt-v2 .hunt-table-wrap th{font-size:10px;padding:12px 10px;color:#dbc3b1;background:#2c1e22}.hunt-v2 .hunt-table-wrap td{padding:13px 10px;font-size:13px;color:#ead9cd;border-color:#4b3330}.hunt-v2 .hunt-table-wrap td small{font-size:10px;line-height:1.5}
+.hunt-v2 .hunt-row-title img{width:56px;height:56px}.hunt-v2 .hunt-row-title b{font-size:14px;color:#ffe4bc}.hunt-v2 .hunt-table-wrap .hunt-xp-value{font-size:17px;padding:7px 9px}.hunt-v2 .hunt-table-wrap .hunt-gold-value{font-size:14px}.hunt-v2 .hunt-risk{font-size:12px}.hunt-v2 .hunt-go-button{padding:9px 11px;font-size:11px}
+.hunt-v2 .hunt-xp-bonuses{margin:14px 0;font-size:11px}.hunt-v2 .hunt-xp-totals em{font-size:14px}.hunt-v2 .hunt-xp-parts{max-height:105px;overflow:auto}.hunt-v2 .hunt-live-measurement{margin:12px 0;padding:12px;gap:8px;font-size:12px}
+.hunt-bonus-details{margin-top:9px}.hunt-bonus-details summary{font-size:10px;color:#d4ae81;cursor:pointer}.hunt-bonus-details>small{display:block;margin-top:8px;line-height:1.6}
+.hunt-collection-compare{padding:12px;background:#24191b;border:1px solid #76513c;border-radius:10px;margin:8px 0 14px}
+.hunt-find-xp{width:100%;border:1px solid #d5a264;background:#694228;color:#ffe5b4;border-radius:8px;padding:11px 7px;font-size:11px;font-weight:800;cursor:pointer}.hunt-find-xp:disabled{opacity:.5;cursor:default}
+.hunt-cancel-compare{border:0;background:transparent;color:#e0bfa5;margin-top:8px;font-size:10px;cursor:pointer}
+.hunt-collection-result{display:flex;flex-direction:column;gap:8px;padding-top:12px}.hunt-collection-result>b{font-size:17px;color:#ffdb9e}.hunt-collection-result>span{font-size:12px;line-height:1.6;color:#bce7be}.hunt-collection-result>small{font-size:9px;line-height:1.7;color:#c4a797}.hunt-collection-result button{background:#34241d;color:#ffda9c;border:1px solid #a87b4d;border-radius:6px;padding:8px;font-size:11px;cursor:pointer}
+.hunt-comparison-warning{padding:13px;background:#493021;border:1px solid #a47b45;border-radius:9px;margin:12px 0;color:#ffe2ac}.hunt-comparison-warning b{font-size:13px}.hunt-comparison-warning p{font-size:11px;line-height:1.7;margin:7px 0}.hunt-comparison-warning button{background:#694228;border:1px solid #d5a264;color:#ffe5b4;border-radius:6px;padding:8px;font-size:11px;cursor:pointer}
+.hunt-tour{position:absolute;right:25px;top:72px;z-index:4;width:min(340px,calc(100% - 36px));padding:18px;background:#462d22;border:1px solid #e6b86f;border-radius:13px;box-shadow:0 12px 35px #000a;animation:hunt-tour-arrive .25s ease-out;color:#fff0db}
+.hunt-tour>span{font-size:9px;color:#e8b76f;letter-spacing:1px}.hunt-tour h3{font-size:16px;margin:10px 0}.hunt-tour p{font-size:12px;line-height:1.75;color:#e5ccba;margin:0 0 15px}.hunt-tour footer{display:flex;justify-content:space-between;gap:12px}.hunt-tour button{background:transparent;border:0;color:#d9bc9f;font-size:11px;padding:8px;cursor:pointer}.hunt-tour button.hunt-tour-next{background:#efbd6a;border-radius:7px;color:#48271a;font-weight:800}
+.hunt-tour-highlight{outline:2px solid #efbd6a!important;outline-offset:-3px}
+#hunt-dropdown .hunt-tour{right:auto;bottom:auto;margin:0;box-sizing:border-box;overflow:auto;animation:none;transform:none;z-index:8;scrollbar-gutter:stable}
+.hunt-tour[data-placement=right]{border-left:4px solid #efbd6a}.hunt-tour[data-placement=left]{border-right:4px solid #efbd6a}.hunt-tour[data-placement=top]{border-bottom:4px solid #efbd6a}.hunt-tour[data-placement=bottom]{border-top:4px solid #efbd6a}
+.hunt-help-trigger{border:1px solid #a77d4c;background:#39251c;color:#ffe1ab;border-radius:8px;padding:9px 12px;font:650 12px 'Segoe UI',sans-serif;white-space:nowrap;cursor:pointer}
+.hunt-help-trigger:hover{background:#604026}.hunt-help-trigger:focus-visible{outline:2px solid #efbd6a;outline-offset:3px}
+#hunt-dropdown .hunt-v2 .hunt-row-title{gap:15px;align-items:center}
+#hunt-dropdown .hunt-v2 .hunt-row-title img{width:104px;height:104px;min-width:104px;object-fit:contain;image-rendering:pixelated}
+#hunt-dropdown .hunt-v2 .hunt-row-title b{font-size:14px;line-height:1.5}
+#hunt-dropdown .hunt-v2 .hunt-target-level{font-size:11px;color:#e1c8ac;line-height:1.7;margin-top:6px;white-space:normal}
+#hunt-dropdown .hunt-v2 .hunt-target-level strong{font-size:12px;color:#ffe1ae}
+#hunt-dropdown .hunt-v2 .hunt-effectiveness{display:inline-block;margin-top:5px;font-size:10px;line-height:1.5;color:#efd2a7;background:#493021;border:1px solid #805c3b;padding:4px 8px;border-radius:6px}
+#hunt-dropdown .hunt-v2 .hunt-table-wrap td>small{font-size:11px;line-height:1.6;color:#d9bea1;margin-top:7px}
+#hunt-dropdown .hunt-v2 .hunt-xp-value{font-size:14px;line-height:1.4;padding:4px 6px}
+#hunt-dropdown .hunt-v2 .hunt-table-wrap td:nth-child(4),#hunt-dropdown .hunt-v2 .hunt-table-wrap td:nth-child(5){font-size:13px}
+#hunt-dropdown .hunt-v2 .hunt-gold-value{font-size:13px}
+#hunt-dropdown .hunt-v2 .hunt-risk{font-size:11px;padding:4px 6px}
+#hunt-dropdown .hunt-v2 .hunt-row-detail summary{font-size:10px;margin-top:7px}
+#hunt-dropdown .hunt-v2 .hunt-row-detail p,#hunt-dropdown .hunt-v2 .hunt-row-detail div{font-size:12px;line-height:1.7}
+#hunt-dropdown .hunt-v2 .hunt-table-wrap table{min-width:940px}
+#hunt-dropdown .hunt-v2 .hunt-best{display:flex;align-items:center;gap:10px;min-height:0;padding:7px 11px;margin:9px 0;border-radius:8px}
+#hunt-dropdown .hunt-v2 .hunt-best .hunt-crown{font-size:15px;line-height:1;flex:none}
+#hunt-dropdown .hunt-v2 .hunt-best-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+#hunt-dropdown .hunt-v2 .hunt-best-copy b{font-size:13px;line-height:1.3}
+#hunt-dropdown .hunt-v2 .hunt-best small{font-size:10px;line-height:1.3}
+#hunt-dropdown .hunt-v2 .hunt-best-rates{display:flex;flex:none;flex-direction:column;gap:3px;text-align:right}
+#hunt-dropdown .hunt-v2 .hunt-best-rates strong{color:#a6e6b5;font-size:14px;line-height:1.3}
+#hunt-dropdown .hunt-v2 .hunt-best .hunt-go-button{padding:6px 9px;font-size:10px;margin-left:8px}
+#hunt-dropdown .hunt-v2 .hunt-live-measurement{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:7px 10px;margin:8px 0;font-size:10px}
+#hunt-dropdown .hunt-v2 .hunt-live-measurement>b{grid-column:1;grid-row:1;font-size:11px}
+#hunt-dropdown .hunt-v2 .hunt-live-measurement>strong{grid-column:2;grid-row:1;font-size:11px}
+#hunt-dropdown .hunt-v2 .hunt-live-measurement>span{grid-column:1;grid-row:2;line-height:1.5}
+.hunt-live-info{grid-column:2;grid-row:2;max-width:220px;font-size:9px;color:#b1c5b6}.hunt-live-info summary{cursor:pointer;text-align:right}.hunt-live-info p{font-size:10px;line-height:1.6}
+#hunt-dropdown .hunt-v2 .hunt-xp-bonuses{padding:8px 10px;margin:8px 0;font-size:10px}
+#hunt-dropdown .hunt-v2 .hunt-xp-totals{margin:6px 0;gap:8px}
+#hunt-dropdown .hunt-v2 .hunt-xp-totals strong{padding:6px 8px;font-size:10px;gap:8px}
+#hunt-dropdown .hunt-v2 .hunt-bonus-details{margin-top:5px}
+.hunt-results-count{font-size:10px;color:#bea78e;margin:7px 0}
+@media(max-width:950px){#hunt-dropdown .hunt-v2 .hunt-best small{font-size:9px}#hunt-dropdown .hunt-v2 .hunt-best-rates strong{font-size:12px}#hunt-dropdown .hunt-v2 .hunt-live-measurement{grid-template-columns:1fr}#hunt-dropdown .hunt-v2 .hunt-live-measurement>strong{grid-column:1;grid-row:2}#hunt-dropdown .hunt-v2 .hunt-live-measurement>span{grid-row:3}.hunt-live-info{grid-column:1;grid-row:4}.hunt-live-info summary{text-align:left}}
+@keyframes hunt-tour-arrive{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.hunt-tour{animation:none}}
+@media(max-width:950px){.hunt-dropdown .hunt-v2 .hunt-layout{grid-template-columns:250px minmax(0,1fr)}.hunt-v2 .hunt-results{padding:16px 12px}.hunt-v2 .hunt-hero{align-items:flex-start;flex-direction:column}.hunt-v2 .hunt-map-tabs button{min-width:78px;font-size:13px;padding:10px}.hunt-v2 .hunt-selected-card>span>b{font-size:18px}}
+@media(max-width:650px){.hunt-dropdown .hunt-v2{overflow:auto}.hunt-dropdown .hunt-v2 .hunt-layout{height:auto;grid-template-columns:1fr;overflow:visible}.hunt-dropdown .hunt-v2 .hunt-team{height:auto;overflow:visible;border-right:0}.hunt-v2 .hunt-results{overflow:visible}.hunt-tour{position:sticky;top:8px;margin:12px auto}.hunt-v2 .hunt-pokemon-list{max-height:150px}}
+@media(max-width:650px){#hunt-dropdown>.hunt-v2{height:auto;overflow:auto;flex:1 1 auto}#hunt-dropdown .hunt-v2 .hunt-layout{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto;overflow:visible}#hunt-dropdown .hunt-v2 .hunt-team{height:auto;overflow:visible}#hunt-dropdown .hunt-v2 .hunt-results{overflow:visible}}
