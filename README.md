@@ -15,3 +15,5 @@ A página usa o tema atual do hub, em marrom, cobre e dourado. As prévias são 
 A apresentação inclui animações de rolagem e um vídeo de demonstração do celular (18 s, H.264, sem áudio). As contas, os valores, a compra e os avisos são fictícios. A cena usada para renderizar o vídeo está em `demo/`; o vídeo está em `assets/demo/phone-showcase.mp4`. Nenhuma demonstração envia comandos a contas reais. A reprodução automática respeita a preferência de movimento reduzido e pausa fora da tela.
 
 O instalador público atual é o **POKETRAINER V2 (2.0.0)**: `POKETRAINER_Setup.exe`, com Pokébola, nova abertura e tema cobre. Não inclui Auto Sniper. O arquivo `SUPER_POKEIDLE_Setup.exe` na release V2 é uma cópia idêntica de compatibilidade com links antigos.
+
+A decoração da página segue um diário de treinador: Charizard na abertura, Eevee e Gengar nas ferramentas, Snorlax no convite de download e uma trilha vetorial original. `journey.css` mantém essa camada visual separada dos controles. As quatro ilustrações transparentes são locais, somam menos de 100 KB e têm créditos em `assets/pokemon/CREDITS.md`. As animações respeitam a preferência por movimento reduzido.
