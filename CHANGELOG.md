@@ -2,6 +2,14 @@
 
 O nome visual do produto permanece **POKETRAINER V2**. A versão técnica do aplicativo atual é **2.0.0**. Revisões desta página ou da documentação não criam uma nova versão do instalador.
 
+## Página — refinamento visual — 2026-11-30
+
+- Molduras e faixas decorativas simplificadas, com mais contraste entre o fundo e os painéis.
+- Títulos em fonte do sistema, textos maiores e botões mais suaves.
+- Visor de Pokémon com fundo quente e seleção pelos nomes dos personagens.
+- Detalhes coloridos nos módulos, preservando carrossel, navegação e demonstração do celular.
+- Revisão apenas da página: aplicativo mantido em POKETRAINER V2 / 2.0.0.
+
 ## Página — apresentação como HUD — 2026-11-30
 
 - Composição como uma central de treinador, com moldura de dispositivo e tema cobre.
