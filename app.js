@@ -4,7 +4,7 @@ fetch('https://github.com/dnobre-hub/super-pokeidle-downloads/releases/latest/do
   .then(response => { if (!response.ok) throw new Error('Manifest unavailable'); return response.json() })
   .then(manifest => {
     if (!/^\d+\.\d+\.\d+$/.test(manifest.version)) return;
-    document.querySelectorAll('[data-version]').forEach(element => { element.textContent = `V${manifest.version}` });
+    document.querySelectorAll('[data-version]').forEach(element => { element.textContent = manifest.version.startsWith('2.')?'V2':`V${manifest.version}` });
   })
   .catch(() => { /* The page and download remain available without the manifest. */ });
 
