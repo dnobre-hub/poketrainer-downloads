@@ -33,11 +33,22 @@ if (panelGallery) {
     button.setAttribute('aria-controls', 'pc-panels');
     const number = document.createElement('span');
     number.textContent = String(index + 1).padStart(2, '0');
-    button.append(number, document.createTextNode(title));
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('class', 'hud-icon'); icon.setAttribute('viewBox', '0 0 24 24'); icon.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#hud-' + ['ball','map','screen','bag','grid','code'][index]);
+    icon.append(use);
+    button.append(number, icon, document.createTextNode(title));
     button.addEventListener('click', () => show(index, true));
     tabs.append(button);
   });
-  carousel.append(viewport, controls, tabs);
+  const peeks = ['before','after'].map(side => {
+    const peek = document.createElement('div'); peek.className = `panel-peek peek-${side}`;
+    peek.setAttribute('aria-hidden', 'true'); peek.inert = true;
+    peek.innerHTML = '<img alt=""><strong></strong>';
+    carousel.append(peek); return peek;
+  });
+  carousel.append(tabs, viewport, controls);
 
   const buttons = [...tabs.children];
   const pause = controls.querySelector('.panel-pause');
@@ -45,7 +56,7 @@ if (panelGallery) {
   let current = 0, elapsed = 0, previousTime = null, frame = null;
   let visible = false, userPaused = false, hovered = false, focused = false, explicitPlayback = false;
   const duration = 6500;
-  const canPlay = () => visible && !userPaused && (explicitPlayback || (!hovered && !focused)) && !motion.matches && !document.hidden && !document.querySelector('.screenshot-dialog[open]');
+  const canPlay = () => visible && !userPaused && (explicitPlayback || (!hovered && !focused)) && !motion.matches && !document.hidden && !document.querySelector('.screenshot-dialog[open],.support-dialog[open]');
   const stop = () => { if (frame !== null) cancelAnimationFrame(frame); frame = null; previousTime = null; };
   const show = (index, announce = false) => {
     current = (index + slides.length) % slides.length;
@@ -59,6 +70,11 @@ if (panelGallery) {
       slide.classList.toggle('is-current', i === current);
     });
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
+    peeks.forEach((peek, i) => {
+      const next = slides[(current + (i === 0 ? -1 : 1) + slides.length) % slides.length];
+      peek.querySelector('img').src = next.querySelector('img').getAttribute('src');
+      peek.querySelector('strong').textContent = next.querySelector('h3').textContent;
+    });
     // Automatic changes do not interrupt a screen reader.
     counter.setAttribute('aria-live', announce ? 'polite' : 'off');
     counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
@@ -106,8 +122,9 @@ if (panelGallery) {
   // Without an observer, manual browsing still works and no invisible animation runs.
   document.addEventListener('visibilitychange', sync);
   motion.addEventListener('change', sync);
-  const dialog = document.querySelector('.screenshot-dialog');
-  if (dialog) new MutationObserver(sync).observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  document.querySelectorAll('.screenshot-dialog,.support-dialog').forEach(dialog => {
+    new MutationObserver(sync).observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  });
   show(0);
   sync();
 }

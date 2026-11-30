@@ -2,6 +2,15 @@
 
 O nome visual do produto permanece **POKETRAINER V2**. A versão técnica do aplicativo atual é **2.0.0**. Revisões desta página ou da documentação não criam uma nova versão do instalador.
 
+## Página — apresentação e apoio — 2026-11-30
+
+- Abertura centralizada, menu em cápsula e abas douradas acima dos prints.
+- Carrossel com prévias laterais e descrições dos seis painéis da edição pública.
+- Fundo de estrelas com animação leve, pausa em aba oculta e respeito a movimento reduzido.
+- Botão Apoie com moedas e gemas rosa animadas, nick para gold e carteira de gemas para copiar.
+- Fonte Lilita One local e layout adaptado para celular.
+- Alteração apenas da página; a edição pública permanece POKETRAINER V2 / 2.0.0.
+
 ## Página — refinamento visual — 2026-11-30
 
 - Molduras e faixas decorativas simplificadas, com mais contraste entre o fundo e os painéis.

@@ -9,6 +9,7 @@ A licença MIT na raiz cobre o código próprio do PokeTrainer e desta página. 
 - React e React DOM, Vite, dnd-kit e qrcode: dependências externas, com licenças fornecidas nos respectivos pacotes.
 - Lucide: ícones distribuídos sob a licença ISC do projeto Lucide.
 - Oxanium, usada nos títulos da página: Copyright 2019 The Oxanium Project Authors, sob SIL Open Font License 1.1. Os arquivos de fonte são servidos localmente; a licença está em `assets/fonts/Oxanium-OFL.txt`.
+- Lilita One, usada na apresentação atual da página: fonte disponibilizada pelo Google Fonts sob SIL Open Font License 1.1. O arquivo é servido localmente; os créditos e a licença completa estão em `assets/fonts/Lilita-One-OFL.txt`.
 - Inno Setup: ferramenta externa para gerar o instalador, com sua própria licença.
 
 As versões exatas das dependências JavaScript estão em `desktop/frontend/package-lock.json`; a referência NuGet está em `desktop/G Pokefarm.csproj`. Ao redistribuir um build, preserve os avisos de licença das dependências que ele inclui.

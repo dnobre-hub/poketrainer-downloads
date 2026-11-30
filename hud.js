@@ -36,7 +36,7 @@ document.querySelectorAll('[data-open-panel]').forEach(link => link.addEventList
 }));
 
 // One current navigation state; no polling or per-frame work.
-const sections = [...document.querySelectorAll('main>section[id]')];
+const sections = [...document.querySelectorAll('main section[id]')];
 const navigation = [...document.querySelectorAll('.header nav a')];
 if ('IntersectionObserver' in window) {
   const visible = new Map();
