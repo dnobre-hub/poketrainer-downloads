@@ -2,6 +2,14 @@
 
 O nome visual do produto permanece **POKETRAINER V2**. A versão técnica do aplicativo atual é **2.0.0**. Revisões desta página ou da documentação não criam uma nova versão do instalador.
 
+## Página — identidade própria e Pokémon mais vivos — 2026-11-30
+
+- Abertura alinhada à esquerda com Charizard e Eevee completos.
+- Navegação lateral numerada pelos painéis no PC; seletores em duas colunas no celular.
+- Print maior e descrição abaixo, com detalhes em cobre e fonte de leitura do sistema.
+- Ilustrações dos Pokémon mais saturadas e com contraste levemente maior.
+- Botão Apoie, estrelas animadas, carrossel e demonstração do celular mantidos.
+
 ## Página — apresentação e apoio — 2026-11-30
 
 - Abertura centralizada, menu em cápsula e abas douradas acima dos prints.
