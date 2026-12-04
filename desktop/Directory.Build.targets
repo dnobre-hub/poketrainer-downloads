@@ -1,6 +1,9 @@
 <Project>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'POKETRAINER' And '$(StoreDistribution)' == 'true'">
+    <DefineConstants>$(DefineConstants);STORE_DISTRIBUTION</DefineConstants>
+  </PropertyGroup>
   <!-- Depois de npm run build, inclui frontend/dist no output e na publicação. -->
-  <ItemGroup Condition="'$(MSBuildProjectName)' == 'G Pokefarm' And Exists('$(MSBuildThisFileDirectory)frontend\dist\index.html')">
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'POKETRAINER' And Exists('$(MSBuildThisFileDirectory)frontend\dist\index.html')">
     <Content Include="$(MSBuildThisFileDirectory)frontend\dist\**\*">
       <Link>ui\%(RecursiveDir)%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

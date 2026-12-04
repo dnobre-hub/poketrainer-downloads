@@ -15,17 +15,17 @@ export function canonicalChannelName(platform, value) {
   const name = String(value || '').trim(), key = `${platform}:${name.toLowerCase()}`
   return (direct.get(key) || aliases.get(key))?.[platform] || name
 }
-export const streamChannelKey = row => `${row.platform}:${canonicalChannelName(row.platform, row.name).toLowerCase()}`
+export const streamChannelKey = row => `${row.platform}:${(row.official === true ? String(row.name).trim() : canonicalChannelName(row.platform, row.name)).toLowerCase()}`
 export const isExactPlatformChannel = (platform, name) => String(name || '').trim().toLowerCase() === canonicalChannelName(platform, name).toLowerCase()
 const validPoints = row => Number.isSafeInteger(row.channelPoints) && row.channelPoints >= 0
 export function normalizeStreamChannels(streams) {
   const result = [], positions = new Map()
   let changed = false
   for (const original of streams) {
-    const name = canonicalChannelName(original.platform, original.name)
+    const name = original.official === true ? String(original.name).trim() : canonicalChannelName(original.platform, original.name)
     const person = direct.get(`${original.platform}:${name.toLowerCase()}`)
-    if (person?.listed === false && (original.source === 'lista-inicial' || String(original.id).startsWith('catalog:'))) { changed = true; continue }
-    const exact = isExactPlatformChannel(original.platform, original.name)
+    if (original.official !== true && person?.listed === false && (original.source === 'lista-inicial' || String(original.id).startsWith('catalog:'))) { changed = true; continue }
+    const exact = original.official === true || isExactPlatformChannel(original.platform, original.name)
     // A label using the other platform's login cannot carry its balance/status.
     const row = name === original.name ? original : { ...original, name,
       ...(!exact ? { online: null, statusError: 'Aguardando consulta', channelPoints: null, channelPointsAt: null } : {}) }
@@ -42,11 +42,13 @@ export function normalizeStreamChannels(streams) {
   }
   return changed ? result : streams
 }
-export function canonicalStatusMap(channels) {
+export function canonicalStatusMap(channels, streams = []) {
   const result = new Map()
+  const exactLogins = new Set(streams.filter(row => row.official === true).map(streamChannelKey))
   for (const row of channels) {
-    if (!isExactPlatformChannel(row.platform, row.name)) continue
-    const key = streamChannelKey(row), old = result.get(key)
+    const exactKey = `${row.platform}:${String(row.name || '').trim().toLowerCase()}`
+    if (!exactLogins.has(exactKey) && !isExactPlatformChannel(row.platform, row.name)) continue
+    const key = exactLogins.has(exactKey) ? exactKey : streamChannelKey(row), old = result.get(key)
     if (!old || row.online === true || old.online !== true) result.set(key, row)
   }
   return result

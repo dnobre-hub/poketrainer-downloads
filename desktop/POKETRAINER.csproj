@@ -3,11 +3,11 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <RootNamespace>G_Pokefarm</RootNamespace>
-    <AssemblyName>SUPER_POKEIDLE</AssemblyName>
+    <AssemblyName>POKETRAINER</AssemblyName>
     <Product>POKETRAINER</Product>
     <Title>POKETRAINER</Title>
-    <Version>2.0.0</Version>
-    <FileVersion>2.0.0.0</FileVersion>
+    <Version>2.1.1</Version>
+    <FileVersion>2.1.1.0</FileVersion>
     <ApplicationIcon>POKETRAINER.ico</ApplicationIcon>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
@@ -20,6 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="online-services.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="display\GameToasts.js" LogicalName="SUPER_POKEIDLE.GameToasts.js" />
     <EmbeddedResource Include="display\GridGameLayout.js" LogicalName="SUPER_POKEIDLE.GridGameLayout.js" />
     <EmbeddedResource Include="frontend\src\streamerIdentities.json" LogicalName="SUPER_POKEIDLE.StreamerIdentities.json" />
     <EmbeddedResource Include="streaming\TwitchBonus.js" LogicalName="SUPER_POKEIDLE.TwitchBonus.js" />
@@ -29,7 +30,9 @@
     <EmbeddedResource Include="hunt\HuntReader.js" LogicalName="SUPER_POKEIDLE.HuntReader.js" />
     <EmbeddedResource Include="market\MarketReader.js" LogicalName="SUPER_POKEIDLE.MarketReader.js" />
     <EmbeddedResource Include="session\PvpReader.js" LogicalName="SUPER_POKEIDLE.PvpReader.js" />
+    <EmbeddedResource Include="market\SalesReader.js" LogicalName="SUPER_POKEIDLE.SalesReader.js" />
     <EmbeddedResource Include="session\SessionReader.js" LogicalName="SUPER_POKEIDLE.SessionReader.js" />
+    <EmbeddedResource Include="session\PersonalAccountTools.js" LogicalName="SUPER_POKEIDLE.PersonalAccountTools.js" />
   </ItemGroup>
   <Target Name="RequirePublicDistribution" BeforeTargets="BeforeBuild">
     <Error Condition="'$(PublicDistribution)' != 'true'" Text="This repository contains only the public edition. Build with PublicDistribution=true." />

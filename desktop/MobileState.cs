@@ -18,6 +18,7 @@ internal sealed class MobileState
     public string Token {get;set;}=MobileProtocol.Token();
     public string Seed {get;set;}=MobileProtocol.Token();
     public long ReservedSequence {get;set;}
+    public string? LastReadyNotice {get;set;}
     public List<MobileDevice> Devices {get;set;}=new();
     public List<MobilePurchase> Orders {get;set;}=new();
     public List<MobilePushNotice> PushQueue {get;set;}=new();

@@ -1,0 +1,40 @@
+/* Shared surface for tools rendered outside the app by React portals. */
+:is(.live-dropdown,.gpm-hunt-panel,.sniper-panel,.mkt-panel,.hub-panel,#hunt-dropdown){
+  --bg:#21161b;--panel:#2b1c22;--panel2:#38252d;--line:#684736;--text:#faeee0;--muted:#c7aa96;--orange:#efad51;
+  background:#25191e!important;color:#faeee0!important;border:1px solid #916747!important;
+  border-radius:15px!important;color-scheme:dark;
+  animation:trainer-panel-reveal .18s ease-out!important;
+}
+:is(.live-dropdown,.gpm-hunt-panel,.sniper-panel,.mkt-panel,.hub-panel,#hunt-dropdown)>header{
+  background:linear-gradient(110deg,#50372c,#34232a)!important;
+  border-bottom:1px solid #79543d!important;color:#faeee0;
+}
+:is(.mkt-toolbar,.gpm-hunt-tabs){background:#2b1c22!important;border-color:#684736!important}
+:is(.mkt-card,.sniper-panel .snp-summary,.live-dropdown .ld-menu>button,.gpm-hunt-panel .gpm-card,.hub-panel .prey-card){background:#302127!important;border-color:#684736!important}
+:is(.live-dropdown,.gpm-hunt-panel,.sniper-panel,.mkt-panel,.hub-panel,#hunt-dropdown) :is(input:not([type=checkbox]):not([type=range]),select,textarea){background:#21161b!important;border-color:#79543d!important;color:#faeee0!important}
+:is(.live-dropdown,.gpm-hunt-panel,.sniper-panel,.mkt-panel,.hub-panel,#hunt-dropdown) button{transition:background-color .16s,border-color .16s,filter .16s}
+:is(.live-dropdown,.gpm-hunt-panel,.sniper-panel,.mkt-panel,.hub-panel,#hunt-dropdown) button:focus-visible{outline:2px solid #f3cd80;outline-offset:2px}
+@keyframes trainer-panel-reveal{from{opacity:.35}to{opacity:1}}
+
+/* Game currency art stays crisp and fully visible, including on small screens. */
+.mkt-panel .mkt-currency-icon{display:inline-block;width:21px;height:21px;object-fit:contain;image-rendering:pixelated;flex:none;vertical-align:middle;filter:drop-shadow(0 2px 3px #0005)}
+.mkt-panel .mkt-header-emblem{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:radial-gradient(circle,#efc66b35,#21161b);border:1px solid #a27b49;flex:none}
+.mkt-panel .mkt-header-emblem .mkt-currency-icon{width:27px;height:27px}
+.mkt-panel .mkt-header strong{color:#ffe1a0}
+.mkt-panel .mkt-switch{gap:6px;padding:4px;border:1px solid #684736;background:#21161b;border-radius:11px}
+.mkt-panel .mkt-switch button{border-radius:7px!important;background:transparent;border-color:transparent;min-width:90px}
+.mkt-panel .mkt-switch button.selected{background:linear-gradient(130deg,#62402a,#473027);border-color:#c49a56;color:#ffe8b2}
+.mkt-panel .mkt-switch button.selected .mkt-currency-icon{animation:trainer-currency-spark .55s ease-out}
+.mkt-panel .mkt-currency-evidence span{display:inline-flex;align-items:center;gap:5px}
+.mkt-panel .mkt-currency-evidence .mkt-currency-icon{width:16px;height:16px}
+.mkt-panel .mkt-price-cards>button{position:relative;overflow:hidden;border:1px solid #79543d;background:linear-gradient(145deg,#3b292d,#2b1c22);border-radius:12px;padding:16px 10px;transition:border-color .2s,background .2s}
+.mkt-panel .mkt-price-cards>button.featured{border-color:#c49a56;background:radial-gradient(ellipse at top,#d4ad5c24,transparent 80%),#33232a}
+.mkt-panel .mkt-price-cards strong,.mkt-panel .mkt-single-price strong{display:flex;justify-content:center;align-items:center;gap:8px;color:#ffe1a0;font-variant-numeric:tabular-nums;line-height:1.4}
+.mkt-panel .mkt-price-cards strong .mkt-currency-icon{width:25px;height:25px}
+.mkt-panel .mkt-price-cards>button:enabled:hover{border-color:#f3cd80;background:#45302d}
+.mkt-panel .mkt-price-cards>button:enabled:hover .mkt-currency-icon{animation:trainer-currency-spark .55s ease-out}
+.mkt-panel .mkt-portrait{height:135px;border-radius:12px;background:radial-gradient(ellipse,#d8ae5d20,transparent 70%)}
+.mkt-panel .mkt-portrait .mkt-sprite{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 5px 5px #0005)}
+.mkt-panel .mkt-owned h2{color:#ffe1a0}
+@keyframes trainer-currency-spark{0%{filter:drop-shadow(0 0 0 #ffe5a0);transform:scale(1)}45%{filter:drop-shadow(0 0 6px #ffe5a099);transform:scale(1.15)}100%{filter:drop-shadow(0 2px 3px #0005);transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){:is(.live-dropdown,.gpm-hunt-panel,.sniper-panel,.mkt-panel,.hub-panel,#hunt-dropdown),.mkt-panel .mkt-currency-icon{animation:none!important;transition:none!important}}

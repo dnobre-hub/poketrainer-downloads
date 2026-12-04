@@ -4,6 +4,8 @@ namespace G_Pokefarm;
 public sealed partial class ShellForm
 {
     private readonly Dictionary<int,Dictionary<string,object>> streamBoosts=new();
+    private readonly Dictionary<(int AccountId,string Platform),object> officialPartnerCatalogues=new();
+    private void SendOfficialPartnerCatalogues(){foreach(var message in officialPartnerCatalogues.Values)PostHuntMessage(message);}
     private void ReceiveStreamBoosts(int accountId,JsonElement message)
     {
         if(!message.TryGetProperty("platform",out var p)||p.ValueKind!=JsonValueKind.String||p.GetString() is not ("Twitch" or "Kick")||!message.TryGetProperty("bonuses",out var list)||list.ValueKind!=JsonValueKind.Array)return;
@@ -19,6 +21,7 @@ public sealed partial class ShellForm
     private void ClearStreamBoosts(int accountId)
     {
         streamBoosts.Remove(accountId);
+        foreach(var key in officialPartnerCatalogues.Keys.Where(key=>key.AccountId==accountId).ToArray())officialPartnerCatalogues.Remove(key);
         foreach(string platform in new[]{"Twitch","Kick"})PostHuntMessage(new{type="gpokefarm:stream-boosts",accountId,entry=new{platform,known=false,bonuses=Array.Empty<object>(),observedAt=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}});
     }
 }

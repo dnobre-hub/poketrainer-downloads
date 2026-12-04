@@ -5,7 +5,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$mainProject = Join-Path $ProjectRoot 'G Pokefarm.csproj'
+$mainProject = Join-Path $ProjectRoot 'POKETRAINER.csproj'
 $frontendFolder = Join-Path $ProjectRoot 'frontend'
 $frontendDist = Join-Path $frontendFolder 'dist'
 
@@ -19,7 +19,7 @@ if (!(Get-Command npm.cmd -ErrorAction SilentlyContinue)) { throw 'npm.cmd nao e
 # Permite preparar uma pasta nova enquanto uma versao anterior esta em uso.
 $outputPrefix = [IO.Path]::GetFullPath($ReleaseFolder).TrimEnd('\') + '\'
 $buildPrefix = [IO.Path]::GetFullPath((Join-Path $ProjectRoot 'bin')).TrimEnd('\') + '\'
-$running = Get-Process -Name 'SUPER_POKEIDLE','G Pokefarm','GPokefarm.Api' -ErrorAction SilentlyContinue |
+$running = Get-Process -Name 'SUPER_POKEIDLE','POKETRAINER','POKETRAINER','GPokefarm.Api' -ErrorAction SilentlyContinue |
     Where-Object { $_.Path -and ($_.Path.StartsWith($outputPrefix, [StringComparison]::OrdinalIgnoreCase) -or
         $_.Path.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) }
 if ($running) {
@@ -49,15 +49,15 @@ if (!(Test-Path -LiteralPath (Join-Path $frontendDist 'index.html'))) {
     throw "Frontend compilado sem index.html: $frontendDist"
 }
 
-Write-Host '2/4 - Publicando o SUPER_POKEIDLE.exe...' -ForegroundColor Cyan
+Write-Host '2/4 - Publicando o POKETRAINER.exe...' -ForegroundColor Cyan
 New-Item -ItemType Directory -Path $ReleaseFolder -Force | Out-Null
 $publishArguments=@('publish',$mainProject,'-c','Release','-r','win-x64','--self-contained','true','-p:PublishTrimmed=false','-p:PublicDistribution=true','-o',$ReleaseFolder)
 if($VersionOverride){$publishArguments+=('-p:Version='+$VersionOverride);$publishArguments+=('-p:FileVersion='+$VersionOverride+'.0')}
 & dotnet @publishArguments
 if ($LASTEXITCODE -ne 0) { throw 'Falhou a publicacao do aplicativo principal.' }
-$mainExe = Join-Path $ReleaseFolder 'SUPER_POKEIDLE.exe'
+$mainExe = Join-Path $ReleaseFolder 'POKETRAINER.exe'
 if (!(Test-Path -LiteralPath $mainExe)) {
-    throw "O executavel $mainExe nao foi gerado. Confira AssemblyName no G Pokefarm.csproj."
+    throw "O executavel $mainExe nao foi gerado. Confira AssemblyName no POKETRAINER.csproj."
 }
 
 Write-Host '3/4 - Preparando cliente publico sem ativacao...' -ForegroundColor Cyan

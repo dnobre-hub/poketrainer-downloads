@@ -1,12 +1,14 @@
 import HubIcon from './components/HubIcon'
 import MobileAccess from './components/MobileAccess'
-import FunctionsMenu from './components/FunctionsMenu'
-import streamerIdentities from './streamerIdentities.json'
+import HubNavigation from './components/HubNavigation'
+import BoostTimersPanel from './components/BoostTimersPanel'
+import { applyOfficialCatalog } from './streamCatalog.mjs'
+import { sidebarBoostReadings } from './streamBoosts.mjs'
 import {accountExclusions} from './liveChannelExclusions.mjs'
 import { normalizeStreamChannels, streamChannelKey, canonicalStatusMap } from './streamChannels.mjs'
 import {updateStreamPointReading} from './streamPoints.mjs'
 import GridPvpBadge from './components/GridPvpBadge'
-
+import SingleAccountToolbar from './components/SingleAccountToolbar'
 import useExclusivePanel from './useExclusivePanel'
 import { APP_VERSION } from './appVersion'
 import UpdateNotice from './components/UpdateNotice'
@@ -33,7 +35,6 @@ import './SuperPokeidleBrand.css'
 import SettingsPanel from './SettingsPanel'
 
 import { UI_SETTINGS_KEY, UI_DEFAULTS, normalizeUiSettings, readUiSettings } from './uiSettings.mjs'
-import StreamsDock from './components/StreamsDock'
 import EvolutionPanel from './components/EvolutionPanel'
 
 
@@ -41,35 +42,11 @@ import AccountManager from './components/AccountManager'
 
 const IS_LIVE_WINDOW = new URLSearchParams(window.location.search).get('view') === 'live'
 const PERSONAL_BUILD = false // This source tree is the public edition.
-const PARTNER_CHANNELS = Object.fromEntries(['Twitch','Kick'].map(platform=>[platform,streamerIdentities.filter(p=>p.id!=='gragolandia'&&p.listed!==false).map(p=>p[platform]).filter(Boolean)]))
 const MAX_CHANNELS = 2000
 const channelKey = streamChannelKey
 
-function ensurePartnerChannels(existing, accountIds) {
-  const clean = normalizeStreamChannels(existing)
-  const result = [...clean]
-  const keys = new Set(result.map(s => `${s.accountId}:${channelKey(s)}`))
-  for (const accountId of [...new Set(accountIds)].filter(id => Number.isInteger(id) && id >= 1 && id <= 4)) {
-    for (const [platform, names] of Object.entries(PARTNER_CHANNELS)) {
-      for (const name of names) {
-        const key = `${accountId}:${platform}:${name.toLowerCase()}`
-        if (keys.has(key) || result.length >= MAX_CHANNELS) continue
-        keys.add(key)
-        result.push({ id: `catalog:${key}`, accountId, platform, name,
-          online: null, statusError: 'Aguardando consulta', source: 'lista-inicial' })
-      }
-    }
-  }
-  return result.length === clean.length ? clean : result
-}
-
 const initialStreams = (() => {
-  let accounts = [1]
   let saved = []
-  try {
-    const ids = JSON.parse(localStorage.getItem('gpokefarm:accounts') || '[1]')
-    if (Array.isArray(ids)) accounts = ids
-  } catch {}
   try {
     const items = JSON.parse(localStorage.getItem('gpokefarm:stream-channels') || '[]')
     if (Array.isArray(items)) {
@@ -83,7 +60,7 @@ const initialStreams = (() => {
         })).slice(0, MAX_CHANNELS)
     }
   } catch {}
-  return ensurePartnerChannels(saved, accounts)
+  return normalizeStreamChannels(saved)
 })()
 
 export default function App() {
@@ -102,7 +79,7 @@ export default function App() {
   const [toolbarRefreshing, setToolbarRefreshing] = useState(false)
   const [page, setPage] = useState(IS_LIVE_WINDOW ? 'live' : 'home')
   const [gridMode, setGridMode] = useState(false)
-  const showSingleAccountToolbar = PERSONAL_BUILD && !IS_LIVE_WINDOW && !gridMode && page === 'home'
+  const showSingleAccountToolbar = !IS_LIVE_WINDOW && !gridMode && page === 'home'
   const [pvpStates,setPvpStates]=useState({})
   useEffect(()=>{const bridge=window.chrome?.webview;const receive=e=>{const m=e.data;if(m?.type==='gpokefarm:pvp-state'&&[1,2,3,4].includes(m.accountId)&&m.snapshot)setPvpStates(s=>({...s,[m.accountId]:m.snapshot}));if(m?.type==='gpokefarm:account-reset')setPvpStates(s=>{const next={...s};delete next[m.accountId];return next})};bridge?.addEventListener('message',receive);return()=>bridge?.removeEventListener('message',receive)},[])
   useEffect(()=>{window.chrome?.webview?.postMessage({type:'gpokefarm:pvp-watch',visible:gridMode});return()=>{window.chrome?.webview?.postMessage({type:'gpokefarm:pvp-watch',visible:false})}},[gridMode])
@@ -308,6 +285,7 @@ export default function App() {
             needsSelectors: data.needsSelectors === true }
         }}))
         setStreams(previous => {
+          if (data.authoritative === true) return applyOfficialCatalog(previous, { accountId: id, platform: data.platform, channels: rows, authoritative: true }).slice(0, MAX_CHANNELS)
           const existing = new Set(previous.map(s => `${s.accountId}:${channelKey(s)}`))
           const added = rows.filter(s => !existing.has(`${id}:${data.platform}:${s.name.toLowerCase()}`))
             .map(s => ({ id: `pokebonus:${id}:${data.platform}:${s.name.toLowerCase()}`,
@@ -318,8 +296,8 @@ export default function App() {
         return
       }
       if (data?.type === 'gpokefarm:stream-status') {
-        const statuses = canonicalStatusMap(data.channels || [])
         setStreams(list => {
+          const statuses = canonicalStatusMap(data.channels || [], list)
           let changed = false
           const next = list.map(stream => {
             const status = statuses.get(channelKey(stream))
@@ -374,6 +352,7 @@ export default function App() {
     }
     bridge.addEventListener('message', onBackendMessage)
     bridge.postMessage(IS_LIVE_WINDOW ? 'gpokefarm:live-window-ready' : 'gpokefarm:ready')
+    if (!IS_LIVE_WINDOW) bridge.postMessage({ type: 'gpokefarm:official-partners-get' })
     return () => bridge.removeEventListener('message', onBackendMessage)
   }, [])
 
@@ -401,7 +380,7 @@ export default function App() {
     if (IS_LIVE_WINDOW) return
     try {
       localStorage.setItem('gpokefarm:stream-channels', JSON.stringify(streams.map(s => ({
-        id: s.id, name: s.name, platform: s.platform, accountId: s.accountId, source: s.source || 'manual',
+        id: s.id, name: s.name, platform: s.platform, accountId: s.accountId, source: s.source || 'manual', official: s.official === true,
         channelPoints: Number.isSafeInteger(s.channelPoints) && s.channelPoints >= 0 ? s.channelPoints : null,
         channelPointsAt: Number.isFinite(s.channelPointsAt) ? s.channelPointsAt : null,
         channelPointsApproximate: s.channelPointsApproximate === true
@@ -543,11 +522,6 @@ export default function App() {
 
   useEffect(() => {
     if (IS_LIVE_WINDOW) return
-    setStreams(previous => ensurePartnerChannels(previous, accounts.map(a => a.id)))
-  }, [accounts])
-
-  useEffect(() => {
-    if (IS_LIVE_WINDOW) return
     try { localStorage.setItem('gpokefarm:accounts', JSON.stringify(accounts.map(a => a.id))) } catch {}
   }, [accounts])
 
@@ -615,25 +589,25 @@ export default function App() {
               else {setActive(id);setGridMode(false);setPage('home')}
             }}/>)
   const evoControl = <EvolutionPanel/>
-  const navigationLinks = (<div className="main-links">
-    <button title="Início" className={`nav-pill ${page==='home'?'selected':''}`} onClick={()=>IS_LIVE_WINDOW&&window.chrome?.webview?window.chrome.webview.postMessage({type:'gpokefarm:live-action',action:'hide'}):(setGridMode(false),setPage('home'))}><HubIcon name="home"/><span>Início</span></button>
-    {!IS_LIVE_WINDOW ? <FunctionsMenu>
-      {huntControl}
-      <LiveDropdown onActivate={()=>window.chrome?.webview?.postMessage({type:'gpokefarm:start-live-session',accountOrder:accounts.map(a=>a.id)})} accounts={accounts} profiles={mergedProfiles} enabledAccounts={liveEnabledAccounts} ready={liveAccessReady} streams={streams} onRefresh={refreshChannels} onChange={ids=>window.chrome?.webview?.postMessage({type:'gpokefarm:live-accounts-set',enabledAccounts:ids})} onOpen={(accountId,platform)=>window.chrome?.webview?.postMessage({type:'gpokefarm:open-live-platform',accountId,platform})}/>
-      <button className="nav-pill session-nav" title="Sessão Completa" onClick={()=>{window.dispatchEvent(new CustomEvent('superpokeidle:panel-open',{detail:'session'}));setGridMode(false);setPage('session')}}><HubIcon name="team"/><span>Sessão Completa</span></button>
-      <AutoMarketPanel accounts={accounts} activeAccount={active}/>
-      {/* Private-edition panel excluded from the public source. */}
-      {evoControl}
-      {/* Private-edition panel excluded from the public source. */}
-      <MarketPanel accounts={accounts} activeAccount={active} profiles={mergedProfiles} label="Precificador do Pokémon"/>
-    </FunctionsMenu> : <>{huntControl}<LiveDropdown onActivate={()=>window.chrome?.webview?.postMessage({type:'gpokefarm:start-live-session',accountOrder:accounts.map(a=>a.id)})} accounts={accounts} profiles={mergedProfiles} enabledAccounts={liveEnabledAccounts} ready={liveAccessReady} streams={streams} onRefresh={refreshChannels} onChange={ids=>window.chrome?.webview?.postMessage({type:'gpokefarm:live-accounts-set',enabledAccounts:ids})} onOpen={(accountId,platform)=>window.chrome?.webview?.postMessage({type:'gpokefarm:open-live-platform',accountId,platform})}/></>}
-  </div>)
+  const streamPointsPanel = (<MonitorSidebar excludedChannels={channelExclusions} accounts={accounts} enabledAccounts={liveEnabledAccounts} profiles={mergedProfiles} browserStates={browserStates} streamBoosts={streamBoosts} streams={streams} streamCheckedAt={streamCheckedAt} gameBonus={gameBonus} bonusClock={bonusClock} onOpenStream={openStreamInManager} onOpenKickRewards={(stream) => window.chrome?.webview?.postMessage({ type: 'gpokefarm:open-native-channel', accountId: Number(stream.accountId), platform: 'Kick', name: stream.name })} />)
+  const liveControl = (<LiveDropdown pointsPanel={streamPointsPanel} onActivate={()=>window.chrome?.webview?.postMessage({type:'gpokefarm:start-live-session',accountOrder:accounts.map(a=>a.id)})} accounts={accounts} profiles={mergedProfiles} enabledAccounts={liveEnabledAccounts} ready={liveAccessReady} streams={streams} onRefresh={refreshChannels} onChange={ids=>window.chrome?.webview?.postMessage({type:'gpokefarm:live-accounts-set',enabledAccounts:ids})} onOpen={(accountId,platform)=>window.chrome?.webview?.postMessage({type:'gpokefarm:open-live-platform',accountId,platform})}/>)
+  const sessionControl = (<button className="nav-pill session-nav" title="Sessão Completa" onClick={()=>{window.dispatchEvent(new CustomEvent('superpokeidle:panel-open',{detail:'session'}));setGridMode(false);setPage('session')}}><HubIcon name="team"/><span>Sessão Completa</span></button>)
+  const navigationLinks = IS_LIVE_WINDOW ? <div className="main-links">
+    {huntControl}{liveControl}
+  </div> : <HubNavigation
+    hunt={huntControl}
+    prey={null}
+    market={<AutoMarketPanel accounts={accounts} activeAccount={active}/>}
+    sniper={null}
+    price={<MarketPanel accounts={accounts} activeAccount={active} profiles={mergedProfiles} label="Precificador"/>}
+    evo={evoControl} session={sessionControl} live={liveControl}/>
   return (
-    <div className={`app copper-theme ${dark ? 'dark' : 'light'} ${gridMode ? 'grid-view' : ''} ${IS_LIVE_WINDOW ? 'live-detached' : ''} ${!showPoints ? 'super-hide-stream-points' : ''} ${!uiSettings.toolbarLabels ? 'toolbar-icons-only' : ''} ${!IS_LIVE_WINDOW && !gridMode ? 'compact-hub' : ''}`}>
+    <div className={`app copper-theme ${!IS_LIVE_WINDOW?'sidebar-hub':''} ${dark ? 'dark' : 'light'} ${gridMode ? 'grid-view' : ''} ${IS_LIVE_WINDOW ? 'live-detached' : ''} ${!showPoints ? 'super-hide-stream-points' : ''} ${!uiSettings.toolbarLabels ? 'toolbar-icons-only' : ''} ${!IS_LIVE_WINDOW && !gridMode ? 'compact-hub' : ''}`}>
       {!IS_LIVE_WINDOW&&<UpdateNotice/>}
       {<>
       <nav className="main-nav" aria-label="Navegação principal">
-        {(gridMode || IS_LIVE_WINDOW) && navigationLinks}
+        {!IS_LIVE_WINDOW&&showMetrics&&<div className="system-metrics header-metrics" aria-label="Uso do computador"><span title="Uso total da CPU do Windows"><Cpu size={13}/> CPU <b>{systemMetrics?.cpu == null ? 'N/D' : `${Math.round(systemMetrics.cpu)}%`}</b></span><span title="Uso aproximado por motores de GPU; N/D quando indisponível"><Monitor size={13}/> GPU <b>{systemMetrics?.gpu == null ? 'N/D' : `~${Math.round(systemMetrics.gpu)}%`}</b></span><span title="RAM física do computador em uso"><MemoryStick size={13}/> RAM <b>{systemMetrics?.ramUsedGb == null ? 'N/D' : `${systemMetrics.ramUsedGb.toFixed(1)}/${systemMetrics.ramTotalGb.toFixed(1)} GB`}</b></span></div>}
+        {IS_LIVE_WINDOW && navigationLinks}
         <div className="gpm-top-tools" role="group" aria-label="Ferramentas">
           {!IS_LIVE_WINDOW&&<GameAlertsPanel/>}
           <button type="button" className="gpm-top-tool" onClick={() => IS_LIVE_WINDOW && window.chrome?.webview ? window.chrome.webview.postMessage({ type: 'gpokefarm:live-action', action: 'grid' }) : enterGridMode()} title="Mostrar contas em grade"><LayoutGrid size={16}/><span>Modo grade</span></button>
@@ -651,16 +625,17 @@ export default function App() {
             onLogout={id=>{setActive(id);setGridMode(false);setPage('home');window.chrome?.webview?.postMessage({type:'gpokefarm:logout-account',accountId:id})}}/>}
           <button type="button" className="gpm-top-tool" onClick={() => setSettingsOpen(true)} title="Configurações"><Settings size={16}/><span>Configurações</span></button>
         </div>
-        {(gridMode||IS_LIVE_WINDOW)&&showMetrics&&<div className="grid-metrics"><Cpu size={12}/>{systemMetrics?.cpu==null?'?':`${Math.round(systemMetrics.cpu)}%`}<Monitor size={12}/>{systemMetrics?.gpu==null?'?':`~${Math.round(systemMetrics.gpu)}%`}<MemoryStick size={12}/>{systemMetrics?.ramUsedGb==null?'?':`${systemMetrics.ramUsedGb.toFixed(1)} GB`}</div>}
+        {IS_LIVE_WINDOW&&showMetrics&&<div className="grid-metrics"><Cpu size={12}/>{systemMetrics?.cpu==null?'?':`${Math.round(systemMetrics.cpu)}%`}<Monitor size={12}/>{systemMetrics?.gpu==null?'?':`~${Math.round(systemMetrics.gpu)}%`}<MemoryStick size={12}/>{systemMetrics?.ramUsedGb==null?'?':`${systemMetrics.ramUsedGb.toFixed(1)} GB`}</div>}
       </nav></>}
 
-        {!IS_LIVE_WINDOW && <aside className="account-rail" aria-label="Contas e ferramentas" style={gridMode?{display:'none'}:undefined}>
-          {navigationLinks}
-          <div className="account-rail-heading">CONTAS <span>{accounts.length}/4</span></div>
+        {!IS_LIVE_WINDOW && <aside className="account-rail" aria-label="Contas e ferramentas">
+          <div className="account-rail-heading"><b className="rail-heading-text">CONTAS</b><span className="rail-version">v{APP_VERSION}</span><span className="rail-account-count">{accounts.length}/4</span></div>
           <AccountTabs accounts={accounts} profiles={mergedProfiles} active={active}
             onActive={id => { setActive(id); setPage('home') }} onRemove={removeAccount} onAdd={addAccount} onReorder={reorderAccounts}/>
-        {showMetrics && <div className="system-metrics rail-metrics" aria-label="Uso do computador"><span title="Uso total da CPU do Windows"><Cpu size={13}/> CPU <b>{systemMetrics?.cpu == null ? 'N/D' : `${Math.round(systemMetrics.cpu)}%`}</b></span><span title="Uso aproximado por motores de GPU; N/D quando indisponível"><Monitor size={13}/> GPU <b>{systemMetrics?.gpu == null ? 'N/D' : `~${Math.round(systemMetrics.gpu)}%`}</b></span><span title="RAM física do computador em uso"><MemoryStick size={13}/> RAM <b>{systemMetrics?.ramUsedGb == null ? 'N/D' : `${systemMetrics.ramUsedGb.toFixed(1)}/${systemMetrics.ramTotalGb.toFixed(1)} GB`}</b></span></div>}
+          {navigationLinks}
+        
           <MobileAccess/>
+          <BoostTimersPanel readings={sidebarBoostReadings(streamBoosts,active,bonusClock)}/>
         </aside>}
 
 
@@ -691,7 +666,9 @@ export default function App() {
                 </section>)}
               </div> : <div className="pokemon-grid-empty">Nenhuma conta adicionada. Volte ao modo normal para criar uma conta.</div>}
             </> : <>
-              {/* Private account toolbar excluded. */}
+              {showSingleAccountToolbar && <SingleAccountToolbar
+                account={accounts.find(account => account.id === active)} profile={mergedProfiles[active]}/>
+              }
               <div className="single-account-surface" data-pokemon-account-id={showSingleAccountToolbar && active != null ? active : undefined}>
               <div className="game-placeholder">
               <div className="placeholder-logo"><Gamepad2 size={38}/></div>
@@ -710,7 +687,7 @@ export default function App() {
               </div>
             </>}
           </main>
-          <StreamsDock settings={uiSettings} onChange={saveUiSettings}><MonitorSidebar excludedChannels={channelExclusions} accounts={accounts} enabledAccounts={liveEnabledAccounts} profiles={mergedProfiles} browserStates={browserStates} streamBoosts={streamBoosts} streams={streams} streamCheckedAt={streamCheckedAt} gameBonus={gameBonus} bonusClock={bonusClock} onOpenStream={openStreamInManager} onOpenKickRewards={(stream) => window.chrome?.webview?.postMessage({ type: 'gpokefarm:open-native-channel', accountId: Number(stream.accountId), platform: 'Kick', name: stream.name })} /></StreamsDock>
+          
         </div>
       </div>}
 

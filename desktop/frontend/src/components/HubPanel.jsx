@@ -9,7 +9,7 @@ export default function HubPanel({ title, overlay, className='', width=650, heig
   const ref=useRef(null),close=useRef(onClose)
   const guide=className.includes('prey-panel')?'prey':className.includes('evolution-panel')?'evo':className.includes('account-manager-panel')?'accounts':null
   close.current=onClose
-  useAnchoredPanel(true,ref,{overlay,width,height:height??(overlay==='gpokefarm:evo-overlay'?560:null),anchor:overlay==='gpokefarm:evo-overlay'})
+  useAnchoredPanel(true,ref,{overlay,width,height:height??(overlay==='gpokefarm:evo-overlay'?560:null)})
   useEffect(()=>{
     const previous=document.activeElement
     ref.current?.querySelector('button')?.focus()
@@ -26,7 +26,7 @@ export default function HubPanel({ title, overlay, className='', width=650, heig
     document.addEventListener('keydown',key)
     return()=>{document.removeEventListener('keydown',key);if(previous?.isConnected)previous.focus()}
   },[])
-  return createPortal(<div className={`hub-panel-backdrop ${overlay==='gpokefarm:evo-overlay'?'hub-panel-anchored':''}`} onPointerDown={e=>{if(e.target===e.currentTarget)onClose()}}>
+  return createPortal(<div className="hub-panel-backdrop hub-panel-anchored" onPointerDown={e=>{if(e.target===e.currentTarget)onClose()}}>
     <section ref={ref} className={`hub-panel ${className}`} role="dialog" aria-modal="true" aria-label={title}>
       <header><h2>{title}</h2>{guide&&<SystemGuide id={guide}/>}<button type="button" aria-label={`Fechar ${title}`} onClick={onClose}><X size={18}/></button></header>
       <div className="hub-panel-content">{children}</div>

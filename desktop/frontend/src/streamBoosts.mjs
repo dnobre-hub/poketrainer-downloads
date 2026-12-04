@@ -4,6 +4,9 @@ const boostKinds={
  shiny:{name:'Secret Lure',icon:'shinysecretlure.png',order:2},
 }
 const aliases={capture:'captura',secret:'shiny',secretLure:'shiny',lure:'shiny'}
+export function sidebarBoostReadings(streamBoosts,accountId,now=Date.now()){
+ return ['Twitch','Kick'].flatMap(platform=>activeBoosts(streamBoosts?.[accountId]?.[platform],now).map(boost=>({...boost,platform,slot:boost.order+1})))
+}
 export function remainingBoostTime(expiresAt,now){const total=Math.max(1,Math.ceil((expiresAt-now)/60000));return `${Math.floor(total/60)}h ${String(total%60).padStart(2,'0')}m`}
 export function activeBoosts(entry,now=Date.now()){
  if(!entry?.known)return []

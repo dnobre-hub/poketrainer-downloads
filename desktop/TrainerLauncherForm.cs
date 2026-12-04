@@ -11,7 +11,7 @@ internal sealed class TrainerLauncherForm : Form
 
     public TrainerLauncherForm()
     {
-        Text = "POKETRAINER V2 — Bem-vindo";
+        Text = "POKETRAINER — Bem-vindo";
         Icon = WindowBrand.Hub();
         StartPosition = FormStartPosition.CenterScreen;
         ClientSize = new Size(860, 600);

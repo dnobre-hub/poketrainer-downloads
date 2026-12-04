@@ -29,6 +29,7 @@ public sealed partial class ShellForm
     private readonly Dictionary<int,List<MobileFrame>> mobileFrameHistory=new();
     private readonly Dictionary<int,object> mobileAccounts=new();
     private long mobileReadAt;
+    partial void QueueRequestedUpdateNotice();
     private sealed record MobileFrame(string Id,string Image,int Width,int Height,int CssWidth,int CssHeight,Rectangle Bounds,double Zoom,long At,string Nick);
     [StructLayout(LayoutKind.Sequential)] private struct MobileLastInput{public uint Size;public uint Tick;}
     [DllImport("user32.dll")] private static extern bool GetLastInputInfo(ref MobileLastInput input);
@@ -137,6 +138,7 @@ public sealed partial class ShellForm
             object? snapshot=active?await BuildMobileSnapshotAsync():null;
             MobilePacket? packetOut=null;if(snapshot!=null)packetOut=MobileProtocol.Seal(MobileProtocol.Key(mobileState.Seed,mobileState.Room),mobileState.Room,"pc",NextMobileSequence(),snapshot);
             await MobileRequest($"pc/{mobileState.Room}/poll",packetOut==null?new{acks,allowedDevices=mobileState.Devices.Where(d=>d.Approved).Select(d=>d.Id).ToArray(),approvedDevices=mobileState.Devices.Where(d=>d.Approved&&d.Confirmed).Select(d=>d.Id).ToArray()}:(object)new{acks,allowedDevices=mobileState.Devices.Where(d=>d.Approved).Select(d=>d.Id).ToArray(),approvedDevices=mobileState.Devices.Where(d=>d.Approved&&d.Confirmed).Select(d=>d.Id).ToArray(),snapshot=packetOut});
+            QueueRequestedUpdateNotice();
             await FlushMobilePushAsync();
             mobileNextPoll=MobileNow+(mobileState.PushQueue.Count>0?2000:active?1500:mobileExpires>MobileNow?2000:15000);
         }
@@ -208,7 +210,7 @@ public sealed partial class ShellForm
             foreach(var (id,nick) in roster)
             {
                 var browser=pokemonBrowsers[id];if(browser.CoreWebView2==null||browser.Source?.Host is not("pokeidle.io" or "www.pokeidle.io"))continue;
-                string raw=await browser.CoreWebView2.ExecuteScriptAsync("(()=>{window.__spkPvp?.read();return {summary:window.__spkSession?.summary()??null,detail:window.__spkSession?.mobile?.()??null,pvp:window.__spkPvp?.summary?.()??null,catalog:window.__gpokefarmAutoMarket?.mobileCatalog?.()??null}})()");
+                string raw=await browser.CoreWebView2.ExecuteScriptAsync("(()=>{window.__spkPvp?.read();return {summary:window.__spkSession?.summary()??null,detail:window.__spkSession?.mobile?.()??null,pvp:window.__spkPvp?.summary?.()??null,catalog:window.__gpokefarmAutoMarket?.mobileCatalog?.()??null,sales:window.__spkSales?.summary?.()??null}})()");
                 if(raw.Length>100000)continue;
                 using var doc=JsonDocument.Parse(raw);mobileAccounts[id]=MobileTelemetry(id,nick,doc.RootElement);
             }
@@ -243,6 +245,14 @@ public sealed partial class ShellForm
         string type=Str(message,"type"),kind=Str(message,"kind"),title="";
         if(type=="spk:shiny-event"){if(kind is not("shiny-seen" or "shiny-captured"))return;string pokemon=Str(message,"pokemon");title=(kind=="shiny-captured"?"Shiny capturado! ":"Shiny visto! ")+pokemon;}
         else if(type=="spk:item-event"){string item=Str(message,"item");int itemId=(int)Num(message,"itemId");if(Str(message,"origin")!="battle"||Num(message,"quantity")<1||!IsSpecialDrop(item)&&!new[]{70000,70011,70012,70013,70014,70015,70017,70018,59194,40530}.Contains(itemId)&&!(message.TryGetProperty("outland",out var outland)&&outland.ValueKind==JsonValueKind.True))return;kind="item";string name=itemId switch{70000=>"Bronze Boss Token",70011=>"Fragmento de Chave",70012=>"Fragmento de Shiny Stone",70013=>"Fragmento de Bicicleta",70018=>"Osso do Sacrifício",_=>item};title="Recebeu "+Num(message,"quantity")+"x "+name;}
+        else if(type=="spk:market-sale"){
+            string currency=Str(message,"currency"),item=Str(message,"item");double amount=Num(message,"amount"),soldAt=Num(message,"soldAt");
+            if((Str(message,"origin")!="own-sales-history"&&Str(message,"origin")!="own-sale-event")||currency is not("gold" or "gems")||amount<=0||amount>9007199254740991||amount!=Math.Floor(amount)||soldAt<MobileNow-86400000||soldAt>MobileNow+60000)return;
+            string saleKey=id+":"+eventId;if(!mobileEventIds.Add(saleKey))return;
+            title="Vendido: "+item[..Math.Min(85,item.Length)];kind="market-sale";
+            mobileEvents.Add(new{id=saleKey,title,accountId=id,at=(long)soldAt,kind,currency,amount=(long)amount,soldAt=(long)soldAt});if(mobileEvents.Count>40)mobileEvents.RemoveAt(0);
+            QueueMobilePush(saleKey,id,expected,title,kind,currency,(long)amount,(long)soldAt);return;
+        }
         else return;
         string key=id+":"+eventId;if(!mobileEventIds.Add(key))return;if(mobileEventIds.Count>2000)mobileEventIds.Clear();
         mobileEvents.Add(new{id=key,title=title[..Math.Min(title.Length,140)],accountId=id,at=MobileNow,kind});if(mobileEvents.Count>40)mobileEvents.RemoveAt(0);

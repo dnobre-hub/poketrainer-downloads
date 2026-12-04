@@ -86,11 +86,7 @@ export default function SettingsPanel({ values, onClose, onSave, onReset, onRefr
             <span className="sp-settings-option-copy"><strong>Mostrar CPU, GPU e RAM</strong><small>Exibir os indicadores no topo da janela.</small></span>
             <input type="checkbox" checked={draft.showMetrics} onChange={event => change('showMetrics', event.target.checked)}/>
           </label>
-          <label className="sp-settings-option">
-            <span className="sp-settings-option-icon"><ShieldCheck size={18}/></span>
-            <span className="sp-settings-option-copy"><strong>Mostrar pontos dos canais</strong><small>Exibir saldos Twitch e Kick na lista rápida de lives.</small></span>
-            <input type="checkbox" checked={draft.showPoints} onChange={event => change('showPoints', event.target.checked)}/>
-          </label>
+          
           <UpdateStatus/>
           <h3>PokeTrainer no celular</h3>
           <div className="sp-settings-refresh-row"><div><strong>Gerenciar aparelhos</strong><small>Pareamento, autorização e remoção de acesso.</small></div><button type="button" onClick={()=>{onClose();window.setTimeout(()=>window.dispatchEvent(new Event('poketrainer:mobile-open')),80)}}>Abrir</button></div>
@@ -100,17 +96,6 @@ export default function SettingsPanel({ values, onClose, onSave, onReset, onRefr
             <button type="button" aria-pressed={!draft.toolbarLabels} onClick={() => change('toolbarLabels', false)}>Somente ícones</button>
           </div>
           <p className="sp-settings-help">De Alertas até Configurações. O nome continua disponível ao passar o mouse. Na grade, os botões permanecem compactos.</p>
-          <h3>Painel de streams</h3>
-          <label className="sp-settings-option">
-            <span className="sp-settings-option-icon"><Monitor size={18}/></span>
-            <span className="sp-settings-option-copy"><strong>Travar largura</strong><small>Desative para arrastar a borda. A largura fica salva em todo o hub.</small></span>
-            <input type="checkbox" checked={draft.streamsLocked} onChange={event => change('streamsLocked', event.target.checked)}/>
-          </label>
-          <label className="sp-settings-option">
-            <span className="sp-settings-option-icon"><Monitor size={18}/></span>
-            <span className="sp-settings-option-copy"><strong>Recolher streams</strong><small>Libere espaço para o jogo. A seta lateral reabre o painel.</small></span>
-            <input type="checkbox" checked={draft.streamsCollapsed} onChange={event => change('streamsCollapsed', event.target.checked)}/>
-          </label>
           <h3>Lives</h3>
           <div className="sp-settings-refresh-row">
             <div><strong>Atualizar canais</strong><small>Solicitar uma nova consulta ao Live Manager.</small></div>

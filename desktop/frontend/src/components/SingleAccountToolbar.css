@@ -1,0 +1,31 @@
+.game-viewport:has(>.single-account-toolbar){display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.single-account-toolbar{flex:0 0 auto;border-bottom:1px solid var(--line,#583e2a);background:var(--panel2,#38271a);color:var(--text,#fcf5f0)}
+.single-account-controls{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-height:32px;padding:4px 7px}
+.single-account-identity{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.single-account-identity strong{min-width:0;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.single-account-identity small{color:var(--muted,#c5a892);font-size:9px;white-space:nowrap}
+.single-account-controls button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:24px;padding:3px 7px;border:1px solid var(--tool-border,#896041);border-radius:5px;background:var(--tool-bg,#3d2b1d);color:var(--tool-text,#f4e0d0);font:650 9px 'Segoe UI',sans-serif;cursor:pointer;white-space:nowrap}
+.single-account-controls button[aria-pressed=true]{background:var(--tool-active,#785439);border-color:var(--tool-highlight,#e1aa80);color:white}
+.single-account-controls button:hover:enabled{filter:brightness(1.2)}.single-account-controls button:disabled{opacity:.45;cursor:default}
+.ultra-tool{--tool-border:#7351a1;--tool-bg:#2a1e3d;--tool-text:#e1c6ff;--tool-active:#6b3ca2;--tool-highlight:#c091ff}
+.pass-tool{--tool-border:#91632f;--tool-bg:#352318;--tool-text:#ffd8a6;position:relative}
+.single-account-controls .pass-tool.pass-available{background:linear-gradient(120deg,#ffb746,#ffe28b);border-color:#ffe7a2;color:#382006;animation:pass-reward-glow 1.8s ease-in-out infinite;font-weight:800}
+.pass-ready-badge{display:grid;place-items:center;width:11px;height:11px;border-radius:50%;background:#61330a;color:#fff2c7;font-size:8px}
+.pass-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes pass-reward-glow{0%,100%{box-shadow:0 0 3px #ffd16c66,0 0 0 0 #ffc75c33}50%{box-shadow:0 0 13px #ffd16cbb,0 0 0 4px #ffc75c22}}
+@media(prefers-reduced-motion:reduce){.single-account-controls .pass-tool.pass-available{animation:none;box-shadow:0 0 7px #ffd16c88}}
+.vote-tools{display:flex;--tool-border:#ad6c91;--tool-bg:#3d2233;--tool-text:#f6c7e2;--tool-active:#864564;--tool-highlight:#eda9cf}
+.vote-tools .vote-tool{border-radius:5px 0 0 5px}.vote-tools .vote-reminder-tool{border-radius:0 5px 5px 0;border-left:0;padding-inline:5px;min-width:24px}
+.vote-ready .vote-tool{border-color:#efa8cf;background:#68364f;color:#ffe0f0}
+.pvp-tool{--tool-border:#2e7d74;--tool-bg:#15352f;--tool-text:#a1e9d9;--tool-active:#176c5a;--tool-highlight:#64d6ba}
+.tool-state{width:4px;height:4px;background:currentColor;border-radius:50%;opacity:.35;margin-left:2px}.tool-state.on{opacity:1;box-shadow:0 0 0 2px #ffffff15}.vote-ready-dot{width:5px;height:5px;border-radius:50%;background:#ffe2a4;margin-left:2px}
+.single-account-controls button small{font-size:8px;opacity:.8}.single-account-controls button:focus-visible{outline:2px solid #edcdb4;outline-offset:2px}
+.single-account-saved{display:flex;color:#8bd8c3}.single-account-saved .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.single-account-note{font-size:9px;line-height:1.45;color:var(--muted,#c5a892);padding:0 8px 5px;margin:0;overflow-wrap:anywhere}
+.single-vote-notice{display:flex;gap:10px;align-items:center;padding:4px 8px;background:#302817;color:#ffe0a0;font-size:9px;border-top:1px solid #76603355}.single-vote-notice button{margin-left:auto;min-height:24px;padding:3px 7px;border:1px solid #a47c39;border-radius:4px;background:#57401b;color:#ffedca;font:600 9px 'Segoe UI',sans-serif;cursor:pointer}.single-vote-notice button:disabled{opacity:.45;cursor:default}.single-vote-notice button:focus-visible{outline:2px solid #ffe4ab;outline-offset:2px}.single-vote-status{font-size:9px;color:var(--muted,#c5a892);margin:0;padding:0 8px 5px;line-height:1.5}
+.single-account-surface{flex:1;min-width:0;min-height:0;position:relative;overflow:hidden}
+.single-account-surface>.game-placeholder{height:100%;min-height:0}
+.game-viewport:not(:has(>.single-account-toolbar))>.single-account-surface{height:100%}
+@media(max-width:850px){.single-account-identity{flex-basis:100%}.single-account-identity strong{max-width:240px}.single-account-saved{margin-left:auto}}
+
+.sniper-account-tool{--tool-border:#bd715d;--tool-bg:#422721;--tool-text:#ffd0bb;--tool-active:#914c39;--tool-highlight:#f3a586}

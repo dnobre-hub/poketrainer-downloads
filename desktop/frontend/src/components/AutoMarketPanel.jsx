@@ -197,7 +197,7 @@ export default function AutoMarketPanel({ accounts, activeAccount }) {
   const stockByName = Object.fromEntries((status?.stock || []).map(row => [row.name, row.quantity]))
 
   return <div className="gpm-root">
-    <button type="button" className="gpm-top-tool" onClick={() => setOpen(value => !value)} title="Auto Market">
+    <button type="button" className="gpm-top-tool" aria-expanded={open} onClick={() => setOpen(value => !value)} title="Auto Market">
       <HubIcon name="market"/> <span>Auto Market</span>
     </button>
     {open && createPortal(<section ref={panelRef} className="gpm-hunt-panel" role="dialog" aria-label="Auto Market">
@@ -274,7 +274,9 @@ export default function AutoMarketPanel({ accounts, activeAccount }) {
           <div className="gpm-hunt-message"><span className={`gpm-hunt-status-dot ${status?.state || ''}`}/>
             <div><b>{STATUS[status?.state] || 'Aguardando teste'}</b><p>{status?.detail || 'Use “Ver estoque” para confirmar a leitura antes de ativar.'}</p></div></div>
           <div className="gpm-hunt-actions"><button type="button" onClick={scan} disabled={!bridge()}><RefreshCw size={14}/> Ver estoque</button>
-            <span>O botão Testar de cada linha não gasta gold.</span></div>
+            <span>{bridge()
+              ? 'O botão Testar de cada linha não gasta gold.'
+              : 'A consulta de estoque e o teste de reposição precisam do aplicativo desktop.'}</span></div>
           {status?.state === 'needs-attention' && status?.pendingKey && <div className="gpm-hunt-review">
             <AlertTriangle size={16}/><p>Confira a compra no inventário e o saldo antes de permitir outra tentativa.</p>
             <button type="button" onClick={clear}>Conferi, liberar</button>

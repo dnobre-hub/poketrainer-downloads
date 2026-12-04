@@ -5,23 +5,47 @@
       "label": "PokeTrainer: instalar dependências",
       "type": "process",
       "command": "npm.cmd",
-      "args": ["--prefix", "frontend", "ci"],
+      "args": [
+        "--prefix",
+        "frontend",
+        "ci"
+      ],
       "problemMatcher": [],
-      "options": { "cwd": "${workspaceFolder}" }
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
     },
     {
       "label": "PokeTrainer: compilar edição pública",
       "type": "process",
       "command": "powershell.exe",
-      "args": ["-NoProfile", "-File", "${workspaceFolder}/PUBLICAR_SUPER_POKEIDLE.ps1", "-ReleaseFolder", "${workspaceFolder}/release-vscode-${input:buildName}", "-VersionOverride", "2.0.0"],
+      "args": [
+        "-NoProfile",
+        "-File",
+        "${workspaceFolder}/PUBLICAR_POKETRAINER.ps1",
+        "-ReleaseFolder",
+        "${workspaceFolder}/release-vscode-${input:buildName}",
+        "-VersionOverride",
+        "2.1.1"
+      ],
       "dependsOn": "PokeTrainer: instalar dependências",
       "dependsOrder": "sequence",
-      "group": { "kind": "build", "isDefault": true },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
       "problemMatcher": "$msCompile",
-      "options": { "cwd": "${workspaceFolder}" }
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
     }
   ],
   "inputs": [
-    { "id": "buildName", "type": "promptString", "description": "Nome de uma pasta nova para este build", "default": "local-1" }
+    {
+      "id": "buildName",
+      "type": "promptString",
+      "description": "Nome de uma pasta nova para este build",
+      "default": "local-1"
+    }
   ]
 }

@@ -50,6 +50,6 @@ export default function TrainerWelcome({ onStart }) {
       <div className="launcher-carousel-controls"><div className="launcher-progress-bars">{previews.map((p,i)=><button key={p.id} className={slide===i?'selected':''} aria-label={`Mostrar ${p.title}`} aria-pressed={slide===i} onClick={()=>choose(i)}><span className="launcher-progress-track"><span ref={i===slide?fill:null} className="launcher-progress-fill" style={{transform:`scaleX(${i<slide?1:0})`}}/></span></button>)}</div><button className="launcher-carousel-pause" onClick={()=>setPaused(v=>!v)}>{paused?<Play size={12}/>:<Pause size={12}/>}<span>{paused?'Continuar':'Pausar'}</span></button></div>
     </section>
     <div className="launcher-welcome-copy"><div><span><Sparkles size={12}/> BEM-VINDO À SUA PRÓXIMA AVENTURA</span><h2>Bom ter você por aqui, <em>treinador.</em></h2><p>Sua equipe, seus destinos e suas conquistas. Continue de onde parou.</p></div><span className="launcher-profile-note"><ShieldCheck size={14}/> Seus perfis continuam com você</span></div>
-    <footer className="trainer-launcher-footer"><span>CENTRAL DE AVENTURAS<small>Pronto para mais uma jornada?</small></span><button autoFocus className="trainer-start" onClick={onStart}>INICIAR AVENTURA <ArrowRight size={20}/></button></footer>
+    <footer className="trainer-launcher-footer"><span>CENTRAL DE AVENTURAS<small>Pronto para mais uma jornada?</small></span><button autoFocus className="trainer-start" onClick={onStart}>ABRIR HUB <ArrowRight size={20}/></button></footer>
   </main>
 }

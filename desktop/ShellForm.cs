@@ -84,7 +84,7 @@ public sealed partial class ShellForm : Form
 
     // HUD + estatísticas da sessão, por conta e sem navegar fora do PokeIdle.
     // Isolado no contexto de cada conta; observador registra apenas deltas.
-
+    
     // O motor de compras fica em AutoMarketEngine.cs (classe parcial).
 
     private const string GameAlertObserverScript = """
@@ -743,7 +743,7 @@ public sealed partial class ShellForm : Form
         accountIdentities=new AccountIdentityRegistry(Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"G_Pokefarm","account-nicks.json"));
         CarregarContasPermitidasLive();
-        Text = $"POKETRAINER V{WindowBrand.VersionLabel}";
+        Text = "POKETRAINER";
         Icon=WindowBrand.Hub();
         StartPosition = FormStartPosition.CenterScreen;
         MinimumSize = new Size(1100, 700);
@@ -1219,7 +1219,9 @@ public sealed partial class ShellForm : Form
                 string platform=platformEl.GetString()!;
                 var channels=rows.EnumerateArray().Take(500).Where(c=>c.ValueKind==JsonValueKind.Object&&c.TryGetProperty("name",out var n)&&n.ValueKind==JsonValueKind.String&&Regex.IsMatch(n.GetString()??"","^[A-Za-z0-9_.-]{2,25}$")).Select(c=>new{name=c.GetProperty("name").GetString()!,online=c.TryGetProperty("online",out var on)&&on.ValueKind==JsonValueKind.True}).DistinctBy(c=>c.name,StringComparer.OrdinalIgnoreCase).ToArray();
                 bool added=false;foreach(var c in channels)if(!watchedChannels.Any(w=>w.Platform==platform&&w.Name.Equals(c.name,StringComparison.OrdinalIgnoreCase))&&watchedChannels.Count<500){watchedChannels.Add(new(platform,c.name));added=true;}
-                interfaceWebView.CoreWebView2?.PostWebMessageAsJson(JsonSerializer.Serialize(new{type="gpokefarm:game-bonus-channels",accountId,platform,channels,needsSelectors=false,observedAt=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}));
+                var catalogue=new{type="gpokefarm:game-bonus-channels",accountId,platform,channels,authoritative=true,needsSelectors=false,observedAt=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()};
+                officialPartnerCatalogues[(accountId,platform)]=catalogue;
+                PostHuntMessage(catalogue);
                 if(added)nextStreamCheckUtc=DateTime.MinValue;
                 return;
             }
@@ -1231,12 +1233,15 @@ public sealed partial class ShellForm : Form
                     else gameEventAccounts.Remove(accountId);
                 }
                 else {ClearStreamBoosts(accountId);accountIdentities.Unverify(accountId);gameEventAccounts.Remove(accountId);}
+                if (VerifiedPersonalNick(accountId) != null) _ = RestorePersonalToolsAsync(accountId);
+                else ResetPersonalTools(accountId);
                 interfaceWebView.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new {
                     type="gpokefarm:alert-monitor-status",accountId,state=gameEventAccounts.Contains(accountId)?"ready":"limited",
                     source="sessao-eventos",detail=gameEventAccounts.Contains(accountId)?"Drops e shinies acompanhados pelo fluxo da conta.":"Aguardando conexão e identificação da conta."
                 }));
                 return;
             }
+            if(type.GetString()=="spk:personal-tools-state") {ReceivePersonalTools(accountId,msg);return;}
             if(type.GetString()=="spk:item-event") {ReceiveOwnedItem(accountId,msg);return;}
             if(type.GetString()=="spk:shiny-event")
             {
@@ -1321,7 +1326,7 @@ public sealed partial class ShellForm : Form
                 string? command = message.GetString();
                 if (command == "gpokefarm:ready")
                 {
-                    Text = $"POKETRAINER V{WindowBrand.VersionLabel}";
+                    Text = "POKETRAINER";
                     PublicarContasPermitidasLive();
                 }
 
@@ -1529,10 +1534,9 @@ public sealed partial class ShellForm : Form
                     !message.TryGetProperty("accountId", out var alertAccount) ||
                     !alertAccount.TryGetInt32(out int notifyAccount) || notifyAccount < 1 || notifyAccount > MaxAccounts)
                     return;
-                bool accountOnScreen=pokemonBrowsers.TryGetValue(notifyAccount,out var game)&&game.Visible;
-                if (Visible&&WindowState!=FormWindowState.Minimized&&(ContainsFocus||Form.ActiveForm==this)&&(accountOnScreen||alertOverlayBounds!=null))return;
                 string toastText = alertTitle;
                 string? toastType=message.TryGetProperty("eventType",out var eventType)&&eventType.ValueKind==JsonValueKind.String?eventType.GetString():null;
+                if(toastType is not("item" or "shiny-seen" or "shiny-captured"))return;
                 if(GameAlertToastHost.IsShinyType(toastType)&&message.TryGetProperty("pokemon",out var shinyName)&&shinyName.ValueKind==JsonValueKind.String&&shinyName.GetString() is string name&&name.Trim().Length is >0 and <=80)
                     toastText=(toastType=="shiny-captured"?"Shiny Capturado: ":"Shiny Avistado: ")+name.Trim();
                 if (message.TryGetProperty("item", out var toastItem) && toastItem.ValueKind == JsonValueKind.String &&
@@ -1563,6 +1567,16 @@ public sealed partial class ShellForm : Form
             if(type.GetString()=="gpokefarm:pvp-watch"){
                 pvpWatching=message.TryGetProperty("visible",out var visible)&&visible.ValueKind==JsonValueKind.True;
                 if(pvpWatching){foreach(int id in pokemonBrowsers.Keys.ToArray())_=ReadPvpAsync(id);}else _=StopPvpAsync();return;
+            }
+            if(type.GetString() is "gpokefarm:single-tools-get" or "gpokefarm:single-tools-action")
+            {
+                if(message.TryGetProperty("accountId",out var account) && account.TryGetInt32(out int id) && id is >=1 and <=4)
+                {
+                    if(type.GetString()=="gpokefarm:single-tools-get") {_=ReadPersonalToolsAsync(id);_=ReadUltraStatesAsync(new[]{id});}
+                    else if(message.TryGetProperty("action",out var action) && action.GetString() is "vote" or "pvp" or "vote-reminder" or "pass")
+                        _=RunPersonalActionAsync(id,action.GetString()!,message.TryGetProperty("enabled",out var enabled) && enabled.ValueKind==JsonValueKind.True);
+                }
+                return;
             }
             if(type.GetString()=="gpokefarm:display-settings-get"){PublishDisplaySettings();return;}
             if(type.GetString()=="gpokefarm:toggle-borderless"){ToggleBorderless();return;}
@@ -1715,6 +1729,7 @@ public sealed partial class ShellForm : Form
                 return;
             }
             if(type.GetString()=="gpokefarm:stream-boosts-get"){SendStreamBoosts();return;}
+            if(type.GetString()=="gpokefarm:official-partners-get"){SendOfficialPartnerCatalogues();return;}
             if(type.GetString()=="gpokefarm:live-channel-exclusions-get"){SendChannelExclusions();return;}
             if(type.GetString()=="gpokefarm:live-channel-exclusions-set"){ChangeChannelExclusions(message);return;}
             if(type.GetString()=="gpokefarm:bonus-log-export"){ExportBonusLog();return;}
@@ -1830,6 +1845,7 @@ public sealed partial class ShellForm : Form
             browser.ZoomFactorChanged+=(_,_)=>{if(mobileActionAccount==id)return;if(browser.IsDisposed||browser.CoreWebView2==null||Math.Abs(browser.ZoomFactor-DesiredAccountZoom(id))<.001)return;int percent=(int)Math.Round(browser.ZoomFactor*100);if(percent>=50&&percent<=150)SetAccountZoom(id,percent,displayGridMode);};
             browser.CoreWebView2.Settings.IsStatusBarEnabled = false;
             await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(GridLayoutScript.Value);
+            await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(PersonalToolsScript.Value);
             // Install before navigation, so each account receives its own event stream.
             await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(MarketReaderScript.Value);
             await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(PvpReaderScript.Value);
@@ -1838,6 +1854,7 @@ public sealed partial class ShellForm : Form
             await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(GameAlertObserverScript);
             await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(AutoMarketObserverScript);
             browser.CoreWebView2.NavigationStarting += (_, _) => {ClearStreamBoosts(id);accountIdentities.Unverify(id);gameEventAccounts.Remove(id);
+                ResetPersonalTools(id);
                 NotifyAlertMonitor(id,"limited","Aguardando conexão e login da conta.");};
             browser.CoreWebView2.WebMessageReceived += (_, args) => ReceiveGameAlert(id, args);
             browser.CoreWebView2.NavigationCompleted += (_, nav) =>
@@ -1911,6 +1928,7 @@ public sealed partial class ShellForm : Form
             AplicarRecorteAlertas(browser);
             browser.BringToFront();
         }
+        PositionInternalVote();
     }
 
     // Nao oculta/descarta/recarrega o navegador real do jogo.
@@ -2416,6 +2434,7 @@ public sealed partial class ShellForm : Form
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
         closingApplication = true;
+        internalVotePanel?.Dispose();
         StopMobile();
         if (liveManagerForm != null && !liveManagerForm.IsDisposed)
             liveManagerForm.Close();

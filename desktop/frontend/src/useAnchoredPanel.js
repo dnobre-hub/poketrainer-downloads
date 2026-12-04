@@ -9,11 +9,13 @@ export default function useAnchoredPanel(open,ref,{overlay,width=650,height=null
     const position=()=>{
       const el=ref.current;if(!el)return
       if(anchor){
-        const button=document.querySelector('.functions-trigger')||fallbackRef?.current
+        const button=fallbackRef?.current||document.querySelector('.hub-function-items button[aria-expanded="true"]')||document.querySelector('.functions-trigger')
         const b=button?.getBoundingClientRect(),rail=document.querySelector('.account-rail')?.getBoundingClientRect()
         const left=Math.max(12,rail?rail.right+8:b?.left||12)
         const w=Math.max(260,Math.min(width,innerWidth-left-12))
-        const top=Math.max(12,Math.min(rail?(b?.top||rail.top):(b?.bottom||60)+8,innerHeight-220))
+        // Every tool starts below the same toolbar, independent of its sidebar row.
+        const toolbar=document.querySelector('.main-nav')?.getBoundingClientRect()
+        const top=Math.max(12,Math.min(toolbar?.bottom!=null?toolbar.bottom+8:rail?rail.top+8:(b?.bottom||52)+8,innerHeight-252))
         el.style.position='fixed';el.style.left=`${Math.min(left,innerWidth-w-12)}px`;el.style.top=`${top}px`
         el.style.right='auto';el.style.bottom='auto';el.style.width=`${w}px`;el.style.maxHeight=`${innerHeight-top-12}px`
         if(height!==null)el.style.height=`${Math.min(height,innerHeight-top-12)}px`

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Zap, Crosshair, Sparkles } from 'lucide-react'
 import { activeBoosts } from '../streamBoosts.mjs'
 const icons={xp:Zap,captura:Crosshair,shiny:Sparkles}
-function BoostIcon({boost}){
+export function BoostIcon({boost}){
  const[failed,setFailed]=useState(false),Fallback=icons[boost.kind]
  return failed?<Fallback size={15} aria-hidden="true"/>:<img src={boost.icon} alt="" width="18" height="18" loading="lazy" onError={()=>setFailed(true)}/>
 }

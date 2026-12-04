@@ -34,5 +34,5 @@ static class Program
             if (launcher.ShowDialog() != DialogResult.OK) return;
         }
         Application.Run(new G_Pokefarm.ShellForm());
-    }
+    }    
 }

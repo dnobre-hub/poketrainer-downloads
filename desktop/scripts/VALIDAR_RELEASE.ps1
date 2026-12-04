@@ -1,7 +1,7 @@
 param([Parameter(Mandatory=$true)][string]$ReleaseFolder)
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath($ReleaseFolder)
-foreach($name in @('SUPER_POKEIDLE.exe','SUPER_POKEIDLE.dll','SUPER_POKEIDLE.runtimeconfig.json','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','online-services.json','ui\index.html')) {
+foreach($name in @('POKETRAINER.exe','POKETRAINER.dll','POKETRAINER.runtimeconfig.json','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','online-services.json','ui\index.html')) {
     if(!(Test-Path -LiteralPath (Join-Path $root $name) -PathType Leaf)){throw "Arquivo essencial ausente: $name"}
 }
 $forbidden=Get-ChildItem -LiteralPath $root -File -Recurse | Where-Object {

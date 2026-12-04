@@ -11,7 +11,7 @@ import {
   SortableContext,
   useSortable,
   sortableKeyboardCoordinates,
-  verticalListSortingStrategy,
+  rectSortingStrategy,
 } from '@dnd-kit/sortable'
 import { Plus, X, GripVertical } from 'lucide-react'
 import './AccountTabs.css'
@@ -31,9 +31,9 @@ function SortableAccount({ account, position, active, profile, onSelect, onRemov
     ? `Lv ${profile.trainerLevel}`
     : profile?.gameLoggedIn === false ? 'Não logado' : 'Verificando…'
 
-  // Apenas translateX: nunca aplicar scale nem translateY às abas.
+  // Cards occupy a compact two-column grid. Preserve their size while dragging.
   const verticalTransform = transform
-    ? `translate3d(0px, ${transform.y}px, 0px)`
+    ? `translate3d(${transform.x}px, ${transform.y}px, 0px)`
     : undefined
 
   return (
@@ -109,6 +109,8 @@ export default function AccountTabs({
     const last = items[items.length - 1].getBoundingClientRect()
 
     limitsRef.current = {
+      left: viewport.left,
+      right: viewport.right,
       top: Math.max(viewport.top, first.top),
       bottom: Math.min(viewport.bottom, last.bottom),
     }
@@ -117,7 +119,7 @@ export default function AccountTabs({
   // Mant?m o arraste dentro dos limites verticais da lista.
   const keepInsideTabs = useCallback(({ transform, activeNodeRect }) => {
     const limits = limitsRef.current
-    if (!limits || !activeNodeRect) return { ...transform, x: 0 }
+    if (!limits || !activeNodeRect) return transform
 
     const minimum = limits.top - activeNodeRect.top
     const maximum = limits.bottom - activeNodeRect.bottom
@@ -126,7 +128,7 @@ export default function AccountTabs({
 
     return {
       ...transform,
-      x: 0,
+      x: Math.max(limits.left-activeNodeRect.left, Math.min(limits.right-activeNodeRect.right, transform.x)),
       y: Math.max(low, Math.min(high, transform.y)),
     }
   }, [])
@@ -160,7 +162,7 @@ export default function AccountTabs({
       >
         <SortableContext
           items={accounts.map((account) => account.id)}
-          strategy={verticalListSortingStrategy}
+          strategy={rectSortingStrategy}
         >
           <div className="account-list" ref={listRef}>
             {accounts.map((account, index) => (
@@ -179,6 +181,7 @@ export default function AccountTabs({
         </SortableContext>
       </DndContext>
 
+      {accounts.length < 4 && <>
       <button
         type="button"
         className="add-account"
@@ -189,6 +192,7 @@ export default function AccountTabs({
       >
         <Plus size={14} /><span>Nova conta</span>
       </button>
+      </>}
       {children}
       <span className="count-label">{accounts.length}/4 contas</span>
     </div>

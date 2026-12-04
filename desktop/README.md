@@ -1,8 +1,8 @@
-# POKETRAINER V2 — código público para PC
+# POKETRAINER — código público para PC
 
-Fontes da edição pública **2.0.0**, com o hub Windows Forms/WebView2 e a interface React. O código próprio é distribuído sob a [licença MIT](../LICENSE). Veja também [materiais de terceiros](../THIRD_PARTY.md) e [histórico de versões](../CHANGELOG.md).
+Fontes da edição pública **2.1.1**, com o hub Windows Forms/WebView2 e a interface React. O código próprio é distribuído sob a [licença MIT](../LICENSE). Veja também [materiais de terceiros](../THIRD_PARTY.md) e [histórico de versões](../CHANGELOG.md).
 
-Esta árvore contém apenas a edição pública. Auto Sniper, painéis exclusivos da edição pessoal, ferramentas de emissão de licenças, servidor e dados de contas não estão incluídos. Cada pessoa entra com suas próprias contas; nenhum login acompanha o código.
+Esta árvore contém apenas a edição pública. Auto Sniper, o painel Prey da edição pessoal, ferramentas de emissão de licenças, servidor e dados de contas não estão incluídos. A barra de ações por conta, a votação interna, os bônus e o catálogo automático de parceiros estão incluídos. Cada pessoa entra com suas próprias contas; nenhum login acompanha o código.
 
 ## Abrir no VS Code
 
@@ -22,13 +22,13 @@ No PowerShell, dentro de `desktop/`:
 
 ```powershell
 npm.cmd --prefix frontend ci
-.\PUBLICAR_SUPER_POKEIDLE.ps1 -ReleaseFolder "$PWD\release-publica-local" -VersionOverride 2.0.0
+.\PUBLICAR_POKETRAINER.ps1 -ReleaseFolder "$PWD\release-publica-local" -VersionOverride 2.1.1
 .\scripts\VALIDAR_RELEASE.ps1 -ReleaseFolder "$PWD\release-publica-local"
 ```
 
 O publicador exige uma pasta de destino nova e vazia. Para repetir, escolha outro nome. O resultado inclui o runtime .NET, a interface em `ui/` e a configuração pública dos serviços. Ele não copia perfis do Windows nem credenciais.
 
-Execute `release-publica-local/SUPER_POKEIDLE.exe`. O nome interno do executável é preservado por compatibilidade; o nome exibido é **POKETRAINER V2**. Feche uma instância anterior antes de executar outra.
+Execute `release-publica-local/POKETRAINER.exe`. O executável e o nome exibido são **POKETRAINER**. Feche uma instância anterior antes de executar outra.
 
 Para desenvolver apenas a interface, execute `npm.cmd --prefix frontend run dev`. O navegador mostra uma prévia; abrir contas reais exige o aplicativo Windows.
 
@@ -39,7 +39,7 @@ Instale o Inno Setup 7. Obtenha o bootstrapper Evergreen do WebView2 pela [pági
 Execute no PowerShell:
 
 ```powershell
-.\installer\PREPARAR_E_CRIAR_SETUP.ps1 -Version 2.0.0
+.\installer\PREPARAR_E_CRIAR_SETUP.ps1 -Version 2.1.1
 ```
 
 O resultado fica em `installer/Output/POKETRAINER_Setup.exe`. O script valida a assinatura Microsoft do pré-requisito antes de usá-lo. A geração do setup não assina o aplicativo com um certificado próprio.

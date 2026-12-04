@@ -21,7 +21,7 @@
   let reading = false, liveSocket = null, pendingTravel = null;
   const readRequests=new Set(),evolutionQueries=new Map();
   let alertEpoch='',alertSequence=0,lastAlertStatus=0;
-  const itemNames=new Map();
+  const itemNames=new Map();let marketItemIds=null;
   const dropFallbackNames=new Map([[70000,'Bronze Boss Token'],[70011,'Key Fragment'],[70012,'Shiny Stone Fragment'],[70013,'Bicycle Fragment'],[70014,'Mega Stone Fragment'],[70015,'Mega Shiny Stone Fragment'],[70017,'Shiny Egg Fragment'],[70018,'Sacrifice Bone'],[59194,'Elemental TM Disk Fragment'],[40530,'AoE TM Disk Piece']]);
   const sessionItemIcons=new Map();
   const partnerSignatures=new Map();
@@ -110,6 +110,7 @@
 
   function capture(message, socket) {
     if(message?.t!=='welcome'&&(!liveSocket||socket!==liveSocket))return;
+    try{window.__spkSales?.capture(message,socket,lastIdentity)}catch{}
     try{window.__spkPvp?.capture(message,socket)}catch{}
     try{window.__spkPrey?.capture(message,socket)}catch{}
     try{window.__spkPersonalTools?.capture(message,socket)}catch{}
@@ -142,7 +143,7 @@
           if(!Number.isSafeInteger(qty)||qty<1||qty>1000000)continue;
           const name=typeof d.nome==='string'?d.nome:typeof d.name==='string'?d.name:itemNames.get(Number(d.itemId))||dropFallbackNames.get(Number(d.itemId))||`Item #${Number(d.itemId)||'?'}`;
           window.chrome?.webview?.postMessage({type:'spk:item-event',eventId:`${packetId}:${index}:drop:${dropIndex}`,actorNick:lastIdentity,
-            item:name.slice(0,100),icon:sessionItemIcons.get(Number(d.itemId))??null,itemId:Number.isSafeInteger(Number(d.itemId))&&Number(d.itemId)>0?Number(d.itemId):null,quantity:qty,origin:'battle',outland:/outland/i.test(String(hunts.find(h=>h.slug===player.huntSlug)?.regiao??hunts.find(h=>h.slug===player.huntSlug)?.region??'')+' '+String(player.huntSlug??''))});
+            marketEligible:marketItemIds?marketItemIds.has(Number(d.itemId)):null,item:name.slice(0,100),icon:sessionItemIcons.get(Number(d.itemId))??null,itemId:Number.isSafeInteger(Number(d.itemId))&&Number(d.itemId)>0?Number(d.itemId):null,quantity:qty,origin:'battle',outland:/outland/i.test(String(hunts.find(h=>h.slug===player.huntSlug)?.regiao??hunts.find(h=>h.slug===player.huntSlug)?.region??'')+' '+String(player.huntSlug??''))});
         }
       });
       for(const e of events){
@@ -173,7 +174,8 @@
       boostSignatures.clear();
       boostValues.clear();
       alertEpoch=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);alertSequence=0;
-      try{window.__spkSniper?.catalog(message.itensNossos);window.__spkSniper?.updateState(message.estado);window.__spkSniper?.mergeCatalog(message.mercado?.catalogo)}catch{}
+      marketItemIds=Array.isArray(message.mercado?.catalogo)?new Set(message.mercado.catalogo.map(i=>i.id)):null;
+      try{window.__spkSniper?.catalog(message.mercado?.catalogo||[]);window.__spkSniper?.updateState(message.estado);window.__spkSniper?.mergeCatalog(message.mercado?.catalogo)}catch{}
       itemNames.clear();sessionItemIcons.clear();for(const item of [...(message.itensNossos||[]),...(message.mercado?.catalogo||[])].slice(0,10000))if(Number.isSafeInteger(item.id)){
         if(typeof(item.nome??item.name)==='string')itemNames.set(item.id,(item.nome??item.name).slice(0,100));
         if(typeof item.icon==='string'&&item.icon.length<200&&/^[\w/.-]+$/.test(item.icon)&&!item.icon.includes('..'))sessionItemIcons.set(item.id,item.icon.startsWith('/')?item.icon:'/assets/'+(item.icon.startsWith('site/')?item.icon:'site/assets/items/'+item.icon));
@@ -342,8 +344,8 @@
       if (!cataloguePrepared && species.size) {
         try {
           let timer;
-          const [moves,sheets,adjustments,outland,evolutions,orre,megas,remapping,gym,overrideResponse] = await Promise.race([
-            Promise.all([import('/shared/golpes-especiais.mjs'),import('/shared/golpes-planilhas.mjs'),import('/shared/ajustes-especie-espelho.mjs'),import('/shared/herdar-base-outland.mjs'),import('/shared/evolucoes-cruzadas.mjs'),import('/shared/herdar-golpes-orre.mjs'),import('/shared/megas.mjs'),import('/shared/outland.mjs'),import('/shared/ginasios.mjs'),fetchOriginal('/assets/creatures-audit-overrides.json',{signal:AbortSignal.timeout(6000)})]),
+          const [moves,sheets,adjustments,outland,evolutions,megas,remapping,gym,overrideResponse] = await Promise.race([
+            Promise.all([import('/shared/golpes-especiais.mjs'),import('/shared/golpes-planilhas.mjs'),import('/shared/ajustes-especie-espelho.mjs'),import('/shared/herdar-base-outland.mjs'),import('/shared/evolucoes-cruzadas.mjs'),import('/shared/megas.mjs'),import('/shared/outland.mjs'),import('/shared/ginasios.mjs'),fetchOriginal('/assets/creatures-audit-overrides.json',{signal:AbortSignal.timeout(6000)})]),
             new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),7000)})
           ]).finally(()=>clearTimeout(timer));
           const list=[...rawSpecies.values()].map(s=>({...s,attacks:s.attacks.map(a=>({...a}))}));
@@ -358,7 +360,6 @@
           outland.herdarBaseOutland(list);
           evolutions.aplicarCadeiasTruncadas(list);evolutions.normalizarEvolveLevel600(list);
           for(const s of list)s.attacks=moves.golpesDaFicha(s);
-          orre.herdarGolpesOrre(list);
           evolutions.aplicarEvolucoesEntreGeracoes(list);
           evolutions.corrigirNiveisDeEvolucao(list);
           list.push(...megas.criarEspeciesMega(list));
@@ -368,7 +369,7 @@
           catalogueError=catalogueSeen.size===cataloguePaths.size?null:'Catálogo incompleto: aguardando arquivos públicos do jogo.';
           cataloguePrepared=true;
           try{window.__spkSniper?.species(species,true)}catch{}
-        } catch { catalogueError='Catálogo parcial: não foi possível aplicar todas as bases e golpes atuais do jogo.'; }
+        } catch (failure) { catalogueError='Catálogo parcial: '+String(failure?.message||'não foi possível aplicar todas as bases e golpes atuais do jogo').slice(0,180); }
       }
       if([...readRequests].some(id=>id.startsWith('evo:'))){
         const evolution=await evolutionSnapshot();

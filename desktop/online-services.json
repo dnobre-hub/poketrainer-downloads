@@ -1,5 +1,5 @@
 {
     "KickBaseUrl":  "https://super-pokeidle-backend.onrender.com/",
     "TwitchBaseUrl":  "https://super-pokeidle-backend.onrender.com/",
-    "UpdateManifestUrl":  "https://github.com/dnobre-hub/super-pokeidle-downloads/releases/latest/download/update.json"
+    "UpdateManifestUrl":  "https://github.com/dnobre-hub/poketrainer-downloads/releases/latest/download/update.json"
 }

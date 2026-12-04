@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 namespace G_Pokefarm;
 internal static class WindowBrand
 {
-    internal static string VersionLabel => typeof(WindowBrand).Assembly.GetName().Version is { Major: >= 2 } ? "2" : typeof(WindowBrand).Assembly.GetName().Version?.ToString(3) ?? "2";
+    internal static string VersionLabel => typeof(WindowBrand).Assembly.GetName().Version?.ToString(3) ?? "2.1.1";
 
     internal static Icon Hub()=>Icon.ExtractAssociatedIcon(Application.ExecutablePath)??(Icon)SystemIcons.Application.Clone();
     internal static Icon Live(bool bright)

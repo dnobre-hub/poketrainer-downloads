@@ -1,6 +1,17 @@
 # Histórico de versões públicas
 
-O nome visual do produto permanece **POKETRAINER V2**. A versão técnica do aplicativo atual é **2.0.0**. Revisões desta página ou da documentação não criam uma nova versão do instalador.
+O nome do produto é **POKETRAINER**. A versão atual é **2.1.1**, exibida separadamente como `v2.1.1`. Revisões desta página ou da documentação não criam uma nova versão do instalador.
+
+## [2.1.1 — POKETRAINER](https://github.com/dnobre-hub/poketrainer-downloads/releases/tag/v2.1.1) — 2026-12-04
+
+- Nome POKETRAINER na janela, no instalador e no executável, sem V2 no nome do produto.
+- Indicador v2.1.1 entre CONTAS e o total de contas na coluna lateral.
+- /hunt corrigido para os módulos atuais do jogo: catálogo, Megas, atributos e recompensas voltam a ser preparados para a recomendação de caça.
+- Lista de parceiros recebida do jogo, incluindo entradas novas e remoções, preservando saldos e a separação por conta e plataforma.
+- Bônus reais da conta selecionada; sem bônus ativos, o bloco desaparece.
+- Votação dentro do hub usando o perfil já aberto da conta. Autorização do site e CAPTCHA continuam manuais quando solicitados.
+- Código público atualizado, sem perfis, sessões, servidor, ferramentas de licença ou Auto Sniper.
+- Repositório e página passam a usar o endereço poketrainer-downloads.
 
 ## Página — títulos com relevo dourado — 2026-11-30
 
@@ -59,7 +70,7 @@ O nome visual do produto permanece **POKETRAINER V2**. A versão técnica do apl
 - Decoração com Pokémon, trilha de treinador e tema cobre e dourado.
 - Vídeo de demonstração do celular, com contas fictícias, compras simuladas e avisos.
 
-## [2.0.0 — POKETRAINER V2](https://github.com/dnobre-hub/super-pokeidle-downloads/releases/tag/v2.0.0) — 2026-11-30
+## [2.0.0 — POKETRAINER V2](https://github.com/dnobre-hub/poketrainer-downloads/releases/tag/v2.0.0) — 2026-11-30
 
 - Nova identidade POKETRAINER, tema cobre e dourado e ícone de Pokébola.
 - Nova abertura com seis prévias da edição pública e botão para iniciar o hub.
@@ -67,13 +78,13 @@ O nome visual do produto permanece **POKETRAINER V2**. A versão técnica do apl
 - Download antigo `SUPER_POKEIDLE_Setup.exe` mantido como cópia idêntica de compatibilidade na release V2.
 - Edição pública sem código de ativação e sem Auto Sniper.
 
-## [1.0.9 — SUPER POKEIDLE](https://github.com/dnobre-hub/super-pokeidle-downloads/releases/tag/v1.0.9) — 2026-11-25
+## [1.0.9 — SUPER POKEIDLE](https://github.com/dnobre-hub/poketrainer-downloads/releases/tag/v1.0.9) — 2026-11-25
 
 - Auto Sniper removido da interface pública e do mecanismo nativo.
 - Auto Market, /hunt, lives e modo de grade mantidos.
 - Uso sem código de ativação.
 
-## [1.0.8 — SUPER POKEIDLE](https://github.com/dnobre-hub/super-pokeidle-downloads/releases/tag/v1.0.8) — 2026-11-25
+## [1.0.8 — SUPER POKEIDLE](https://github.com/dnobre-hub/poketrainer-downloads/releases/tag/v1.0.8) — 2026-11-25
 
 - Instalação e uso públicos sem licença ou código de ativação.
 - Serviços de Twitch e Kick atualizados para acesso público.

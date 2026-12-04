@@ -2,7 +2,7 @@
 #define ReleaseDir "..\release-publico-poketrainer-v2"
 #endif
 #ifndef MyAppVersion
-#define MyAppVersion "2.0.0"
+#define MyAppVersion "2.1.1"
 #endif
 [Setup]
 AppId={{5A398145-B25A-4A4D-91B7-6DA92A9D837C}
@@ -13,7 +13,7 @@ AppPublisher=POKETRAINER
 AppComments=Hub para PokeIdle e lives
 DefaultDirName={autopf}\POKETRAINER
 DefaultGroupName=POKETRAINER
-UninstallDisplayIcon={app}\SUPER_POKEIDLE.exe
+UninstallDisplayIcon={app}\POKETRAINER.exe
 OutputDir=Output
 OutputBaseFilename=POKETRAINER_Setup
 AppMutex=Local\SUPER_POKEIDLE.Desktop
@@ -48,10 +48,10 @@ Source: "{#ReleaseDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 Type: files; Name: "{autoprograms}\SUPER POKEIDLE.lnk"
 Type: files; Name: "{autodesktop}\SUPER POKEIDLE.lnk"
 [Icons]
-Name: "{autoprograms}\POKETRAINER"; Filename: "{app}\SUPER_POKEIDLE.exe"; WorkingDir: "{app}"
-Name: "{autodesktop}\POKETRAINER"; Filename: "{app}\SUPER_POKEIDLE.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{autoprograms}\POKETRAINER"; Filename: "{app}\POKETRAINER.exe"; WorkingDir: "{app}"
+Name: "{autodesktop}\POKETRAINER"; Filename: "{app}\POKETRAINER.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 [Run]
-Filename: "{app}\SUPER_POKEIDLE.exe"; Description: "Abrir POKETRAINER"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\POKETRAINER.exe"; Description: "Abrir POKETRAINER"; Flags: nowait postinstall skipifsilent
 [Code]
 function ValidRuntimeVersion(Root: Integer): Boolean;
 var Version: String;

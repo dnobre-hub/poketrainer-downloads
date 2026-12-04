@@ -11,7 +11,7 @@ export default function UpdateNotice(){
     const check=()=>{if(Date.now()-lastCheck<5*60*1000)return;lastCheck=Date.now();bridge.postMessage({type:'gpokefarm:check-updates'})}
     const receive=e=>{const data=e.data;if(data?.type!=='gpokefarm:update-status')return
       if(data.state==='available'&&typeof data.version==='string')setUpdate(data)
-      else if(['current','unconfigured','unpublished','error'].includes(data.state))setUpdate(null)
+      else if(['current','unconfigured','unpublished','error','store'].includes(data.state))setUpdate(null)
     }
     bridge.addEventListener('message',receive)
     const initial=setTimeout(check,7000),periodic=setInterval(check,30*60*1000)

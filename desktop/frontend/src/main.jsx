@@ -16,3 +16,6 @@ import './CompactHub.css'
 
 import './CopperTheme.css'
 import './UnifiedPanels.css'
+
+import './components/HubNavigation.css'
+import './PanelPresentation.css'

@@ -1,5 +1,5 @@
 import StreamChannelList from './StreamChannelList'
-import { completeKickRoster, isKickRosterChannel, completeTwitchRoster, isTwitchRosterChannel } from '../kickRoster.mjs'
+import { accountChannelRows } from '../streamCatalog.mjs'
 import PlatformBoosts from './PlatformBoosts'
 import { LockKeyhole, LoaderCircle } from 'lucide-react'
 import './MonitorSidebar.css'
@@ -22,8 +22,7 @@ function AccountStreamCard({ account, streams=[],gameBonus,bonusClock, streamBoo
     if(snapshot&&bonusClock>=snapshot.observedAt&&bonusClock-snapshot.observedAt<90000){
       for(const row of snapshot.rows||[]){if(!row.online||!row.name)continue;const existing=rows.find(s=>s.name.toLowerCase()===row.name.toLowerCase());if(existing){if(existing.online==null)rows[rows.indexOf(existing)]={...existing,online:true}}else rows.push({...row,accountId:account.id,platform,online:true})}
     }
-    if(platform==='Kick')return completeKickRoster(rows,account.id,excludedChannels?.[account.id])
-    return completeTwitchRoster(rows,account.id,excludedChannels?.[account.id])
+    return accountChannelRows(rows,account.id,platform,excludedChannels?.[account.id])
   }
   return <article className="gm-account-card">
     <div className="gm-account-heading">
@@ -79,8 +78,7 @@ function StreamsPanel({ accounts, profiles, streams, onOpenStream, onOpenKickRew
 export default function MonitorSidebar({ accounts: allAccounts, enabledAccounts = [1,2,3,4], excludedChannels, profiles = {}, browserStates = {}, streams: allStreams = [], streamCheckedAt = null, gameBonus = {}, bonusClock = Date.now(), streamBoosts = {}, onOpenStream, onOpenKickRewards }) {
   const enabled = new Set(enabledAccounts.map(Number))
   const accounts = allAccounts.filter(a=>enabled.has(Number(a.id)))
-  const streams = allStreams.filter(s=>enabled.has(Number(s.accountId))&&(s.platform==='Kick'
-    ?isKickRosterChannel(s.name):isTwitchRosterChannel(s.name)))
+  const streams = allStreams.filter(s=>enabled.has(Number(s.accountId))&&['Twitch','Kick'].includes(s.platform))
   const hasAuthenticatedAccount = accounts.some(a => profiles[a.id]?.gameLoggedIn === true)
   const isChecking = accounts.some(a => profiles[a.id]?.gameLoggedIn == null &&
     browserStates[a.id]?.state !== 'error')
