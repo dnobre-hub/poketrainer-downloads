@@ -1,6 +1,16 @@
 # Histórico de versões públicas
 
-O nome do produto é **POKETRAINER**. A versão atual é **2.1.1**, exibida separadamente como `v2.1.1`. Revisões desta página ou da documentação não criam uma nova versão do instalador.
+O nome do produto é **POKETRAINER**. A versão atual é **2.1.2**, exibida separadamente como `v2.1.2`. Revisões desta página ou da documentação não criam uma nova versão do instalador.
+
+## [2.1.2 — POKETRAINER](https://github.com/dnobre-hub/poketrainer-downloads/releases/tag/v2.1.2) — 2026-12-10
+
+- Configurações de FPS, recarga automática, notificações por computador/celular e contas no painel de configurações.
+- Início direto com o Windows; contas abrem juntas e as lives aguardam todas ficarem verdes mais 1 ou 2 minutos.
+- Lives apenas das contas marcadas, silenciadas por padrão, com opção de continuar em segundo plano.
+- Contador real de contas e lives na bandeja; fechamento e restauração preservam canais.
+- Live Manager com visual corrigido, chats ocultáveis na Twitch e Kick e BetterTTV opcional.
+- Cabeçalhos sem faixas de degradê, oito novas capturas e links de download atualizados.
+- Fontes públicos e hashes acompanham a release. Sem dados de contas, servidor, Auto Sniper ou Prey pessoal.
 
 ## [2.1.1 — POKETRAINER](https://github.com/dnobre-hub/poketrainer-downloads/releases/tag/v2.1.1) — 2026-12-04
 

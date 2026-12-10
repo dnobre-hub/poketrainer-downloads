@@ -41,7 +41,7 @@ import EvolutionPanel from './components/EvolutionPanel'
 import AccountManager from './components/AccountManager'
 
 const IS_LIVE_WINDOW = new URLSearchParams(window.location.search).get('view') === 'live'
-const PERSONAL_BUILD = false // This source tree is the public edition.
+const PERSONAL_BUILD = false
 const MAX_CHANNELS = 2000
 const channelKey = streamChannelKey
 
@@ -76,6 +76,16 @@ export default function App() {
     return () => window.clearTimeout(timer)
   }, [uiSettings])
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [extensionsOpen, setExtensionsOpen] = useState(false)
+  const [extensionAccount,setExtensionAccount] = useState(1)
+  useEffect(()=>{
+    const bridge=window.chrome?.webview
+    const open=accountId=>{setExtensionAccount([1,2,3,4].includes(accountId)?accountId:1);setExtensionsOpen(true)}
+    const receive=event=>{if(event.data?.type==='gpokefarm:extensions-open')open(event.data.accountId)}
+    const local=event=>open(event.detail?.accountId)
+    bridge?.addEventListener('message',receive);window.addEventListener('poketrainer:extensions-open',local)
+    return()=>{bridge?.removeEventListener('message',receive);window.removeEventListener('poketrainer:extensions-open',local)}
+  },[])
   const [toolbarRefreshing, setToolbarRefreshing] = useState(false)
   const [page, setPage] = useState(IS_LIVE_WINDOW ? 'live' : 'home')
   const [gridMode, setGridMode] = useState(false)
@@ -92,6 +102,7 @@ export default function App() {
   const [gridPickerOpen,setGridPickerOpen]=useState(false)
   const [gridLayout,setGridLayout]=useState(()=>{try{const value=localStorage.getItem('gpokefarm:grid-layout');return ['normal','columns','focus'].includes(value)?value:'normal'}catch{return 'normal'}})
   useExclusivePanel(settingsOpen,()=>setSettingsOpen(false))
+  useExclusivePanel(extensionsOpen,()=>setExtensionsOpen(false))
   useExclusivePanel(gridPickerOpen,()=>setGridPickerOpen(false))
   const [accounts, setAccounts] = useState(() => {
     try {
@@ -600,7 +611,9 @@ export default function App() {
     market={<AutoMarketPanel accounts={accounts} activeAccount={active}/>}
     sniper={null}
     price={<MarketPanel accounts={accounts} activeAccount={active} profiles={mergedProfiles} label="Precificador"/>}
-    evo={evoControl} session={sessionControl} live={liveControl}/>
+    evo={evoControl} session={sessionControl} live={liveControl}
+    settings={<button type="button" className="nav-pill settings-nav" onClick={()=>setSettingsOpen(true)} title="Configurações"><Settings size={23}/><span>Configurações</span></button>}
+    extensions={<button type="button" className="nav-pill extensions-nav" onClick={()=>{setExtensionAccount(active||accounts[0]?.id||1);setExtensionsOpen(true)}} title="Extensões"><HubIcon name="extensions"/><span>Extensões</span></button>}/>
   return (
     <div className={`app copper-theme ${!IS_LIVE_WINDOW?'sidebar-hub':''} ${dark ? 'dark' : 'light'} ${gridMode ? 'grid-view' : ''} ${IS_LIVE_WINDOW ? 'live-detached' : ''} ${!showPoints ? 'super-hide-stream-points' : ''} ${!uiSettings.toolbarLabels ? 'toolbar-icons-only' : ''} ${!IS_LIVE_WINDOW && !gridMode ? 'compact-hub' : ''}`}>
       {!IS_LIVE_WINDOW&&<UpdateNotice/>}
@@ -620,10 +633,10 @@ export default function App() {
             <RefreshCw size={16} className={browserStates[active]?.state === 'loading' ? 'gpm-spin' : ''}/><span>{gridMode?'Recarregar todas':'Recarregar jogo'}</span>
           </button>}
           {!IS_LIVE_WINDOW&&<button type="button" className="gpm-top-tool" aria-pressed={borderless} title="Alternar tela sem bordas (F11)" onClick={()=>window.chrome?.webview?.postMessage({type:'gpokefarm:toggle-borderless'})}><Maximize2 size={16}/><span>{borderless?'Restaurar janela':'Sem bordas'}</span></button>}
-          {!IS_LIVE_WINDOW&&<AccountManager accounts={accounts} profiles={mergedProfiles} onAdd={addAccount}
+          {!IS_LIVE_WINDOW&&<AccountManager showTrigger={false} accounts={accounts} profiles={mergedProfiles} onAdd={addAccount}
             onRole={(id,position)=>{setAccounts(list=>{const from=list.findIndex(a=>a.id===id);return from<0||position<0||position>=list.length?list:arrayMove(list,from,position)});if(position===0)setActive(id)}}
             onLogout={id=>{setActive(id);setGridMode(false);setPage('home');window.chrome?.webview?.postMessage({type:'gpokefarm:logout-account',accountId:id})}}/>}
-          <button type="button" className="gpm-top-tool" onClick={() => setSettingsOpen(true)} title="Configurações"><Settings size={16}/><span>Configurações</span></button>
+          {IS_LIVE_WINDOW&&<button type="button" className="gpm-top-tool" onClick={() => setSettingsOpen(true)} title="Configurações"><Settings size={16}/><span>Configurações</span></button>}
         </div>
         {IS_LIVE_WINDOW&&showMetrics&&<div className="grid-metrics"><Cpu size={12}/>{systemMetrics?.cpu==null?'?':`${Math.round(systemMetrics.cpu)}%`}<Monitor size={12}/>{systemMetrics?.gpu==null?'?':`~${Math.round(systemMetrics.gpu)}%`}<MemoryStick size={12}/>{systemMetrics?.ramUsedGb==null?'?':`${systemMetrics.ramUsedGb.toFixed(1)} GB`}</div>}
       </nav></>}
@@ -702,6 +715,7 @@ export default function App() {
         canRefresh={Boolean(window.chrome?.webview)}
         onRefresh={refreshChannels}
       />}
+      {extensionsOpen&&<SettingsPanel values={uiSettings} extensionsOnly accountId={extensionAccount} onClose={()=>setExtensionsOpen(false)} onSave={()=>{}}/>}
       {(IS_LIVE_WINDOW || (page === 'live' && !window.chrome?.webview)) && <>
         {IS_LIVE_WINDOW && liveAccountId === (accounts[0]?.id ?? 1) &&
           <LiveAccountControl accounts={accounts} profiles={mergedProfiles}

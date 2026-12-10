@@ -6,8 +6,8 @@
     <AssemblyName>POKETRAINER</AssemblyName>
     <Product>POKETRAINER</Product>
     <Title>POKETRAINER</Title>
-    <Version>2.1.1</Version>
-    <FileVersion>2.1.1.0</FileVersion>
+    <Version>2.1.2</Version>
+    <FileVersion>2.1.2.0</FileVersion>
     <ApplicationIcon>POKETRAINER.ico</ApplicationIcon>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
@@ -20,7 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="online-services.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <EmbeddedResource Include="display\GameToasts.js" LogicalName="SUPER_POKEIDLE.GameToasts.js" />
+    <EmbeddedResource Include="display\FrameLimiter.js" LogicalName="SUPER_POKEIDLE.FrameLimiter.js" />
     <EmbeddedResource Include="display\GridGameLayout.js" LogicalName="SUPER_POKEIDLE.GridGameLayout.js" />
     <EmbeddedResource Include="frontend\src\streamerIdentities.json" LogicalName="SUPER_POKEIDLE.StreamerIdentities.json" />
     <EmbeddedResource Include="streaming\TwitchBonus.js" LogicalName="SUPER_POKEIDLE.TwitchBonus.js" />

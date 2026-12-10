@@ -1,14 +1,15 @@
 {
   "product": "POKETRAINER",
-  "displayVersion": "v2.1.1",
-  "desktopVersion": "2.1.1",
-  "sourceRevision": 2,
+  "displayVersion": "v2.1.2",
+  "desktopVersion": "2.1.2",
+  "sourceRevision": 3,
   "publicSourcePath": "desktop",
   "publishedDesktopVersions": [
+    "2.1.2",
     "2.1.1",
     "2.0.0",
     "1.0.9",
     "1.0.8"
   ],
-  "websiteRevision": "poketrainer-2.1.1"
+  "websiteRevision": "poketrainer-212-20261210"
 }

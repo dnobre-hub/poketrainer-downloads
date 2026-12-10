@@ -1,4 +1,4 @@
-// Progressive enhancement: without JavaScript the six panels remain a normal gallery.
+// Progressive enhancement: without JavaScript the panels remain a normal gallery.
 const panelGallery = document.querySelector('#prints .gallery');
 if (panelGallery) {
   const slides = [...panelGallery.children];
@@ -36,7 +36,7 @@ if (panelGallery) {
     const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     icon.setAttribute('class', 'hud-icon'); icon.setAttribute('viewBox', '0 0 24 24'); icon.setAttribute('aria-hidden', 'true');
     const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', '#hud-' + ['ball','map','screen','bag','grid','code'][index]);
+    use.setAttribute('href', '#hud-' + ['ball','map','screen','bag','code','grid','bell','code'][index % 8]);
     icon.append(use);
     button.append(number, icon, document.createTextNode(title));
     button.addEventListener('click', () => show(index, true));

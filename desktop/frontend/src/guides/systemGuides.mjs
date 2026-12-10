@@ -32,11 +32,6 @@ export const systemGuides={
     {target:'.gpm-hunt-balls',title:'2. Pokébolas, poções e revives',text:'Troque de categoria nas abas. Abaixo de é o gatilho; Comprar até é o estoque final desejado. Ver estoque e Testar conferem a configuração sem comprar.'},
     {target:'.gpm-hunt-switch',title:'3. Ative quando estiver pronto',text:'Ligar permite compras automáticas das regras configuradas. Confira os valores e acompanhe a primeira reposição; as dicas nunca ativam nem compram por você.'}
   ]},
-  sniper:{name:'Auto Sniper',root:'.sniper-panel',steps:[
-    {target:'.snp-source',fallback:'.snp-status',title:'1. Conta e monitoramento',text:'Escolha a conta e use Iniciar para acompanhar ofertas. Pausado significa que nenhuma busca automática está rodando.'},
-    {target:'form',fallback:'.snp-kind-tabs',title:'2. Seus filtros',text:'Defina o item ou Pokémon, moeda e preço máximo. Salve uma regra para receber ofertas compatíveis. Limites de compra são configurados por regra.'},
-    {target:'.sniper-panel nav',title:'3. Ofertas e confirmações',text:'Oportunidades compara ofertas recentes com seu limite. Favoritos guarda as encontradas; Atividade mostra pedidos e confirmações desta sessão. Uma oferta listada ainda pode ter sido vendida. A compra automática depende da regra e dos limites.'}
-  ]},
   evo:{name:'EVO',root:'.evolution-panel',steps:[
     {target:'.evo-query-form',title:'1. Busque pelo nome',text:'Digite o Pokémon e clique em Buscar evoluções. A primeira consulta ao catálogo pode levar alguns segundos.'},
     {target:'.evo-stages',fallback:'.evo-empty',title:'2. Compare as etapas',text:'Os cards mostram formas, tipos e atributos base. Eles não representam os IVs ou os atributos específicos do seu Pokémon.'},
@@ -53,9 +48,14 @@ export const systemGuides={
     {target:'.gpm-alert-settings',fallback:'.gpm-alert-header',title:'3. Verifique a conexão',text:'O acompanhamento depende da conta conectada e identificada. Avisos de leitura limitada ajudam a saber quando os dados ainda não estão completos.'}
   ]},
   settings:{name:'Configurações',root:'.sp-settings-dialog',steps:[
-    {target:'.sp-settings-content',title:'1. Seu visual',text:'Ajuste tema, indicadores de CPU/GPU/RAM e pontos dos canais. Os controles mostram as preferências desta instalação.'},
-    {target:'.sp-toolbar-choice',title:'2. Botões mais confortáveis',text:'Escolha entre ícones com texto ou somente ícones nos botões superiores.'},
-    {target:'.sp-settings-footer',fallback:'.sp-settings-content',title:'3. Salve suas escolhas',text:'Use Salvar para aplicar as mudanças. Fechar ou cancelar mantém as preferências anteriores.'}
+    {target:'.sp-settings-tabs',title:'1. Tudo organizado',text:'Use as abas para ajustar o visual, o FPS, a recarga automática, a inicialização e os avisos enviados ao celular.'},
+    {target:'.sp-settings-tabs button:last-child',title:'2. Avisos por dispositivo',text:'Em Notificações, escolha os avisos no computador e no celular. Fragmentos e Boss Tokens ficam em Drops raros. Em Geral, use Contas para organizar os perfis.'},
+    {target:'.sp-settings-footer',fallback:'.sp-settings-content',title:'3. Salve suas escolhas',text:'Use Salvar alterações para aplicar as preferências. Extensões tem um botão próprio ao lado de Configurações na lateral.'}
+  ]},
+  extensions:{name:'Extensões',root:'.sp-extensions-dialog',steps:[
+    {target:'.sp-extension-card',title:'1. Rotom Sniper opcional',text:'Baixe a extensão somente quando quiser usar. O /hunt do POKETRAINER continua integrado, sem precisar de outra extensão.'},
+    {target:'.sp-extension-primary',title:'2. Instale nas contas',text:'Clique em Baixar e instalar. Depois da instalação, escolha em quais contas usar o Rotom Sniper.'},
+    {target:'.sp-settings-footer',title:'3. Abra pelo botão Auto Sniper',text:'O botão Auto Sniper abre o painel da extensão na conta selecionada. Configure os filtros e compras no próprio Rotom.'}
   ]},
   accounts:{name:'Contas',root:'.account-manager-panel',steps:[
     {target:'.managed-accounts',title:'1. Suas contas',text:'Aqui você organiza as contas abertas e confere os treinadores identificados.'},

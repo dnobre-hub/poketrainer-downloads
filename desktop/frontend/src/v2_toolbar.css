@@ -1,11 +1,11 @@
 
 .main-nav .main-links{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .main-nav .gpm-top-tools{margin-left:auto;display:flex;align-items:center;gap:7px}
-.main-nav .gpm-top-tool{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font:700 12px Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.main-nav .gpm-top-tool{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font:700 12px 'Montserrat',sans-serif;cursor:pointer;white-space:nowrap}
 .main-nav .gpm-top-tool:hover{border-color:#db9763;background:var(--soft-orange)}
 .main-nav .gpm-top-tool:disabled{opacity:.45;cursor:wait}
 .gpm-settings-backdrop{position:fixed;inset:0;z-index:9999;background:#000a;display:grid;place-items:center;padding:20px}
-.gpm-settings-panel{width:min(440px,100%);background:#1e1a17;color:#f4f4f4;border:1px solid #47403a;border-radius:14px;box-shadow:0 20px 55px #0009;padding:20px;font:13px Arial,sans-serif}
+.gpm-settings-panel{width:min(440px,100%);background:#1e1a17;color:#f4f4f4;border:1px solid #47403a;border-radius:14px;box-shadow:0 20px 55px #0009;padding:20px;font:13px 'Montserrat',sans-serif}
 .gpm-settings-panel header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
 .gpm-settings-panel header small{color:#da9561;font-weight:700}
 .gpm-settings-panel h2{font-size:19px;margin:5px 0 15px}

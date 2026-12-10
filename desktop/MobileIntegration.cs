@@ -25,6 +25,14 @@ public sealed partial class ShellForm
     private uint mobileLastPcInput;
     private readonly List<object> mobileEvents=new(),mobileResults=new();
     private readonly HashSet<string> mobileEventIds=new();
+    private readonly Queue<string> mobileEventOrder=new();
+    private bool RememberMobileEventId(string key)
+    {
+        if(!mobileEventIds.Add(key))return false;
+        mobileEventOrder.Enqueue(key);
+        while(mobileEventOrder.Count>2000)mobileEventIds.Remove(mobileEventOrder.Dequeue());
+        return true;
+    }
     private readonly Dictionary<int,MobileFrame> mobileFrames=new();
     private readonly Dictionary<int,List<MobileFrame>> mobileFrameHistory=new();
     private readonly Dictionary<int,object> mobileAccounts=new();
@@ -248,13 +256,18 @@ public sealed partial class ShellForm
         else if(type=="spk:market-sale"){
             string currency=Str(message,"currency"),item=Str(message,"item");double amount=Num(message,"amount"),soldAt=Num(message,"soldAt");
             if((Str(message,"origin")!="own-sales-history"&&Str(message,"origin")!="own-sale-event")||currency is not("gold" or "gems")||amount<=0||amount>9007199254740991||amount!=Math.Floor(amount)||soldAt<MobileNow-86400000||soldAt>MobileNow+60000)return;
-            string saleKey=id+":"+eventId;if(!mobileEventIds.Add(saleKey))return;
+            string saleKey=id+":"+eventId;if(!RememberMobileEventId(saleKey))return;
             title="Vendido: "+item[..Math.Min(85,item.Length)];kind="market-sale";
+            if(desktopPreferences.AllowsDesktopNotice(kind,currency)) {
+                var notice=new MobilePushNotice{Title=title,Kind=kind,Currency=currency,Amount=(long)amount,SoldAt=(long)soldAt,At=MobileNow};
+                gameAlertToastHost??=new GameAlertToastHost();
+                gameAlertToastHost.Show(this,id,PushSaleTitle(notice),()=>{},expected,saleKey,"market-sale",GameAlertToastHost.SafeItemIcon(Str(message,"icon")));
+            }
             mobileEvents.Add(new{id=saleKey,title,accountId=id,at=(long)soldAt,kind,currency,amount=(long)amount,soldAt=(long)soldAt});if(mobileEvents.Count>40)mobileEvents.RemoveAt(0);
             QueueMobilePush(saleKey,id,expected,title,kind,currency,(long)amount,(long)soldAt);return;
         }
         else return;
-        string key=id+":"+eventId;if(!mobileEventIds.Add(key))return;if(mobileEventIds.Count>2000)mobileEventIds.Clear();
+        string key=id+":"+eventId;if(!RememberMobileEventId(key))return;
         mobileEvents.Add(new{id=key,title=title[..Math.Min(title.Length,140)],accountId=id,at=MobileNow,kind});if(mobileEvents.Count>40)mobileEvents.RemoveAt(0);
         QueueMobilePush(key,id,expected,title,kind);
     }

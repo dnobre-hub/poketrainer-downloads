@@ -4,15 +4,16 @@ import useExclusivePanel from '../useExclusivePanel'
 import HubPanel from './HubPanel'
 
 const ACCOUNT_ROLES=['Principal','Secundária','Terceira','Quarta']
-export default function AccountManager({ accounts,profiles,onRole,onLogout,onAdd }) {
+export default function AccountManager({ accounts,profiles,onRole,onLogout,onAdd,showTrigger=true }) {
   const[open,setOpen]=useState(false),[error,setError]=useState('')
   useExclusivePanel(open,()=>setOpen(false))
+  useEffect(()=>{const show=()=>{setError('');setOpen(true)};window.addEventListener('poketrainer:accounts-open',show);return()=>window.removeEventListener('poketrainer:accounts-open',show)},[])
   useEffect(()=>{
     const bridge=window.chrome?.webview
     const receive=e=>{if(e.data?.type==='gpokefarm:account-logout-result'&&!e.data.opened){setError(e.data.error||'Não foi possível abrir a saída do jogo.');setOpen(true)}}
     bridge?.addEventListener('message',receive);return()=>bridge?.removeEventListener('message',receive)
   },[])
-  return <><button type="button" className="gpm-top-tool account-manager-trigger" title="Gerenciar contas" aria-label="Gerenciar contas" aria-expanded={open} onClick={()=>{setError('');setOpen(v=>!v)}}><KeyRound size={16}/><span>Contas</span></button>
+  return <>{showTrigger&&<button type="button" className="gpm-top-tool account-manager-trigger" title="Gerenciar contas" aria-label="Gerenciar contas" aria-expanded={open} onClick={()=>{setError('');setOpen(v=>!v)}}><KeyRound size={16}/><span>Contas</span></button>}
     {open&&<HubPanel title="Gerenciar contas" overlay="gpokefarm:accounts-overlay" className="account-manager-panel" onClose={()=>setOpen(false)}>
       <p className="hub-panel-help">Escolha a ordem das contas. A principal será selecionada na próxima abertura. Alterações são salvas automaticamente.</p>
       {error&&<p className="hub-panel-error" role="alert">{error}</p>}

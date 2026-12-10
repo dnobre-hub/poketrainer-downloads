@@ -20,7 +20,7 @@ public sealed partial class ShellForm
         PostHuntMessage(new {type="gpokefarm:account-reset",accountId=id});
         nextAccountReadUtc=DateTime.MinValue;
         try{browser!.CoreWebView2.Reload();}
-        catch(Exception ex)when(ex is InvalidOperationException or System.Runtime.InteropServices.COMException){EnviarEstadoBrowser(id,"error","Aguarde a navegação antes de recarregar.");}
+        catch(Exception ex)when(ex is InvalidOperationException or System.Runtime.InteropServices.COMException){_ = browser!.CoreWebView2.ExecuteScriptAsync("window.__ptReloading=false;void 0;");EnviarEstadoBrowser(id,"error","Aguarde a navegação antes de recarregar.");}
     }
     private async Task ReloadGridAccountsAsync(int[] ids)
     {

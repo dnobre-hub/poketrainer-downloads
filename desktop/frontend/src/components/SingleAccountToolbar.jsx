@@ -24,7 +24,7 @@ export default function SingleAccountToolbar({ account, profile = {} }) {
         title="Ligar ou desligar Ultra economia apenas nesta conta" onClick={tools.toggleUltra}>
         <Moon size={12}/><span>Ultra</span><i aria-hidden="true" className={`tool-state ${tools.ultra ? 'on' : ''}`}/>
       </button>
-      
+
       <button type="button" className={`account-tool pass-tool ${passAvailable ? 'pass-available' : ''}`}
         aria-label={passAvailable ? 'Passe de batalha: recompensa disponível' : 'Passe de batalha'}
         disabled={!tools.ready || tools.busy} title={passAvailable ? 'Recompensa do passe disponível. Abrir o passe para resgatar.' : 'Abrir o passe de batalha desta conta'} onClick={tools.openPass}>

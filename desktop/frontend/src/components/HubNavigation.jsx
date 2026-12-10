@@ -1,9 +1,9 @@
-export default function HubNavigation({ hunt, prey, market, sniper, price, evo, session, live }) {
+export default function HubNavigation({ hunt, prey, market, sniper, price, evo, session, live, settings, extensions }) {
   const groups = [
     { id: 'hunt', title: 'Onde caçar', controls: <>{hunt}{prey}</> },
     { id: 'shopping', title: 'Compras', controls: <>{market}{sniper}</> },
     { id: 'pokemon', title: 'Pokes', controls: <>{price}{evo}</> },
-    { id: 'other', title: 'Outros', controls: <>{session}{live}</> },
+    { id: 'other', title: 'Outros', controls: <>{session}{live}{settings}{extensions}</> },
   ]
   return <nav className="hub-navigation" aria-label="Funções do hub">
     <div className="hub-function-groups">

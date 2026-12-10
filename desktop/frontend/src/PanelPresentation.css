@@ -6,7 +6,7 @@
   animation:trainer-panel-reveal .18s ease-out!important;
 }
 :is(.live-dropdown,.gpm-hunt-panel,.sniper-panel,.mkt-panel,.hub-panel,#hunt-dropdown)>header{
-  background:linear-gradient(110deg,#50372c,#34232a)!important;
+  background:transparent!important;
   border-bottom:1px solid #79543d!important;color:#faeee0;
 }
 :is(.mkt-toolbar,.gpm-hunt-tabs){background:#2b1c22!important;border-color:#684736!important}
@@ -38,3 +38,10 @@
 .mkt-panel .mkt-owned h2{color:#ffe1a0}
 @keyframes trainer-currency-spark{0%{filter:drop-shadow(0 0 0 #ffe5a0);transform:scale(1)}45%{filter:drop-shadow(0 0 6px #ffe5a099);transform:scale(1.15)}100%{filter:drop-shadow(0 2px 3px #0005);transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){:is(.live-dropdown,.gpm-hunt-panel,.sniper-panel,.mkt-panel,.hub-panel,#hunt-dropdown),.mkt-panel .mkt-currency-icon{animation:none!important;transition:none!important}}
+
+/* Keep titles on the panel surface, without rectangular gradient strips. */
+:is(.live-dropdown,.gpm-hunt-panel,.mkt-panel,.hub-panel,#hunt-dropdown,.sp-settings-dialog,.gpm-alert-popover,.account-manager-panel,.evolution-panel)>header{
+  background:transparent!important;background-image:none!important;
+}
+.live-dropdown>header{padding-bottom:9px;gap:8px;flex-wrap:wrap}
+.live-dropdown>header>b{min-width:0;flex:1;font-size:14px;line-height:1.4}

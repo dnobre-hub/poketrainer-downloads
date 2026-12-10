@@ -76,7 +76,6 @@ public sealed partial class ShellForm : Form
     private Rectangle? huntOverlayBounds;
     private Rectangle? marketInsightsOverlayBounds;
     private Rectangle? liveDropdownOverlayBounds;
-    private Rectangle? sniperOverlayBounds;
     private Rectangle? evoOverlayBounds;
     private Rectangle? accountsOverlayBounds;
     private float evoOverlayRadius=15,accountsOverlayRadius=15;
@@ -738,7 +737,7 @@ public sealed partial class ShellForm : Form
 })();
 """;
 
-    public ShellForm()
+    public ShellForm(bool startMinimized = false,bool windowsStartup = false)
     {
         accountIdentities=new AccountIdentityRegistry(Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"G_Pokefarm","account-nicks.json"));
@@ -758,6 +757,8 @@ public sealed partial class ShellForm : Form
         };
         Controls.Add(interfaceWebView);
         InitializeMobile();
+        InitializeDesktop(startMinimized);
+        InitializeStartupSequence(windowsStartup,startMinimized);
         Shown += async (_, _) =>
         {
             await InicializarInterfaceAsync();
@@ -784,7 +785,8 @@ public sealed partial class ShellForm : Form
 
             environment = await CoreWebView2Environment.CreateAsync(
                 browserExecutableFolder: null,
-                userDataFolder: profileFolder);
+                userDataFolder: profileFolder,
+                options: new CoreWebView2EnvironmentOptions { AreBrowserExtensionsEnabled = true });
 
             await interfaceWebView.EnsureCoreWebView2Async(environment);
             InstallDisplayShortcuts(interfaceWebView);
@@ -799,6 +801,8 @@ public sealed partial class ShellForm : Form
             interfaceWebView.CoreWebView2.Navigate(
                 "https://app.gpokefarm.test/index.html");
             refreshTimer.Start();
+            requestedGameAccounts.UnionWith(desktopPreferences.OpenAccounts);
+            _ = InicializarContasEmSegundoPlanoAsync();
         }
         catch (Exception ex)
         {
@@ -864,7 +868,7 @@ public sealed partial class ShellForm : Form
         {
             if (streamTabsWindows.TryGetValue(id, out var window) && !window.IsDisposed)
             {
-                window.Close();
+                window.ClosePermanently();
                 if (!window.IsDisposed) window.Dispose();
             }
             streamTabsWindows.Remove(id);
@@ -966,6 +970,11 @@ public sealed partial class ShellForm : Form
         if (!streamTabsWindows.TryGetValue(accountId, out var window) || window.IsDisposed)
         {
             window = new StreamBrowserTabsForm(accountId);
+            window.KeepRunningOnClose=desktopPreferences.KeepLivesInBackground;
+            window.HiddenInBackground+=()=>{if(desktopTray!=null)desktopTray.Visible=true;};
+            window.PrepareProfileExtensions=profile=>ApplyLiveExtensionsAsync(accountId,profile);
+            window.ChatVisibilityRequested+=hidden=>_=SetAllLiveChatsHiddenAsync(hidden);
+            _=window.SetChatsHiddenAsync(desktopPreferences.LiveChatsHidden);
             window.SetAccountName(accountIdentities.GetName(accountId));
             window.BonusLogUpdated+=(user,entry)=>ReceiveBonusLog(accountId,user,entry);
             window.ChannelAllowed=(platform,name)=>!ChannelExclusionsFor(accountId).IsExcluded(platform,name);
@@ -1013,7 +1022,7 @@ public sealed partial class ShellForm : Form
                 streamTabsWindows.Remove(accountId);
                 SincronizarLeitoresDePontos();
             };
-            window.Show();
+            if(autoOpened&&desktopPreferences.KeepLivesInBackground){window.StartInBackground();if(desktopTray!=null)desktopTray.Visible=true;}else window.Show();
         }
         else if (!autoOpened)
         {
@@ -1027,7 +1036,7 @@ public sealed partial class ShellForm : Form
         {
             if (!window.IsDisposed)
             {
-                window.Close();
+                window.ClosePermanently();
                 if (!window.IsDisposed) window.Dispose();
             }
             streamTabsWindows.Remove(accountId);
@@ -1230,9 +1239,9 @@ public sealed partial class ShellForm : Form
                 if(msg.TryGetProperty("nick",out var nick)&&nick.ValueKind==JsonValueKind.String)
                 {
                     if(accountIdentities.Register(accountId,nick.GetString() ?? "")){gameEventAccounts.Add(accountId);if(streamTabsWindows.TryGetValue(accountId,out var lives)&&!lives.IsDisposed)lives.SetAccountName(nick.GetString());}
-                    else gameEventAccounts.Remove(accountId);
+                    else {gameEventAccounts.Remove(accountId);greenGameAccounts.Remove(accountId);}
                 }
-                else {ClearStreamBoosts(accountId);accountIdentities.Unverify(accountId);gameEventAccounts.Remove(accountId);}
+                else {ClearStreamBoosts(accountId);accountIdentities.Unverify(accountId);gameEventAccounts.Remove(accountId);greenGameAccounts.Remove(accountId);}
                 if (VerifiedPersonalNick(accountId) != null) _ = RestorePersonalToolsAsync(accountId);
                 else ResetPersonalTools(accountId);
                 interfaceWebView.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new {
@@ -1337,6 +1346,7 @@ public sealed partial class ShellForm : Form
                 !message.TryGetProperty("type", out var type))
                 return;
 
+            if(HandleDesktopSettings(message))return;
             if(HandleMobileCommand(message))return;
             if(HandleLiveAutomationCommand(message))return;
             if(type.GetString()=="gpokefarm:check-updates"){_ = CheckUpdatesAsync();return;}
@@ -1393,11 +1403,10 @@ public sealed partial class ShellForm : Form
                     _=SelectHuntAsync(id,slug,requestId);
                 return;
             }
-            if (type.GetString() is "gpokefarm:alert-overlay" or "gpokefarm:auto-market-overlay" or "gpokefarm:settings-overlay" or "gpokefarm:hunt-overlay" or "gpokefarm:grid-overlay" or "gpokefarm:market-overlay" or "gpokefarm:live-dropdown-overlay" or "gpokefarm:sniper-overlay" or "gpokefarm:evo-overlay" or "gpokefarm:accounts-overlay")
+            if (type.GetString() is "gpokefarm:alert-overlay" or "gpokefarm:auto-market-overlay" or "gpokefarm:settings-overlay" or "gpokefarm:hunt-overlay" or "gpokefarm:grid-overlay" or "gpokefarm:market-overlay" or "gpokefarm:live-dropdown-overlay" or "gpokefarm:evo-overlay" or "gpokefarm:accounts-overlay")
             {
                 bool evoOverlay=type.GetString()=="gpokefarm:evo-overlay";
                 bool accountsOverlay=type.GetString()=="gpokefarm:accounts-overlay";
-                bool sniperOverlay=type.GetString()=="gpokefarm:sniper-overlay";
                 bool liveDropdownOverlay=type.GetString()=="gpokefarm:live-dropdown-overlay";
                 bool gridOverlay = type.GetString() == "gpokefarm:grid-overlay";
                 bool insightsOverlay = type.GetString() == "gpokefarm:market-overlay";
@@ -1414,7 +1423,6 @@ public sealed partial class ShellForm : Form
                 {
                     if(evoOverlay)evoOverlayBounds=null;
                     else if(accountsOverlay)accountsOverlayBounds=null;
-                    else if(sniperOverlay)sniperOverlayBounds=null;
                     else if(liveDropdownOverlay)liveDropdownOverlayBounds=null;
                     else if (insightsOverlay) marketInsightsOverlayBounds = null;
                     else if (gridOverlay) gridOverlayBounds = null;
@@ -1449,7 +1457,6 @@ public sealed partial class ShellForm : Form
                 panelOverlayRadii[type.GetString()!]=nativePanelRadius;
                 if(evoOverlay){evoOverlayBounds=exactPopup;evoOverlayRadius=nativePanelRadius;}
                 else if(accountsOverlay){accountsOverlayBounds=exactPopup;accountsOverlayRadius=nativePanelRadius;}
-                else if(sniperOverlay)sniperOverlayBounds=Rectangle.Intersect(interfaceWebView.Bounds,exactPopup);
                 else if(liveDropdownOverlay)liveDropdownOverlayBounds=Rectangle.Intersect(interfaceWebView.Bounds,exactPopup);
                 else if (insightsOverlay) marketInsightsOverlayBounds = Rectangle.Intersect(interfaceWebView.Bounds, exactPopup);
                 else if (gridOverlay) gridOverlayBounds = Rectangle.Intersect(interfaceWebView.Bounds, exactPopup);
@@ -1537,6 +1544,7 @@ public sealed partial class ShellForm : Form
                 string toastText = alertTitle;
                 string? toastType=message.TryGetProperty("eventType",out var eventType)&&eventType.ValueKind==JsonValueKind.String?eventType.GetString():null;
                 if(toastType is not("item" or "shiny-seen" or "shiny-captured"))return;
+                if(!desktopPreferences.AllowsDesktopNotice(toastType))return;
                 if(GameAlertToastHost.IsShinyType(toastType)&&message.TryGetProperty("pokemon",out var shinyName)&&shinyName.ValueKind==JsonValueKind.String&&shinyName.GetString() is string name&&name.Trim().Length is >0 and <=80)
                     toastText=(toastType=="shiny-captured"?"Shiny Capturado: ":"Shiny Avistado: ")+name.Trim();
                 if (message.TryGetProperty("item", out var toastItem) && toastItem.ValueKind == JsonValueKind.String &&
@@ -1562,7 +1570,16 @@ public sealed partial class ShellForm : Form
             if(type.GetString()=="gpokefarm:clear-toast-queue"){gameAlertToastHost?.Clear();return;}
             if(type.GetString()=="spk:toggle-borderless"){ToggleBorderless();return;}
             if(type.GetString()=="gpokefarm:alert-toast-preferences"){
-                if(message.TryGetProperty("prefs",out var preferences)&&preferences.ValueKind==JsonValueKind.Object)foreach(var key in nativeAlertPrefs.Keys.ToArray())if(preferences.TryGetProperty(key,out var v)&&v.ValueKind is JsonValueKind.True or JsonValueKind.False)nativeAlertPrefs[key]=v.GetBoolean();return;
+                if(message.TryGetProperty("prefs",out var preferences)&&preferences.ValueKind==JsonValueKind.Object){
+                    foreach(var key in nativeAlertPrefs.Keys.ToArray())if(preferences.TryGetProperty(key,out var v)&&v.ValueKind is JsonValueKind.True or JsonValueKind.False)nativeAlertPrefs[key]=v.GetBoolean();
+                    bool windows=nativeAlertPrefs["windows"],changed=false;
+                    foreach(var entry in new[]{("rare-drops","item"),("shiny-seen","shiny-seen"),("shiny-captured","shiny-captured")}){
+                        bool enabled=windows&&nativeAlertPrefs[entry.Item2];
+                        if(desktopPreferences.DesktopNotifications[entry.Item1]!=enabled){desktopPreferences.DesktopNotifications[entry.Item1]=enabled;changed=true;}
+                    }
+                    if(!windows&&desktopPreferences.DesktopNotifications["market-sale"]){desktopPreferences.DesktopNotifications["market-sale"]=false;changed=true;}
+                    if(changed)try{desktopPreferences.Save();}catch(Exception ex)when(ex is IOException or UnauthorizedAccessException){}
+                }return;
             }
             if(type.GetString()=="gpokefarm:pvp-watch"){
                 pvpWatching=message.TryGetProperty("visible",out var visible)&&visible.ValueKind==JsonValueKind.True;
@@ -1586,6 +1603,8 @@ public sealed partial class ShellForm : Form
             if(type.GetString()=="gpokefarm:start-live-session")
             {
                 liveAutoStartRequested=true;
+                automaticLivesHandled=true;
+                RevealExistingLiveWindows();
                 if(message.TryGetProperty("accountOrder",out var order)&&order.ValueKind==JsonValueKind.Array){var ids=order.EnumerateArray().Where(v=>v.ValueKind==JsonValueKind.Number&&v.TryGetInt32(out int n)&&n>=1&&n<=4).Select(v=>v.GetInt32()).Distinct().ToArray();liveAccountOrder.Clear();liveAccountOrder.AddRange(ids);}
                 nextStreamCheckUtc=DateTime.MinValue;
                 if(streamChecking)queueLiveRefresh=true;else _=AtualizarStreamsAsync();
@@ -1807,6 +1826,7 @@ public sealed partial class ShellForm : Form
                     if(entry.TryGetInt32(out int id)&&id is >=1 and <=MaxAccounts)requestedGameAccounts.Add(id);
             }
             else requestedGameAccounts.UnionWith(accountSlots.Keys);
+            RememberDesktopAccounts();
             _ = InicializarContasEmSegundoPlanoAsync();
         }
         catch (Exception ex) when (
@@ -1823,6 +1843,8 @@ public sealed partial class ShellForm : Form
             return;
 
         loadingAccounts.Add(id);
+        startupAccountOpenedAt.TryAdd(id,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        RecordStartupProgress($"Abrindo conta {id}.");
         EnviarEstadoBrowser(id, "loading");
         var browser = new WebView2
         {
@@ -1840,6 +1862,9 @@ public sealed partial class ShellForm : Form
             options.IsInPrivateModeEnabled = false;
             _ = browser.Handle;
             await browser.EnsureCoreWebView2Async(environment, options);
+            await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(FrameLimiterScript.Value + "\nwindow.__ptFrames?.configure(" + desktopPreferences.Fps + ");");
+            try { await ApplyAccountExtensionsAsync(id, browser.CoreWebView2); }
+            catch (Exception ex) when (ex is InvalidOperationException or System.Runtime.InteropServices.COMException) { extensionDetail = "Não foi possível restaurar uma extensão na C" + id + ". Confira Configurações > Extensões."; }
             ApplyAccountZoom(id,browser);
             InstallDisplayShortcuts(browser);
             browser.ZoomFactorChanged+=(_,_)=>{if(mobileActionAccount==id)return;if(browser.IsDisposed||browser.CoreWebView2==null||Math.Abs(browser.ZoomFactor-DesiredAccountZoom(id))<.001)return;int percent=(int)Math.Round(browser.ZoomFactor*100);if(percent>=50&&percent<=150)SetAccountZoom(id,percent,displayGridMode);};
@@ -1853,13 +1878,14 @@ public sealed partial class ShellForm : Form
             await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(HuntReaderScript.Value);
             await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(GameAlertObserverScript);
             await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(AutoMarketObserverScript);
-            browser.CoreWebView2.NavigationStarting += (_, _) => {ClearStreamBoosts(id);accountIdentities.Unverify(id);gameEventAccounts.Remove(id);
+            browser.CoreWebView2.NavigationStarting += (_, _) => {ClearStreamBoosts(id);accountIdentities.Unverify(id);gameEventAccounts.Remove(id);greenGameAccounts.Remove(id);
                 ResetPersonalTools(id);
                 NotifyAlertMonitor(id,"limited","Aguardando conexão e login da conta.");};
             browser.CoreWebView2.WebMessageReceived += (_, args) => ReceiveGameAlert(id, args);
             browser.CoreWebView2.NavigationCompleted += (_, nav) =>
             {
                 if(nav.IsSuccess&&!browser.IsDisposed){ApplyGameGridLayout(id,browser,force:true);ApplyAccountZoom(id,browser);
+                    _ = browser.CoreWebView2.ExecuteScriptAsync("window.__ptFrames?.configure(" + desktopPreferences.Fps + ");void 0;");
                     if(pvpWatching)_=ReadPvpAsync(id);}
                 if(!nav.IsSuccess)NotifyAlertMonitor(id,"error","Não foi possível carregar o jogo desta conta.");
                 EnviarEstadoBrowser(id, nav.IsSuccess ? "ready" : "error",
@@ -1895,17 +1921,18 @@ public sealed partial class ShellForm : Form
         var attempted=new HashSet<int>();
         try
         {
-            await Task.Delay(1800);
             while(!closingApplication&&!IsDisposed)
             {
-                int id=requestedGameAccounts.FirstOrDefault(id=>!attempted.Contains(id)&&!pokemonBrowsers.ContainsKey(id)&&!loadingAccounts.Contains(id));
-                if(id==0)break;
-                attempted.Add(id);
-                await InicializarPokemonAsync(id);
-                await Task.Delay(1800);
+                var ids=requestedGameAccounts.Where(id=>!attempted.Contains(id)&&!pokemonBrowsers.ContainsKey(id)&&!loadingAccounts.Contains(id)).Order().ToArray();
+                if(ids.Length==0)break;
+                attempted.UnionWith(ids);
+                await Task.WhenAll(ids.Select(InicializarPokemonAsync));
             }
         }
-        finally{initializingBackgroundAccounts=false;}
+        finally{
+            initializingBackgroundAccounts=false;
+            if(!closingApplication&&!IsDisposed){startupAccountsComplete=true;RecordStartupProgress("Contas abertas juntas. Aguardando a conexão com o jogo.");TryStartAutomaticLives();}
+        }
     }
 
     private void AtualizarPosicoes()
@@ -1940,8 +1967,7 @@ public sealed partial class ShellForm : Form
         foreach (var item in new (Rectangle? Bounds,string Type)[] {
             (autoMarketOverlayBounds,"gpokefarm:auto-market-overlay"),(settingsOverlayBounds,"gpokefarm:settings-overlay"),
             (huntOverlayBounds,"gpokefarm:hunt-overlay"),(gridOverlayBounds,"gpokefarm:grid-overlay"),
-            (marketInsightsOverlayBounds,"gpokefarm:market-overlay"),(liveDropdownOverlayBounds,"gpokefarm:live-dropdown-overlay"),
-            (sniperOverlayBounds,"gpokefarm:sniper-overlay") })
+            (marketInsightsOverlayBounds,"gpokefarm:market-overlay"),(liveDropdownOverlayBounds,"gpokefarm:live-dropdown-overlay") })
         {
             if(item.Bounds is not Rectangle popup||popup.IsEmpty)continue;
             var localPopup=new Rectangle(popup.Left-browser.Left,popup.Top-browser.Top,popup.Width,popup.Height);
@@ -1991,7 +2017,7 @@ public sealed partial class ShellForm : Form
         pvpSnapshots.Remove(id);
         gameGridLayouts.Remove(id);
         streamBoosts.Remove(id);
-        requestedGameAccounts.Remove(id);gameEventAccounts.Remove(id);
+        requestedGameAccounts.Remove(id);gameEventAccounts.Remove(id);greenGameAccounts.Remove(id);
         NotifyAlertMonitor(id,"closed","Conta fechada: acompanhamento encerrado.");
         accountIdentities.Unverify(id,forget:true);
         if (pokemonBrowsers.Remove(id, out var browser))
@@ -2053,6 +2079,7 @@ public sealed partial class ShellForm : Form
                         if (state.ValueKind == JsonValueKind.True) loggedIn = true;
                         if (state.ValueKind == JsonValueKind.False) loggedIn = false;
                     }
+                    if(loggedIn==true)greenGameAccounts.Add(id);else greenGameAccounts.Remove(id);
                     string? trainer = data.TryGetProperty("trainer", out var name) &&
                         name.ValueKind == JsonValueKind.String ? name.GetString() : null;
                     int? trainerLevel = data.TryGetProperty("trainerLevel", out var level) &&
@@ -2179,7 +2206,7 @@ public sealed partial class ShellForm : Form
                 var onlineStatuses=pendingLiveWindowStatuses;pendingLiveWindowStatuses=null;
             if (liveAutoStartRequested && !closingApplication && !IsDisposed)
             {
-                var verifiedTwitch = onlineStatuses
+                var verifiedLives = onlineStatuses
                     .Where(item => item.Value && (item.Key.StartsWith("Twitch:", StringComparison.OrdinalIgnoreCase)||item.Key.StartsWith("Kick:",StringComparison.OrdinalIgnoreCase)))
                     .OrderBy(item=>item.Key.StartsWith("Twitch:",StringComparison.OrdinalIgnoreCase)?0:1)
                     .Select(item => item.Key.Split(':', 2))
@@ -2199,9 +2226,9 @@ public sealed partial class ShellForm : Form
                     if (!liveEnabledAccounts.Contains(accountId)) continue;
                     if (!streamTabsWindows.TryGetValue(accountId, out var window) || window.IsDisposed)
                     {
-                        // Sem Twitch confirmada não abrimos uma janela vazia.
-                        if (verifiedTwitch.Length == 0) continue;
-                        await AbrirGuiaOficialAsync(accountId, verifiedTwitch[0][0], verifiedTwitch[0][1], autoOpened: true);
+                        var firstLive=verifiedLives.FirstOrDefault();
+                        if(firstLive==null)continue;
+                        await AbrirGuiaOficialAsync(accountId, firstLive[0], firstLive[1], autoOpened: true);
                         // Dar tempo à primeira navegação antes de criar outras WebViews.
                         await Task.Delay(2200);
                     }
@@ -2439,7 +2466,7 @@ public sealed partial class ShellForm : Form
         if (liveManagerForm != null && !liveManagerForm.IsDisposed)
             liveManagerForm.Close();
         foreach (var window in streamTabsWindows.Values.ToArray())
-            if (!window.IsDisposed) window.Close();
+            if (!window.IsDisposed) window.ClosePermanently();
         streamTabsWindows.Clear();
         foreach (var reader in backgroundKickReaders.Values.ToArray()) reader.Dispose();
         backgroundKickReaders.Clear();
@@ -2537,7 +2564,7 @@ internal sealed class KickPointsBackgroundReader : IDisposable
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "G_Pokefarm", "StreamBrowserProfiles", $"Account_{accountId}");
         Directory.CreateDirectory(folder);
-        var env = await CoreWebView2Environment.CreateAsync(userDataFolder: folder);
+        var env = await CoreWebView2Environment.CreateAsync(userDataFolder: folder,options:new(){AreBrowserExtensionsEnabled=true});
         if (disposed || browser.IsDisposed) return;
         await browser.EnsureCoreWebView2Async(env);
         if (disposed || browser.IsDisposed || browser.CoreWebView2 == null) return;
@@ -2566,7 +2593,7 @@ internal sealed class KickPointsBackgroundReader : IDisposable
 
     private async Task ScanNextAsync()
     {
-        if (busy || disposed || !owner.Visible || channels.Count == 0 || browser.IsDisposed) return;
+        if (busy || disposed || owner.IsDisposed || channels.Count == 0 || browser.IsDisposed) return;
         busy = true;
         try
         {

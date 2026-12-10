@@ -1,8 +1,8 @@
 # POKETRAINER — código público para PC
 
-Fontes da edição pública **2.1.1**, com o hub Windows Forms/WebView2 e a interface React. O código próprio é distribuído sob a [licença MIT](../LICENSE). Veja também [materiais de terceiros](../THIRD_PARTY.md) e [histórico de versões](../CHANGELOG.md).
+Fontes da edição pública **2.1.2**, com o hub Windows Forms/WebView2 e a interface React. O código próprio é distribuído sob a [licença MIT](../LICENSE). Veja também [materiais de terceiros](../THIRD_PARTY.md) e [histórico de versões](../CHANGELOG.md).
 
-Esta árvore contém apenas a edição pública. Auto Sniper, o painel Prey da edição pessoal, ferramentas de emissão de licenças, servidor e dados de contas não estão incluídos. A barra de ações por conta, a votação interna, os bônus e o catálogo automático de parceiros estão incluídos. Cada pessoa entra com suas próprias contas; nenhum login acompanha o código.
+Esta árvore contém apenas a edição pública. Auto Sniper, o painel Prey da edição pessoal, ferramentas de emissão de licenças, servidor e dados de contas não estão incluídos. A barra de ações por conta, votação interna, bônus, catálogo automático de parceiros, novas configurações e a extensão opcional BetterTTV estão incluídos. Cada pessoa entra com suas próprias contas; nenhum login acompanha o código.
 
 ## Abrir no VS Code
 
@@ -22,7 +22,7 @@ No PowerShell, dentro de `desktop/`:
 
 ```powershell
 npm.cmd --prefix frontend ci
-.\PUBLICAR_POKETRAINER.ps1 -ReleaseFolder "$PWD\release-publica-local" -VersionOverride 2.1.1
+.\PUBLICAR_POKETRAINER.ps1 -ReleaseFolder "$PWD\release-publica-local" -VersionOverride 2.1.2
 .\scripts\VALIDAR_RELEASE.ps1 -ReleaseFolder "$PWD\release-publica-local"
 ```
 
@@ -39,7 +39,7 @@ Instale o Inno Setup 7. Obtenha o bootstrapper Evergreen do WebView2 pela [pági
 Execute no PowerShell:
 
 ```powershell
-.\installer\PREPARAR_E_CRIAR_SETUP.ps1 -Version 2.1.1
+.\installer\PREPARAR_E_CRIAR_SETUP.ps1 -Version 2.1.2
 ```
 
 O resultado fica em `installer/Output/POKETRAINER_Setup.exe`. O script valida a assinatura Microsoft do pré-requisito antes de usá-lo. A geração do setup não assina o aplicativo com um certificado próprio.

@@ -2,13 +2,13 @@
 #define ReleaseDir "..\release-publico-poketrainer-v2"
 #endif
 #ifndef MyAppVersion
-#define MyAppVersion "2.1.1"
+#define MyAppVersion "2.1.2"
 #endif
 [Setup]
 AppId={{5A398145-B25A-4A4D-91B7-6DA92A9D837C}
 AppName=POKETRAINER
 AppVersion={#MyAppVersion}
-AppVerName=POKETRAINER V2
+AppVerName=POKETRAINER
 AppPublisher=POKETRAINER
 AppComments=Hub para PokeIdle e lives
 DefaultDirName={autopf}\POKETRAINER

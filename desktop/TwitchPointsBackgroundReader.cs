@@ -148,7 +148,7 @@ internal sealed class TwitchPointsBackgroundReader : IDisposable
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "G_Pokefarm", "StreamBrowserProfiles", $"Account_{accountId}");
         Directory.CreateDirectory(folder);
-        environmentTask ??= CoreWebView2Environment.CreateAsync(userDataFolder: folder);
+        environmentTask ??= CoreWebView2Environment.CreateAsync(userDataFolder: folder,options:new(){AreBrowserExtensionsEnabled=true});
         var environment = await environmentTask;
         if (disposed || worker.Browser.IsDisposed) return;
         await worker.Browser.EnsureCoreWebView2Async(environment);

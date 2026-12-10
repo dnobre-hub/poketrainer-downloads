@@ -136,9 +136,9 @@ internal sealed class GameAlertToastHost : IDisposable
     private sealed class ToastWindow : Form
     {
         private readonly System.Windows.Forms.Timer expiry = new() { Interval = 7000 };
-        private readonly Font headerFont = new("Segoe UI", 10, FontStyle.Bold);
-        private readonly Font messageFont = new("Segoe UI", 11);
-        private readonly Font accountFont = new("Segoe UI", 9,FontStyle.Bold);
+        private readonly Font headerFont = TrainerTypography.Create(10, FontStyle.Bold);
+        private readonly Font messageFont = TrainerTypography.Create(11);
+        private readonly Font accountFont = TrainerTypography.Create(9,FontStyle.Bold);
         private readonly bool shiny;
         private PictureBox? itemPicture;
         protected override bool ShowWithoutActivation => true;
@@ -216,7 +216,7 @@ internal sealed class GameAlertToastHost : IDisposable
             e.Graphics.FillEllipse(orange,16*scale,19*scale,7*scale,7*scale);
             e.Graphics.FillEllipse(amber,29*scale,19*scale,7*scale,7*scale);
             if(itemPicture?.Image==null)e.Graphics.FillEllipse(orange,20*scale,73*scale,38*scale,38*scale);
-            using var mark=new Font("Segoe UI",18,FontStyle.Bold);
+            using var mark=TrainerTypography.Create(18,FontStyle.Bold);
             using var dark=new SolidBrush(Color.FromArgb(45, 31, 21));
             using var format=new StringFormat{Alignment=StringAlignment.Center,LineAlignment=StringAlignment.Center};
             if(itemPicture?.Image==null)e.Graphics.DrawString(shiny?"✦":"!",mark,dark,new RectangleF(20*scale,72*scale,38*scale,38*scale),format);

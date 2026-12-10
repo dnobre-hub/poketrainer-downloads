@@ -17,7 +17,7 @@ public sealed partial class ShellForm
     private async Task<JsonElement> CallMobileGameAsync(int accountId,string owner,string operation,bool buying=false)
     {
         if(!pokemonBrowsers.TryGetValue(accountId,out var browser)||browser.IsDisposed||browser.CoreWebView2==null||!readyAccounts.Contains(accountId)||browser.Source?.Scheme!="https"||browser.Source.Host is not("pokeidle.io" or "www.pokeidle.io")||MobileNick(accountId)!=owner)throw new InvalidOperationException("A conta não está pronta no PC.");
-        if(mobileActionAccount!=0)throw new InvalidOperationException("Aguarde a acao em andamento.");
+        if(mobileActionAccount!=0||desktopReloading||extensionWorking)throw new InvalidOperationException("Aguarde a acao em andamento.");
         bool wasGrid=await browser.CoreWebView2.ExecuteScriptAsync("document.documentElement.classList.contains('spk-hub-grid')")=="true";
         if(browser.IsDisposed)throw new InvalidOperationException("A conta foi fechada.");
         string requestId=MobileProtocol.Id();var completion=new TaskCompletionSource<JsonElement>(TaskCreationOptions.RunContinuationsAsynchronously);mobileServiceRequests.Add(requestId,(accountId,owner,completion));

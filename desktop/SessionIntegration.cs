@@ -11,7 +11,7 @@ public sealed partial class ShellForm
         using var source=typeof(ShellForm).Assembly.GetManifestResourceStream("SUPER_POKEIDLE.SessionReader.js")??throw new InvalidOperationException("Leitor de sessao ausente.");
         using var reader=new StreamReader(source);
         using var sales=typeof(ShellForm).Assembly.GetManifestResourceStream("SUPER_POKEIDLE.SalesReader.js")??throw new InvalidOperationException("Leitor de vendas ausente.");
-        using var salesReader=new StreamReader(sales);using var toasts=typeof(ShellForm).Assembly.GetManifestResourceStream("SUPER_POKEIDLE.GameToasts.js")??throw new InvalidOperationException("Avisos ausentes.");using var toastReader=new StreamReader(toasts);return reader.ReadToEnd()+"\n"+salesReader.ReadToEnd()+"\n"+toastReader.ReadToEnd();
+        using var salesReader=new StreamReader(sales);return reader.ReadToEnd()+"\n"+salesReader.ReadToEnd();
     });
     private async Task UpdateSessionSummaryAsync()
     {

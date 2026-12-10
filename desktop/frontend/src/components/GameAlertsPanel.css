@@ -1,7 +1,7 @@
 .gpm-alert-root { position: relative; flex: 0 0 auto; }
 .gpm-alert-trigger { position: relative; }
-.gpm-alert-count { min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: #e53935; color: #ffffff; font: 700 10px/1 Arial, sans-serif; }
-.gpm-alert-popover { position: fixed; left: 12px; top: 90px; z-index: 2147483000; width: min(420px, calc(100vw - 35px)); max-height: min(590px, calc(100vh - 110px)); display: flex; flex-direction: column; background: #221c17; color: #f4f4f5; border: 1px solid #554c45; border-radius: 14px; box-shadow: inset 0 0 0 1px #ffffff05; overflow: hidden; font: 13px Arial, sans-serif; text-transform: none; text-align: left; }
+.gpm-alert-count { min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: #e53935; color: #ffffff; font: 700 10px/1 'Montserrat', sans-serif; }
+.gpm-alert-popover { position: fixed; left: 12px; top: 90px; z-index: 2147483000; width: min(420px, calc(100vw - 35px)); max-height: min(590px, calc(100vh - 110px)); display: flex; flex-direction: column; background: #221c17; color: #f4f4f5; border: 1px solid #554c45; border-radius: 14px; box-shadow: inset 0 0 0 1px #ffffff05; overflow: hidden; font: 13px 'Montserrat', sans-serif; text-transform: none; text-align: left; }
 .gpm-alert-header { background: #302720; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px; border-bottom: 1px solid #4a423b; }
 .gpm-alert-header > div:first-child { display: flex; flex-direction: column; gap: 4px; }
 .gpm-alert-header strong { font-size: 14px; }
@@ -10,7 +10,7 @@
 .gpm-alert-actions button, .gpm-alert-footer button { background: #3a322b; color: #f2ede9; border: 1px solid #534b45; border-radius: 6px; cursor: pointer; padding: 7px; display: inline-flex; align-items: center; gap: 5px; }
 .gpm-alert-actions button:hover, .gpm-alert-footer button:hover { background: #4e443d; }
 .gpm-alert-list { min-height: 105px; overflow-y: auto; flex: 1; }
-.gpm-alert-row { width: 100%; display: flex; align-items: flex-start; gap: 10px; text-align: left; background: #2c241e; color: #f5f3f2; padding: 13px 12px; border: 0; border-bottom: 1px solid #433b35; cursor: pointer; font-family: Arial, sans-serif; }
+.gpm-alert-row { width: 100%; display: flex; align-items: flex-start; gap: 10px; text-align: left; background: #2c241e; color: #f5f3f2; padding: 13px 12px; border: 0; border-bottom: 1px solid #433b35; cursor: pointer; font-family: 'Montserrat', sans-serif; }
 .gpm-alert-row:hover { background: #3c3129; }
 .gpm-alert-row.read { opacity: .70; background: #221c17; }
 .gpm-alert-row .gpm-alert-kind { color: #db9864; padding-top: 2px; }

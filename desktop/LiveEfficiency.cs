@@ -13,7 +13,7 @@ public sealed partial class StreamBrowserTabsForm
     private readonly HashSet<string> sessionPaused=new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string,(int Points,long At)> sessionBalances=new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string,string> platformRules=new(StringComparer.OrdinalIgnoreCase);
-    private bool automaticChests=true,queryingSessions;
+    private bool automaticChests=true,queryingSessions,externalChestCollector;
     private int twitchLimit=2,kickLimit=2;
     private bool lowQuality=true;
     internal event Action<string,string,JsonElement>? RewardCatalogUpdated;
@@ -55,7 +55,7 @@ public sealed partial class StreamBrowserTabsForm
         string config=JsonSerializer.Serialize(new{channels=names,login=StreamingLogin(platform)});
         string rules=sessionPaused.Contains(platform)?"[]":platformRules.GetValueOrDefault(platform,"[]");
         using(var doc=JsonDocument.Parse(rules))rules=JsonSerializer.Serialize(doc.RootElement.EnumerateArray().Where(r=>r.TryGetProperty("channel",out var ch)&&ch.GetString()?.Equals(channel.Key.Split(':',2)[1],StringComparison.OrdinalIgnoreCase)==true).Take(24).Select(r=>r.Clone()).ToArray());
-        try{await channel.Browser.CoreWebView2.ExecuteScriptAsync("window.__ptStreams?.configure("+config+");window.__spkBonus?.configure("+(automaticChests&&!sessionPaused.Contains(platform)?"true":"false")+");window.__spkRewards?.configure(window.__ptStreams?.canRedeem?[]:"+rules+");void 0;");}
+        try{await channel.Browser.CoreWebView2.ExecuteScriptAsync("window.__ptStreams?.configure("+config+");window.__spkBonus?.configure("+(automaticChests&&!sessionPaused.Contains(platform)?"true":"false")+","+(externalChestCollector?"true":"false")+");window.__spkRewards?.configure(window.__ptStreams?.canRedeem?[]:"+rules+");void 0;");}
         catch(Exception e)when(e is InvalidOperationException or System.Runtime.InteropServices.COMException){}
     }
     private async Task QuerySessionBalancesAsync()

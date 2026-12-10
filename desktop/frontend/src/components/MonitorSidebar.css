@@ -107,15 +107,15 @@
 .gm-v2-status-warning strong{font-size:10px;color:#e5b692}
 .gm-v2-status-warning span{overflow-wrap:anywhere}
 .gm-v2-status-pending{flex:none;margin:4px 9px 5px;padding:5px 8px;border-radius:7px;background:var(--panel2);border:1px solid var(--line);font-size:10px;color:var(--muted)}
-.gm-kick-reward{font-family:Arial,sans-serif;font-size:9px;font-weight:800;padding:4px 5px;white-space:nowrap}
+.gm-kick-reward{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:800;padding:4px 5px;white-space:nowrap}
 .gm-monitor .gm-stream-row{gap:3px;min-width:0;overflow:hidden}
 .gm-monitor .gm-stream-name{min-width:28px;flex:1 1 40px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 
 
 .gm-monitor,.gm-monitor *{box-sizing:border-box}
-.monitor-sidebar.gm-monitor{width:100%;min-width:0;height:100%;color:var(--text,#f0ebe8);font-family:Arial,sans-serif;background:var(--panel,#251f1a);font-size:11px}
-.gm-monitor button{font-family:Arial,sans-serif;cursor:pointer}
+.monitor-sidebar.gm-monitor{width:100%;min-width:0;height:100%;color:var(--text,#f0ebe8);font-family:'Montserrat',sans-serif;background:var(--panel,#251f1a);font-size:11px}
+.gm-monitor button{font-family:'Montserrat',sans-serif;cursor:pointer}
 .gm-monitor p{margin-bottom:0}
 .gm-monitor .gm-list-scroll{min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#75675c transparent}
 .gm-monitor .gm-stream-row{min-width:0;align-items:center;flex-wrap:nowrap;gap:4px}
@@ -136,7 +136,7 @@
 .gm-monitor .gm-stream-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:5px;min-height:26px;padding:2px 0;overflow:hidden}
 .gm-monitor .gm-stream-name{font-weight:700;min-width:0;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .gm-monitor .gm-see{min-width:35px;max-width:38px;height:22px;padding:1px 4px;font-size:9px;border-radius:6px}
-.gm-monitor .gm-points-small{display:inline-flex;justify-content:center;align-items:center;min-width:31px;max-width:75px;height:20px;padding:0 5px;border:1px solid #437f31;background:#234a25;color:#a8fa81;border-radius:5px;font:800 9px Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.gm-monitor .gm-points-small{display:inline-flex;justify-content:center;align-items:center;min-width:31px;max-width:75px;height:20px;padding:0 5px;border:1px solid #437f31;background:#234a25;color:#a8fa81;border-radius:5px;font:800 9px 'Montserrat',sans-serif;white-space:nowrap;cursor:pointer}
 .gm-monitor .gm-points-small.is-empty{color:#93b28c;border-color:#435a42;background:#26352a}
 .gm-monitor .gm-points-small:hover{background:#315f32;border-color:#6dcb51}
 .gm-monitor .gm-stream-row .gm-game-watch,.gm-monitor .gm-stream-row .gm-game-eligible{display:none}
@@ -149,11 +149,11 @@
 .gm-monitor .gm-stream-row>.gm-see{grid-column:3}
 
 /* v2.1.2.1 */
-.gm-monitor .gm-stream-name {display:block;width:100%;border:0;background:transparent;padding:0;text-align:left;color:inherit;font:700 10px Arial,sans-serif;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gm-monitor .gm-stream-name {display:block;width:100%;border:0;background:transparent;padding:0;text-align:left;color:inherit;font:700 10px 'Montserrat',sans-serif;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .gm-monitor .gm-stream-name:hover {color:#dfa375}
-.gm-monitor .gm-points-small {font:800 10px Arial,sans-serif;min-width:32px;max-width:72px;height:18px;color:#b7ff9e;border-radius:5px;padding:0 5px;box-shadow:none}
+.gm-monitor .gm-points-small {font:800 10px 'Montserrat',sans-serif;min-width:32px;max-width:72px;height:18px;color:#b7ff9e;border-radius:5px;padding:0 5px;box-shadow:none}
 .gm-monitor .gm-points-small.is-empty {background:transparent;border-color:transparent;color:#7b947f;cursor:pointer}
-.gm-monitor .gm-kick-bonus-active {display:inline-flex;align-items:center;max-width:100%;margin-top:6px;padding:3px 6px;border-radius:5px;background:#1b3820;border:1px solid #337a40;color:#a0f7a7;font:800 9px Arial,sans-serif}
+.gm-monitor .gm-kick-bonus-active {display:inline-flex;align-items:center;max-width:100%;margin-top:6px;padding:3px 6px;border-radius:5px;background:#1b3820;border:1px solid #337a40;color:#a0f7a7;font:800 9px 'Montserrat',sans-serif}
 .gm-monitor .gm-stream-row {grid-template-columns:minmax(0,1fr) auto auto;column-gap:4px;min-height:25px}
 
 .gm-monitor .gm-points-small.points-twitch:not(.is-empty){background:#6935a4;border:1px solid #9651d5;color:#f4ddff}.gm-monitor .gm-points-small.points-kick:not(.is-empty){background:#244b20;border:1px solid #49863b;color:#b7ff9e}

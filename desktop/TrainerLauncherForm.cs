@@ -27,7 +27,8 @@ internal sealed class TrainerLauncherForm : Form
                 string ui = Path.Combine(AppContext.BaseDirectory, "ui");
                 if (!File.Exists(Path.Combine(ui, "index.html"))) throw new FileNotFoundException("Interface do aplicativo ausente.");
                 string profile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "G_Pokefarm", "UIProfile");
-                var environment = await CoreWebView2Environment.CreateAsync(userDataFolder: profile);
+                var environment = await CoreWebView2Environment.CreateAsync(userDataFolder: profile,
+                    options: new CoreWebView2EnvironmentOptions { AreBrowserExtensionsEnabled = true });
                 if (IsDisposed) return;
                 await browser.EnsureCoreWebView2Async(environment);
                 var core = browser.CoreWebView2;

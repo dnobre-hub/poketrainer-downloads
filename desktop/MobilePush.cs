@@ -24,9 +24,10 @@ public sealed partial class ShellForm
     }
     private void QueueMobilePush(string eventId,int accountId,string nick,string title,string kind,string? currency=null,long? amount=null,long? soldAt=null)
     {
+        if(!desktopPreferences.AllowsNotice(kind,title,currency))return;
         if(mobileState==null||!mobileState.Devices.Any(d=>d.Approved&&d.Confirmed&&d.Accounts.TryGetValue(accountId,out var owner)&&owner.Equals(nick,StringComparison.OrdinalIgnoreCase)))return;
         string id=MobileProtocol.Hash(mobileState.Room+":"+eventId);if(mobileState.PushQueue.Any(n=>n.Id==id))return;
-        mobileState.PushQueue.RemoveAll(n=>n.At<MobileNow-1800000);
+        mobileState.PushQueue.RemoveAll(n=>n.At<MobileNow-1800000||!desktopPreferences.AllowsNotice(n.Kind,n.Title,n.Currency));
         if(mobileState.PushQueue.Count>=128)mobileState.PushQueue.RemoveAt(0);
         mobileState.PushQueue.Add(new(){Id=id,AccountId=accountId,Nick=nick,Title=title[..Math.Min(180,title.Length)],Kind=kind,At=MobileNow,Currency=currency,Amount=amount,SoldAt=soldAt});mobileNextPoll=0;
         try{mobileState.Save();}catch(Exception ex)when(ex is IOException or System.Security.Cryptography.CryptographicException or UnauthorizedAccessException){}
@@ -35,7 +36,7 @@ public sealed partial class ShellForm
     private async Task FlushMobilePushAsync()
     {
         if(mobileState==null||mobileState.PushQueue.Count==0||closingApplication)return;
-        mobileState.PushQueue.RemoveAll(n=>n.At<MobileNow-1800000);
+        mobileState.PushQueue.RemoveAll(n=>n.At<MobileNow-1800000||!desktopPreferences.AllowsNotice(n.Kind,n.Title,n.Currency));
         foreach(var notice in mobileState.PushQueue.Take(8).ToArray())
         {
             var devices=mobileState.Devices.Where(d=>d.Approved&&d.Confirmed&&d.Accounts.TryGetValue(notice.AccountId,out var owner)&&owner.Equals(notice.Nick,StringComparison.OrdinalIgnoreCase)).ToArray();

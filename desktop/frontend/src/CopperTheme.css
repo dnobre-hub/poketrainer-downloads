@@ -5,7 +5,7 @@
 .launcher-carousel .launcher-feature h3{font-size:20px;margin:10px 0}.launcher-carousel .launcher-feature p{font-size:12px}
 .launcher-carousel-controls{display:flex;align-items:center;justify-content:space-between;margin-top:9px;gap:12px}
 .launcher-carousel-controls>div{display:flex;gap:8px}.launcher-carousel-controls>div button{height:7px;width:7px;border-radius:50%;border:0;background:#664b43;padding:0;cursor:pointer}.launcher-carousel-controls>div button.selected{width:24px;border-radius:6px;background:#efbd6a}
-.launcher-carousel-pause{border:0;background:transparent;font:10px 'Segoe UI',sans-serif;color:#bea6a0;cursor:pointer;padding:4px}
+.launcher-carousel-pause{border:0;background:transparent;font:10px 'Montserrat',sans-serif;color:#bea6a0;cursor:pointer;padding:4px}
 .trainer-launcher:has(.launcher-carousel) .trainer-hero{min-height:0!important;height:184px}
 .trainer-launcher:has(.launcher-carousel) .trainer-hero-copy{padding:15px 22px!important}
 .trainer-launcher:has(.launcher-carousel) h1{font-size:26px!important;margin:10px 0 8px!important}

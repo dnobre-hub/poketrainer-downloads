@@ -312,7 +312,7 @@ public sealed partial class ShellForm
     }
   }
   async function run(mode = 'automatic', previewKey = null) {
-    if (destroyed || active || document.readyState === 'loading') return;
+    if (destroyed || active || window.__ptReloading || document.readyState === 'loading') return;
     active = true;
     let market = null;
     let key = null;
@@ -493,6 +493,7 @@ public sealed partial class ShellForm
     finally{try{await closeMarketIfOwned(market)}finally{active=false}}
   }
   window.__gpokefarmAutoMarket = {
+    get busy() { return active; },
     version: VERSION,
     configure,
     scan: () => run('scan'),

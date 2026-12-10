@@ -92,7 +92,6 @@
       });
     }
     for(const [id,row]of rawSpecies)species.set(id,row);
-    try{window.__spkSniper?.species(species)}catch{}
   }
 
   // Observacao passiva: devolve exatamente a mesma resposta e nao altera os pedidos.
@@ -175,7 +174,6 @@
       boostValues.clear();
       alertEpoch=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);alertSequence=0;
       marketItemIds=Array.isArray(message.mercado?.catalogo)?new Set(message.mercado.catalogo.map(i=>i.id)):null;
-      try{window.__spkSniper?.catalog(message.mercado?.catalogo||[]);window.__spkSniper?.updateState(message.estado);window.__spkSniper?.mergeCatalog(message.mercado?.catalogo)}catch{}
       itemNames.clear();sessionItemIcons.clear();for(const item of [...(message.itensNossos||[]),...(message.mercado?.catalogo||[])].slice(0,10000))if(Number.isSafeInteger(item.id)){
         if(typeof(item.nome??item.name)==='string')itemNames.set(item.id,(item.nome??item.name).slice(0,100));
         if(typeof item.icon==='string'&&item.icon.length<200&&/^[\w/.-]+$/.test(item.icon)&&!item.icon.includes('..'))sessionItemIcons.set(item.id,item.icon.startsWith('/')?item.icon:'/assets/'+(item.icon.startsWith('site/')?item.icon:'site/assets/items/'+item.icon));
@@ -239,7 +237,6 @@
     if(!measurement||String(measurement.pokemonId)!==String(player.activeId)||measurement.huntSlug!==player.huntSlug||player.noCentro||player.boss?.arena||player.mistico||player.safari?.dentro)resetMeasurement();
     if(pendingTravel&&player.huntSlug===pendingTravel.slug&&!player.noCentro)finishTravel(true);
     sessionNotify('update',player,owned,hunts,itemNames,sessionItemIcons,serverOffset);
-    try{window.__spkSniper?.updateState(e)}catch{}
 
   }
   const WebSocketOriginal = window.WebSocket;
@@ -368,7 +365,6 @@
           hpFactory=gym.hpDeCombateGinasio;
           catalogueError=catalogueSeen.size===cataloguePaths.size?null:'Catálogo incompleto: aguardando arquivos públicos do jogo.';
           cataloguePrepared=true;
-          try{window.__spkSniper?.species(species,true)}catch{}
         } catch (failure) { catalogueError='Catálogo parcial: '+String(failure?.message||'não foi possível aplicar todas as bases e golpes atuais do jogo').slice(0,180); }
       }
       if([...readRequests].some(id=>id.startsWith('evo:'))){
@@ -492,5 +488,5 @@
       pokemon:typeof active?.nome==='string'?active.nome:null,pokemonLevel:Number.isFinite(active?.level)?active.level:null};
   }
   function readMarket(id,options){window.__spkMarket?.read(id,liveSocket,options);}
-  Object.defineProperty(window, '__spkHunt', { value: Object.freeze({ read, goToHunt, sessionProfile, readMarket, prepareSniper:()=>{if(!cataloguePrepared&&!reading)return read('sniper-catalog');} }), configurable: false });
+  Object.defineProperty(window, '__spkHunt', { value: Object.freeze({ read, goToHunt, sessionProfile, readMarket }), configurable: false });
 })();

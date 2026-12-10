@@ -10,7 +10,7 @@
   background: rgba(6,4,3, .76);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
-  font-family: Arial, sans-serif;
+  font-family: 'Montserrat', sans-serif;
   box-sizing: border-box;
 }
 .sp-settings-backdrop *, .sp-settings-backdrop *::before, .sp-settings-backdrop *::after { box-sizing: border-box; }
@@ -22,9 +22,11 @@
   --sp-muted: #beb1a7;
   background: var(--sp-bg);
   color: var(--sp-text);
-  width: min(100%, 520px);
+  width: min(100%, 820px);
   max-height: calc(100vh - 36px);
-  overflow-y: auto;
+  overflow: hidden;
+  display:flex;
+  flex-direction:column;
   border: 1px solid #60544a;
   border-radius: 17px;
   box-shadow: 0 24px 90px rgba(0,0,0,.65);
@@ -43,7 +45,7 @@
 .sp-settings-eyebrow { color: #dfa579; font-size: 11px; font-weight: 800; letter-spacing: .065em; }
 .sp-settings-heading h2 { font-size: 21px; margin: 4px 0 0; color: var(--sp-text); }
 .sp-settings-close { flex: none; background: #493d34; border: 1px solid #695b50; color: #f8f5f3; border-radius: 9px; width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer; }
-.sp-settings-content { padding: 16px 22px 20px; }
+.sp-settings-content { padding: 16px 22px 20px; overflow-y:auto; min-height:0; overscroll-behavior:contain; }
 .sp-settings-intro { color: var(--sp-muted); font-size: 13px; line-height: 1.55; margin: 0 0 16px; }
 .sp-settings-content h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: #e4b38d; margin: 19px 0 9px; }
 .sp-settings-option { display: flex; align-items: center; gap: 12px; padding: 12px 10px; margin: 7px 0; background: var(--sp-surface); border: 1px solid var(--sp-line); border-radius: 11px; cursor: pointer; }

@@ -1,5 +1,5 @@
 /* POKETRAINER V11 — Live Manager independente. Não altera a Home nem o Modo Grade. */
-.gplm { --lm-orange:#da9763; --lm-panel:#292929; --lm-card:#343434; --lm-stroke:#3e3e3e; --lm-text:#f5f5f6; --lm-muted:#9a9a9d; display:flex; flex-direction:column; width:100%; height:calc(100dvh - 112px); min-height:490px; padding:10px 9px 0; background:#242424; color:var(--lm-text); font-family:Arial,Helvetica,sans-serif; font-size:13px; box-sizing:border-box; overflow:hidden; }
+.gplm { --lm-orange:#da9763; --lm-panel:#292929; --lm-card:#343434; --lm-stroke:#3e3e3e; --lm-text:#f5f5f6; --lm-muted:#9a9a9d; display:flex; flex-direction:column; width:100%; height:calc(100dvh - 112px); min-height:490px; padding:10px 9px 0; background:#242424; color:var(--lm-text); font-family:'Montserrat',sans-serif; font-size:13px; box-sizing:border-box; overflow:hidden; }
 .gplm *, .gplm *::before, .gplm *::after { box-sizing:border-box; }
 .gplm button, .gplm input, .gplm select { font:inherit; }
 .gplm button { cursor:pointer; }
@@ -165,7 +165,7 @@
 
 /* V19 — CTA com tipografia forte e legibilidade em qualquer resolução. */
 .gplm-watch-button {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 12px;
   font-weight: 900;
   letter-spacing: .35px;

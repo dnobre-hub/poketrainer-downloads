@@ -6,9 +6,13 @@
   const safeName=v=>/^[a-z0-9_.-]{2,25}$/i.test(v||'')?v:null;
   const amount=v=>Number.isSafeInteger(v)&&v>=0&&v<=2147483647?v:null;
   const state={status:'waiting',pending:null,blockedUntil:0,lastAttempt:0,enabled:true};
-  let tried=new WeakSet(),candidate=null,lastButton=null,balance=null,balanceAt=0,lastReport='',sequence=0;
+  let tried=new WeakSet(),candidate=null,lastButton=null,balance=null,balanceAt=0,lastReport='',sequence=0,externalCollector=false;
   const retryCounts=new WeakMap();
   const post=m=>window.chrome?.webview?.postMessage(m);
+  function externalActive(){
+    if(!externalCollector)return false;
+    try{const settings=window.BetterTTV?.settings;return (Number(settings?.get('channelPoints'))&2)!==0||settings?.get('autoClaimBonusChannelPoints')===true;}catch{return false;}
+  }
   const visible=b=>b&&!b.disabled&&b.getAttribute('aria-disabled')!=='true'&&b.getClientRects().length&&getComputedStyle(b).display!=='none'&&getComputedStyle(b).visibility!=='hidden';
   function report(status){state.status=status;if(status!==lastReport){lastReport=status;post({type:'spk:bonus-health',state:status});}}
   function domBalance(freshOnly=false){
@@ -39,7 +43,7 @@
     if(state.pending)return null;
     const name=safeName(channel());if(!name)return null;
     const id=`${Date.now().toString(36)}-${++sequence}-${Math.random().toString(36).slice(2,9)}`;
-    state.pending={id,channel:name,mode,before:domBalance(),until:Date.now()+20000,requestSeen:false,clickSeen:mode==='manual'};state.lastAttempt=Date.now();tried.add(button);lastButton=button;candidate=null;
+    state.pending={id,channel:name,mode,before:domBalance(),until:Date.now()+20000,requestSeen:false,clickSeen:mode==='manual'};state.lastAttempt=Date.now();if(button)tried.add(button);lastButton=button;candidate=null;
     post({type:'spk:bonus-result',id,channel:name,mode,status:'attempt',before:state.pending.before,after:null,error:null,at:Date.now()});report(mode+'-attempt');return id;
   }
   function errorCode(value){const code=typeof value?.code==='string'?value.code:typeof value?.message==='string'?value.message:null;return code&&/^[a-z0-9 _.:-]{1,100}$/i.test(code)?code:'A Twitch recusou o resgate.';}
@@ -65,6 +69,7 @@
       const body=args[1]?.body;
       if(url.protocol==='https:'&&url.hostname==='gql.twitch.tv'&&typeof body==='string'&&body.length<150000){
         const request=JSON.parse(body),operations=(Array.isArray(request)?request:[request]).map(r=>r?.operationName);
+        if(operations.includes('ClaimCommunityPoints')&&!state.pending&&externalActive())begin(null,'automatic');
         if(operations.includes('ClaimCommunityPoints')&&state.pending){
           const expected=state.pending.id;state.pending.requestSeen=true;
           promise.then(async response=>{if(state.pending?.id!==expected)return;if(!response.ok){finish('error',`HTTP ${response.status}`,null);return;}
@@ -77,18 +82,28 @@
     return promise;
   };
   document.addEventListener('click',event=>{
-    const button=buttonFor(event.target?.closest?.(selector))||[...document.querySelectorAll(selector)].map(buttonFor).find(b=>b?.contains(event.target));if(!button||!event.isTrusted)return;
+    const button=buttonFor(event.target?.closest?.(selector))||[...document.querySelectorAll(selector)].map(buttonFor).find(b=>b?.contains(event.target));if(!button||(!event.isTrusted&&!externalActive()))return;
+    if(externalActive()&&!event.isTrusted&&!state.pending){begin(button,'automatic');if(state.pending)state.pending.clickSeen=true;return;}
     if(candidate===button&&state.pending?.mode==='automatic'){state.pending.clickSeen=true;return;}
     if(!state.pending)begin(button,'manual');
   },true);
-  const api={state,configure(enabled){const wasEnabled=state.enabled;state.enabled=enabled!==false;if(state.enabled&&!wasEnabled)setTimeout(tick,200);},getBalance:domBalance,setBalance(value){if(amount(value)!==null){balance=value;balanceAt=Date.now();}},
+  const api={state,configure(enabled,external=false){const wasEnabled=state.enabled;state.enabled=enabled!==false;externalCollector=external===true;if(state.enabled&&!wasEnabled)setTimeout(tick,200);},getBalance:domBalance,setBalance(value){if(amount(value)!==null){balance=value;balanceAt=Date.now();}},
+    refresh(){if(!state.pending){candidate=null;state.lastAttempt=0;tick();}},
+    activate(id){
+      // Use the official free-bonus button when a background renderer cannot hit-test it.
+      // A click alone never confirms credit; the claim response below remains required.
+      if(state.pending?.id!==id||state.pending.mode!=='automatic'||state.pending.clickSeen||state.pending.requestSeen||!state.enabled||externalActive()||!candidate||!visible(candidate))return false;
+      state.pending.clickSeen=true;candidate.click();return true;
+    },
     prepare(){
       const button=candidate;
-      if(!button||!visible(button)||state.pending||!state.enabled||Date.now()<state.blockedUntil||window.__spkRewards?.pending)return null;
-      const rect=button.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2;
-      if(!(rect.width>0&&rect.height>0&&x>=0&&y>=0&&x<innerWidth&&y<innerHeight)){report('interaction-unavailable');return null;}
-      const top=document.elementFromPoint(x,y);if(!top||!(top===button||button.contains(top))){report('interaction-unavailable');return null;}
-      const id=begin(button,'automatic');candidate=button;return id?{id,x,y,channel:state.pending.channel,kind:'chest',before:state.pending.before}:null;
+      if(!button||!visible(button)||state.pending||!state.enabled||externalActive()||Date.now()<state.blockedUntil||window.__spkRewards?.pending)return null;
+      let rect=button.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+      if(x<0||y<0||x>=innerWidth||y>=innerHeight){button.scrollIntoView?.({block:'nearest',inline:'nearest'});rect=button.getBoundingClientRect();x=rect.left+rect.width/2;y=rect.top+rect.height/2;}
+      const inViewport=rect.width>0&&rect.height>0&&x>=0&&y>=0&&x<innerWidth&&y<innerHeight;
+      const top=inViewport?document.elementFromPoint(x,y):null;
+      const domClick=!top||!(top===button||button.contains(top));
+      const id=begin(button,'automatic');candidate=button;return id?{id,x,y,domClick,channel:state.pending.channel,kind:'chest',before:state.pending.before}:null;
     },fail(id,message){if(state.pending?.id===id)finish('error',message||'A interação do navegador não pôde ser enviada.',null);},
   };
   Object.defineProperty(window,'__spkBonus',{value:api});
@@ -101,6 +116,7 @@
       if(now>state.pending.until)finish('unconfirmed','A Twitch não confirmou o crédito do baú.',null);
       return;
     }
+    if(externalActive()){report('external-collector');return;}
     if(now<state.blockedUntil)return;
     if(state.blockedUntil){state.blockedUntil=0;tried=new WeakSet();}
     const button=[...document.querySelectorAll(selector)].map(buttonFor).find(visible);
@@ -118,5 +134,12 @@
     setTimeout(()=>{if(candidate===button&&!state.pending){candidate=null;state.lastAttempt=Date.now();report('interaction-unavailable');}},8000);
   }
   setInterval(tick,15000);
+  let discoveryTimer=0;
+  const watch=()=>new MutationObserver(changes=>{
+    if(discoveryTimer||!state.enabled)return;
+    if(changes.some(change=>[...change.addedNodes].some(node=>node.nodeType===1&&(node.matches?.(selector)||node.querySelector?.(selector)))))
+      discoveryTimer=setTimeout(()=>{discoveryTimer=0;tick()},250);
+  }).observe(document.documentElement,{childList:true,subtree:true});
+  if(document.documentElement)watch();else document.addEventListener('DOMContentLoaded',watch,{once:true});
   setTimeout(tick,1500);
 })();

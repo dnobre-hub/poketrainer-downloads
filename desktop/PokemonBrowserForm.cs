@@ -81,7 +81,8 @@ public sealed class PokemonBrowserForm : Form
             Directory.CreateDirectory(userDataFolder);
 
             var environment = await CoreWebView2Environment.CreateAsync(
-                userDataFolder: userDataFolder);
+                userDataFolder: userDataFolder,
+                options: new CoreWebView2EnvironmentOptions { AreBrowserExtensionsEnabled = true });
             var options = environment.CreateCoreWebView2ControllerOptions();
             options.ProfileName = $"Pokemon_{accountId}";
             options.IsInPrivateModeEnabled = false;

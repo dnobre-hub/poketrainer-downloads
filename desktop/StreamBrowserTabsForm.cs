@@ -28,7 +28,7 @@ public sealed partial class StreamBrowserTabsForm : Form
         public bool ManualAccess { get; set; }
         public string Health { get; set; }="Aguardando player";
         public DateTime OpenedUtc { get; }=DateTime.UtcNow;
-        public bool OutputMuted { get; set; }
+        public bool OutputMuted { get; set; } = true;
     }
 
     [DllImport("dwmapi.dll", PreserveSig = true)]
@@ -74,8 +74,21 @@ public sealed partial class StreamBrowserTabsForm : Form
     private readonly ContextMenuStrip tabMenu;
     private readonly ToolStripMenuItem muteMenuItem;
     private readonly Button muteOutputButton;
+    private readonly Button chatVisibilityButton;
+    private bool chatsHidden;
+    public event Action<bool>? ChatVisibilityRequested;
+    internal async Task SetChatsHiddenAsync(bool hidden)
+    {
+        chatsHidden=hidden;
+        chatVisibilityButton.Text=hidden?"Mostrar chats":"Ocultar chats";
+        chatVisibilityButton.AccessibleName=hidden?"Mostrar chats de todas as lives":"Ocultar chats de todas as lives";
+        foreach(var channel in openChannels.Values.ToArray())
+            if(!channel.Browser.IsDisposed&&channel.Browser.CoreWebView2 is {} core)
+                try{await core.ExecuteScriptAsync("window.__ptLiveChat?.configure("+(hidden?"true":"false")+");void 0;");}
+                catch(Exception e)when(e is InvalidOperationException or System.Runtime.InteropServices.COMException){}
+    }
     public event Action<bool>? OutputMuteRequested;
-    private bool audioMuted = false;
+    private bool audioMuted = true;
     private bool recoveryEnabled=true;
     private readonly StreamRecoveryPolicy recoveryPolicy=new();
     private readonly System.Windows.Forms.Timer playbackTimer=new(){Interval=5000};
@@ -83,7 +96,7 @@ public sealed partial class StreamBrowserTabsForm : Form
     private Task<CoreWebView2Environment>? environmentTask;
     private readonly SemaphoreSlim browserInitialization = new(1, 1);
     private string? sidebarSignature;
-    private sealed record SidebarRow(Panel Panel,Button Select,Label Status,Button Mute,Button Close);
+    private sealed record SidebarRow(Panel Panel,Button Select,Label Status,Button Mute,Button Close,Label Health);
     private readonly Dictionary<string,SidebarRow> sidebarRows=new(StringComparer.OrdinalIgnoreCase);
     private readonly ToolTip sidebarTips=new();
     private sealed class BufferedSidebarPanel:FlowLayoutPanel
@@ -91,6 +104,15 @@ public sealed partial class StreamBrowserTabsForm : Form
 
     private readonly Icon liveIconOn=WindowBrand.Live(true),liveIconOff=WindowBrand.Live(false);
     private bool liveIconPhase;
+    internal bool KeepRunningOnClose;
+    internal event Action? HiddenInBackground;
+    internal void StartInBackground()
+    {
+        _=Handle;
+        pointsTimer.Start();loginTimer.Start();playbackTimer.Start();
+    }
+    internal void ShowLiveWindow()=>RestoreWindow();
+    internal void ClosePermanently(){KeepRunningOnClose=false;Close();}
     internal void SetAccountName(string? nick){Text=$"LIVE | {nick ?? "Conta"} | Conta {accountId} | POKETRAINER v{WindowBrand.VersionLabel}";}
 
     public StreamBrowserTabsForm(int accountId)
@@ -106,18 +128,23 @@ public sealed partial class StreamBrowserTabsForm : Form
         ForeColor = Color.White;
         KeyPreview = true;
         KeyDown += HandleShortcuts;
+        FormClosing+=(_,e)=>{
+            if(e.CloseReason!=CloseReason.UserClosing||!KeepRunningOnClose)return;
+            e.Cancel=true;Hide();HiddenInBackground?.Invoke();
+        };
 
-        tabs = new TabControl
+        tabs = new LivePages
         {
             Dock = DockStyle.Fill,
             SizeMode = TabSizeMode.Fixed,
             ItemSize = new Size(155, 31),
             DrawMode = TabDrawMode.OwnerDrawFixed,
             ShowToolTips = true,
-            Font = new Font("Segoe UI", 9f, FontStyle.Bold),
+            Font = TrainerTypography.Create(9f, FontStyle.Bold),
             BackColor = Color.Black,
         };
         tabs.DrawItem += DrawTab;
+        tabs.SizeChanged+=(_,_)=>UpdateLiveViewports();
         tabs.SelectedIndexChanged += async (_, _) =>
         {
             RefreshLiveSidebar();
@@ -134,7 +161,7 @@ public sealed partial class StreamBrowserTabsForm : Form
         liveSidebar = new Panel
         {
             Dock = DockStyle.Left,
-            Width = 196,
+            Width = 260,
             BackColor = Color.FromArgb(21, 18, 15),
             Padding = new Padding(0),
         };
@@ -151,7 +178,7 @@ public sealed partial class StreamBrowserTabsForm : Form
         var sidebarTitle = new Label
         {
             Text = "LIVES ABERTAS",
-            Font = new Font("Segoe UI", 9f, FontStyle.Bold),
+            Font = TrainerTypography.Create(9f, FontStyle.Bold),
             ForeColor = Color.FromArgb(238, 238, 238),
             AutoSize = true,
             Location = new Point(11, 9)
@@ -159,7 +186,7 @@ public sealed partial class StreamBrowserTabsForm : Form
         sidebarTotal = new Label
         {
             Text = "0 canais",
-            Font = new Font("Segoe UI", 8f),
+            Font = TrainerTypography.Create(8f),
             ForeColor = Color.FromArgb(170, 160, 153),
             AutoSize = true,
             Location = new Point(11, 30)
@@ -192,7 +219,7 @@ public sealed partial class StreamBrowserTabsForm : Form
         var brand = new Label
         {
             Text = "POKETRAINER",
-            Font = new Font("Segoe UI", 11f, FontStyle.Bold),
+            Font = TrainerTypography.Create(11f, FontStyle.Bold),
             ForeColor = Color.FromArgb(221, 158, 109),
             AutoSize = true,
             Location = new Point(16, 17)
@@ -202,7 +229,7 @@ public sealed partial class StreamBrowserTabsForm : Form
         var accountTag = new Label
         {
             Text = $"CONTA {accountId}  ·  LIVE MANAGER",
-            Font = new Font("Segoe UI", 8.5f, FontStyle.Bold),
+            Font = TrainerTypography.Create(8.5f, FontStyle.Bold),
             ForeColor = Color.FromArgb(207, 198, 191),
             AutoSize = true,
             Location = new Point(153, 21)
@@ -216,7 +243,7 @@ public sealed partial class StreamBrowserTabsForm : Form
             AutoSize = true,
             ForeColor = Color.FromArgb(169, 233, 181),
             BackColor = Color.FromArgb(25, 21, 18),
-            Font = new Font("Segoe UI", 8.5f, FontStyle.Bold),
+            Font = TrainerTypography.Create(8.5f, FontStyle.Bold),
             Location = new Point(382, 20),
             Cursor = Cursors.Hand,
         };
@@ -273,6 +300,30 @@ public sealed partial class StreamBrowserTabsForm : Form
         muteOutputButton.AccessibleName="Silenciar saída de todas as lives sem mutar os players";
         muteOutputButton.Click+=(_,_)=>ToggleAudio();
         actions.Controls.Add(muteOutputButton);
+        chatVisibilityButton=CreateAction("Ocultar chats",133);
+        chatVisibilityButton.AccessibleName="Ocultar chats de todas as lives";
+        sidebarTips.SetToolTip(chatVisibilityButton,"Mostrar ou ocultar os chats da Twitch e Kick em todas as contas. As lives continuam abertas.");
+        chatVisibilityButton.Click+=(_,_)=>{if(ChatVisibilityRequested is {} requested)requested(!chatsHidden);else _=SetChatsHiddenAsync(!chatsHidden);};
+
+        // Separate containers make the browser start below the toolbar at every DPI.
+        // The old top panel was drawn over the TabControl and cropped Twitch's navigation.
+        header.Controls.Clear();header.Height=87;
+        var headingFlow=new FlowLayoutPanel{Dock=DockStyle.Top,Height=37,WrapContents=false,BackColor=header.BackColor,Padding=new Padding(12,0,0,0)};
+        brand.Margin=new Padding(0,8,10,0);accountTag.Margin=new Padding(0,12,0,0);
+        headingFlow.Controls.Add(brand);headingFlow.Controls.Add(accountTag);
+        var controlFlow=new FlowLayoutPanel{Dock=DockStyle.Fill,WrapContents=false,BackColor=header.BackColor,Padding=new Padding(10,5,0,0)};
+        autoCheck.Margin=new Padding(0,7,8,0);
+        controlFlow.Controls.Add(autoCheck);controlFlow.Controls.Add(chatVisibilityButton);
+        controlFlow.Controls.Add(muteOutputButton);controlFlow.Controls.Add(reloadSelected);controlFlow.Controls.Add(closeTab);
+        header.Controls.Add(controlFlow);header.Controls.Add(headingFlow);header.Controls.Add(accent);
+        actions.Dispose();
+        var content=new Panel{Dock=DockStyle.Fill,Margin=Padding.Empty,Padding=Padding.Empty};
+        content.Controls.Add(tabs);content.Controls.Add(header);
+        var layout=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=2,RowCount=1,Margin=Padding.Empty,Padding=Padding.Empty};
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,260));layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent,100));
+        liveSidebar.Dock=DockStyle.Fill;liveSidebar.Margin=Padding.Empty;
+        layout.Controls.Add(liveSidebar,0,0);layout.Controls.Add(content,1,0);Controls.Add(layout);
 
         tabMenu = new ContextMenuStrip { BackColor = Color.FromArgb(12, 12, 12), ForeColor = Color.White };
         muteMenuItem = new ToolStripMenuItem("Silenciar todas as lives (Ctrl+M)");
@@ -284,15 +335,27 @@ public sealed partial class StreamBrowserTabsForm : Form
         tabMenu.Items.Add("Fechar guia", null, (_, _) => CloseSelectedTab());
         tabs.ContextMenuStrip = tabMenu;
         RefreshLiveSidebar();
+        SetOutputMuted(true);
     }
 
     // Reflect ONLY real open native WebView2 tabs. Twitch first, then Kick.
+    private void UpdateLiveViewports()
+    {
+        if(tabs.IsDisposed)return;
+        var viewport=tabs.DisplayRectangle;
+        foreach(var channel in openChannels.Values.ToArray()){
+            if(channel.Page.IsDisposed||channel.Browser.IsDisposed)continue;
+            if(channel.Page.Bounds!=viewport)channel.Page.Bounds=viewport;
+            channel.Page.PerformLayout();
+        }
+    }
     private void RefreshLiveSidebar()
     {
         if (IsDisposed || liveSidebarList.IsDisposed) return;
         var selectedKey = tabs.SelectedTab?.Tag as string;
         sidebarTotal.Text = $"{openChannels.Count} {(openChannels.Count == 1 ? "canal" : "canais")}";
-        int usableWidth = Math.Max(140, liveSidebarList.ClientSize.Width - 22);
+        int usableWidth = Math.Max(140, liveSidebarList.ClientSize.Width - liveSidebarList.Padding.Horizontal - 4 -
+            (liveSidebarList.VerticalScroll.Visible?0:SystemInformation.VerticalScrollBarWidth));
         string signature = usableWidth + "|" + string.Join("|",
             openChannels.Keys.OrderBy(c=>c,StringComparer.OrdinalIgnoreCase));
         if (signature == sidebarSignature){UpdateSidebarRows();return;}
@@ -330,15 +393,15 @@ public sealed partial class StreamBrowserTabsForm : Form
                     Color rowBack = selected ? Color.FromArgb(57, 42, 30) : Color.FromArgb(37, 32, 28);
                     var row = new Panel
                     {
-                        Width = usableWidth, Height = 46, BackColor = rowBack,
+                        Width = usableWidth, Height = 65, BackColor = rowBack,
                         Margin = new Padding(1, 2, 0, 2)
                     };
                     // A confirmed status is indicated only when the API reported it.
                     var dot = new Label
                     {
                         Text = lastOnline.TryGetValue(channel.Key, out var online) ? (online ? "●" : "○") : "·",
-                        Width = 14, Height = 42,
-                        Location = new Point(4, 2),
+                        Width = 14, Height = 24,
+                        Location = new Point(4, 3),
                         ForeColor = lastOnline.TryGetValue(channel.Key, out online)
                             ? (online ? Color.FromArgb(79, 223, 129) : Color.FromArgb(220, 156, 107))
                             : Color.FromArgb(148, 140, 133),
@@ -347,9 +410,9 @@ public sealed partial class StreamBrowserTabsForm : Form
                     row.Controls.Add(dot);
                     var switchTo = new Button
                     {
-                        Text = channel.Key.Split(':', 2)[1]+"\n"+channel.Health,
+                        Text = channel.Key.Split(':', 2)[1],
                         Location = new Point(19, 2),
-                        Width = Math.Max(48, usableWidth - 94), Height = 42,
+                        Width = Math.Max(90, usableWidth - 48), Height = 26,
                         AutoEllipsis=true,
                         FlatStyle = FlatStyle.Flat,
                         ForeColor = selected ? Color.FromArgb(226, 173, 133) : Color.FromArgb(235, 235, 235),
@@ -366,7 +429,11 @@ public sealed partial class StreamBrowserTabsForm : Form
                         if (!IsDisposed && !channel.Page.IsDisposed) tabs.SelectedTab = channel.Page;
                     };
                     row.Controls.Add(switchTo);
-                    var mute=new Button{Text="Mute",Width=43,Height=25,Location=new Point(usableWidth-71,10),
+                    int muteWidth=Math.Max(72,TextRenderer.MeasureText("Mudo",tabs.Font).Width+16);
+                    var health=new Label{Text=channel.Health,Location=new Point(22,32),Width=usableWidth-muteWidth-30,Height=25,AutoEllipsis=true,
+                        Font=TrainerTypography.Create(7.5f),ForeColor=Color.FromArgb(177,163,150),TextAlign=ContentAlignment.MiddleLeft,BackColor=rowBack};
+                    row.Controls.Add(health);
+                    var mute=new Button{Text="Mudo",Width=muteWidth,Height=25,Location=new Point(usableWidth-muteWidth-4,33),
                         FlatStyle=FlatStyle.Flat,BackColor=rowBack,ForeColor=Color.FromArgb(229, 181, 145),
                         Font=tabs.Font,Cursor=Cursors.Hand,TabStop=false};
                     mute.FlatAppearance.BorderColor=Color.FromArgb(109, 76, 51);
@@ -391,7 +458,7 @@ public sealed partial class StreamBrowserTabsForm : Form
                         RemoveTab(channel);
                     };
                     row.Controls.Add(remove);
-                    sidebarRows[channel.Key]=new SidebarRow(row,switchTo,dot,mute,remove);
+                    sidebarRows[channel.Key]=new SidebarRow(row,switchTo,dot,mute,remove,health);
                     liveSidebarList.Controls.Add(row);
                 }
                 if (channels.Length == 0)
@@ -422,18 +489,20 @@ public sealed partial class StreamBrowserTabsForm : Form
             Color foreground=active?Color.FromArgb(226, 173, 133):Color.FromArgb(235,235,235);
             if(row.Select.ForeColor!=foreground)row.Select.ForeColor=foreground;
             string name=channel.Key.Split(':',2)[1];
-            string label=name+"\n"+channel.Health.Split(" · ",2)[0];
+            string label=name;
             if(row.Select.Text!=label)row.Select.Text=label;
+            row.Health.Text=channel.Health.Split(" · ",2)[0];row.Health.BackColor=background;
             string dot=lastOnline.TryGetValue(pair.Key,out var online)?online?"●":"○":"·";
             if(row.Status.Text!=dot)row.Status.Text=dot;
             Color statusColor=dot=="●"?Color.FromArgb(79,223,129):dot=="○"?Color.FromArgb(220, 156, 107):Color.FromArgb(148, 140, 133);
             if(row.Status.ForeColor!=statusColor)row.Status.ForeColor=statusColor;
-            string mute=channel.OutputMuted?"Som":"Mute";
+            string mute=channel.OutputMuted?"Som":"Mudo";
             if(row.Mute.Text!=mute)row.Mute.Text=mute;
             string action=(channel.OutputMuted?"Ativar saída de áudio de ":"Silenciar saída de ")+name;
             row.Mute.AccessibleName=action;
             if(sidebarTips.GetToolTip(row.Mute)!=action)sidebarTips.SetToolTip(row.Mute,action);
-            if(sidebarTips.GetToolTip(row.Select)!=channel.Health)sidebarTips.SetToolTip(row.Select,channel.Health);
+            string channelTip=name+" · "+channel.Health;
+            if(sidebarTips.GetToolTip(row.Select)!=channelTip)sidebarTips.SetToolTip(row.Select,channelTip);
         }
     }
 
@@ -475,7 +544,7 @@ public sealed partial class StreamBrowserTabsForm : Form
             FlatStyle = FlatStyle.Flat,
             BackColor = Color.FromArgb(21, 21, 21),
             ForeColor = Color.FromArgb(240, 240, 240),
-            Font = new Font("Segoe UI", 8.5f, FontStyle.Bold),
+            Font = TrainerTypography.Create(8.5f, FontStyle.Bold),
             Cursor = Cursors.Hand,
             TabStop = true,
         };
@@ -522,8 +591,28 @@ public sealed partial class StreamBrowserTabsForm : Form
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "G_Pokefarm", "StreamBrowserProfiles", $"Account_{accountId}");
         Directory.CreateDirectory(folder);
-        environmentTask = CoreWebView2Environment.CreateAsync(userDataFolder: folder);
+        environmentTask = CoreWebView2Environment.CreateAsync(userDataFolder: folder,options:new(){AreBrowserExtensionsEnabled=true});
         return environmentTask;
+    }
+
+    internal Func<CoreWebView2Profile,Task>? PrepareProfileExtensions;
+    internal async Task WithProfileAsync(Func<CoreWebView2Profile,Task> action)
+    {
+        var existing=openChannels.Values.FirstOrDefault(c=>!c.Browser.IsDisposed&&c.Browser.CoreWebView2!=null);
+        if(existing!=null){await action(existing.Browser.CoreWebView2!.Profile);return;}
+        using var view=new WebView2{Bounds=new Rectangle(-5000,0,20,20)};
+        Controls.Add(view);await view.EnsureCoreWebView2Async(await GetEnvironmentAsync());
+        await action(view.CoreWebView2.Profile);
+    }
+    internal async Task RefreshLiveExtensionsAsync()
+    {
+        await WithProfileAsync(async profile=>{
+            if(PrepareProfileExtensions!=null)await PrepareProfileExtensions(profile);
+            externalChestCollector=(await profile.GetBrowserExtensionsAsync()).Any(e=>e.Id=="ajopnjidmegmdimjlfnijceegpefgped"&&e.IsEnabled);
+        });
+        foreach(var channel in openChannels.Values.ToArray()){
+            if(channel.Browser.CoreWebView2!=null&&!channel.Browser.IsDisposed)channel.Browser.CoreWebView2.Reload();
+        }
     }
 
     public async Task OpenChannelAsync(string platform, string name, bool focus = true, bool autoOpened = false, bool manualAccess = false)
@@ -558,6 +647,7 @@ public sealed partial class StreamBrowserTabsForm : Form
         openChannels.Add(key, channel);
         bool wasEmpty = tabs.TabCount == 0;
         tabs.TabPages.Add(page);
+        UpdateLiveViewports();
         if (focus) { tabs.SelectedTab = page; RestoreWindow(); }
         else if (wasEmpty) tabs.SelectedTab = page;
         RefreshLiveSidebar();
@@ -573,13 +663,16 @@ public sealed partial class StreamBrowserTabsForm : Form
             if (IsDisposed || browser.IsDisposed) return;
             await browser.EnsureCoreWebView2Async(env);
             if (IsDisposed || browser.IsDisposed || browser.CoreWebView2 == null) return;
+            if(PrepareProfileExtensions!=null)await PrepareProfileExtensions(browser.CoreWebView2.Profile);
+            externalChestCollector=(await browser.CoreWebView2.Profile.GetBrowserExtensionsAsync()).Any(e=>e.Id=="ajopnjidmegmdimjlfnijceegpefgped"&&e.IsEnabled);
             browser.CoreWebView2.Settings.IsStatusBarEnabled = false;
             browser.CoreWebView2.IsMuted = channel.OutputMuted;
             browser.ZoomFactor = 0.90;
+            await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(LiveChatPresentation.Script+"\nwindow.__ptLiveChat?.configure("+(chatsHidden?"true":"false")+");");
             await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(StreamPlaybackAgent.Script);
             await InstallEfficiencyAsync(channel);
             if(platform=="Twitch"){
-                await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(TwitchBonusAgent.Script);
+                await browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(TwitchBonusAgent.Script+"\nwindow.__spkBonus?.configure("+(automaticChests?"true":"false")+","+(externalChestCollector?"true":"false")+");");
             }
             browser.CoreWebView2.WebMessageReceived+=(_,e)=>ReceivePlaybackHealth(channel,e);
             browser.CoreWebView2.ProcessFailed+=(_,_)=>RecoverStream(channel);
@@ -597,6 +690,7 @@ public sealed partial class StreamBrowserTabsForm : Form
             {
                 if (!args.IsSuccess || IsDisposed) return;
                 await ConfigurePlaybackAsync(channel);
+                try{await browser.CoreWebView2.ExecuteScriptAsync("window.__ptLiveChat?.configure("+(chatsHidden?"true":"false")+");void 0;");}catch(Exception ex)when(ex is InvalidOperationException or COMException){}
                 await ConfigureEfficiencyPageAsync(channel);
                 await QuerySessionBalancesAsync();
                 OpenChannelsChanged?.Invoke();
@@ -686,9 +780,9 @@ public sealed partial class StreamBrowserTabsForm : Form
             {
                 if(!channel.Key.StartsWith("Twitch:",StringComparison.Ordinal))return;
                 string? bonus=m.TryGetProperty("state",out var bonusState)&&bonusState.ValueKind==JsonValueKind.String?bonusState.GetString():null;
-                if(bonus is "waiting" or "disabled" or "interaction-unavailable"){
+                if(bonus is "waiting" or "disabled" or "interaction-unavailable" or "external-collector"){
                     knownLogins.TryGetValue("Twitch",out var login);long now=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-                    string detail=bonus=="disabled"?"Coletor de baús desativado nas preferências.":bonus=="waiting"?"Coletor ativo; aguardando um baú disponível na página.":"Baú localizado, mas o controle não pôde receber interação. Confira a página da live.";
+                    string detail=bonus=="external-collector"?"BetterTTV ativo neste perfil. Ative Auto-claim Bonus Channel Points nas configurações da extensão.":bonus=="disabled"?"Coletor de baús desativado nas preferências.":bonus=="waiting"?"Coletor ativo; aguardando um baú disponível na página.":"Baú localizado, mas o controle não pôde receber interação. Confira a página da live.";
                     BonusLogUpdated?.Invoke(login,new TwitchBonusLogEntry(Guid.NewGuid().ToString("N"),accountId,null,login,channel.Key.Split(':',2)[1],"automatic","info",now,now,null,null,detail,"monitor"));
                 }
                 channel.Page.ToolTipText=channel.Key+" · "+(bonus switch{
@@ -1011,7 +1105,7 @@ public sealed partial class StreamBrowserTabsForm : Form
         return { platform, username: name };
     }
   }
-  return { platform, pending: true };
+  return { platform, pending: true, signedIn: platform==='Twitch'&&get(document,triggers.join(',')).length>0 };
 })()
 """;
 
@@ -1049,15 +1143,20 @@ public sealed partial class StreamBrowserTabsForm : Form
                             // Another tab may be logged in or still loading; never clear a verified nick here.
                             continue;
                         }
-                        if (!r.TryGetProperty("username", out var nickEl) ||
-                            nickEl.ValueKind != System.Text.Json.JsonValueKind.String) continue;
-                        var nick = nickEl.GetString();
+                        string? nick=r.TryGetProperty("username",out var nickEl)&&nickEl.ValueKind==System.Text.Json.JsonValueKind.String?nickEl.GetString():null;
+                        if(nick==null&&platform=="Twitch")
+                            nick=await ReadTwitchProfileLoginAsync(channel.Browser.CoreWebView2,r.TryGetProperty("signedIn",out var signedIn)&&signedIn.ValueKind==JsonValueKind.True);
                         if (nick == null || !Regex.IsMatch(nick, "^[A-Za-z0-9_.-]{2,25}$")) continue;
                         if (!knownLogins.TryGetValue(platform, out var old) ||
                             !old.Equals(nick, StringComparison.OrdinalIgnoreCase))
                         {
                             knownLogins[platform] = nick;
                             StreamingLoginUpdated?.Invoke(platform, nick);
+                            foreach(var live in openChannels.Values.Where(c=>c.Key.StartsWith(platform+":",StringComparison.OrdinalIgnoreCase)).ToArray()){
+                                await ConfigureEfficiencyPageAsync(live);
+                                if(platform=="Twitch"&&live.Browser.CoreWebView2!=null&&!live.Browser.IsDisposed)
+                                    await live.Browser.CoreWebView2.ExecuteScriptAsync("window.__spkBonus?.refresh();void 0;");
+                            }
                         }
                         break; // Identified the account itself; do not scan other channel headers.
                     }
@@ -1068,6 +1167,17 @@ public sealed partial class StreamBrowserTabsForm : Form
             }
         }
         finally { checkingLogin = false; }
+    }
+
+    internal static async Task<string?> ReadTwitchProfileLoginAsync(CoreWebView2 core,bool signedIn)
+    {
+        if(!signedIn||!Uri.TryCreate(core.Source,UriKind.Absolute,out var source)||source.Scheme!="https"||source.Host is not ("www.twitch.tv" or "twitch.tv"))return null;
+        // Only the non-secret login label is read. Session/auth cookie values never
+        // leave the WebView profile, and a visible signed-in account control is required.
+        var cookies=await core.CookieManager.GetCookiesAsync("https://www.twitch.tv");
+        var label=cookies.FirstOrDefault(cookie=>cookie.Name=="login"&&cookie.Domain.TrimStart('.').ToLowerInvariant() is "twitch.tv" or "www.twitch.tv");
+        string? login=label?.Value;
+        return login!=null&&Regex.IsMatch(login,"^[A-Za-z0-9_]{2,25}$")?login:null;
     }
 
     private const string KickPointsScript = """
@@ -1212,6 +1322,21 @@ public sealed partial class StreamBrowserTabsForm : Form
         {
             ToggleAudio();
             e.Handled = true;
+        }
+    }
+
+    // Channels are selected in the sidebar; the native tab strip only duplicated it.
+    private sealed class LivePages : TabControl
+    {
+        public override Rectangle DisplayRectangle => ClientRectangle;
+        protected override void WndProc(ref Message message)
+        {
+            const int AdjustTabPageRectangle = 0x1328;
+            if (message.Msg == AdjustTabPageRectangle && !DesignMode) {
+                message.Result = (IntPtr)1;
+                return;
+            }
+            base.WndProc(ref message);
         }
     }
 }

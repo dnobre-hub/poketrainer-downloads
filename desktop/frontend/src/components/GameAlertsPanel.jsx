@@ -47,6 +47,11 @@ export default function GameAlertsPanel() {
   })
   const [prefs, setPrefs] = useState(savedPrefs)
   const prefsRef = useRef(prefs)
+  useEffect(()=>{
+    const receive=e=>{const n=e.detail;if(!n)return;setPrefs(previous=>({...previous,windows:true,item:n['rare-drops']!==false,'shiny-seen':n['shiny-seen']!==false,'shiny-captured':n['shiny-captured']!==false}))}
+    window.addEventListener('poketrainer:notification-settings',receive)
+    return()=>window.removeEventListener('poketrainer:notification-settings',receive)
+  },[])
   const recentRef = useRef(new Map(alerts.map(a=>[`${a.accountId}:${a.eventId||a.id}`,a.timestamp||0])))
   const rootRef = useRef(null)
   const popoverRef = useRef(null)
@@ -75,9 +80,12 @@ export default function GameAlertsPanel() {
         } }))
         return
       }
+      if(data?.type==='gpokefarm:desktop-settings'&&data.requestId&&!data.error&&data.values?.desktopNotifications){
+        const n=data.values.desktopNotifications
+        setPrefs(previous=>({...previous,windows:true,item:n['rare-drops']!==false,'shiny-seen':n['shiny-seen']!==false,'shiny-captured':n['shiny-captured']!==false}));return
+      }
       if (data?.type !== 'gpokefarm:game-alert' || !validAlert(data)) return
       if(data.eventType==='item'&&!isSpecialDrop(data.item,data.itemId))return
-      if (!prefsRef.current[data.eventType]) return
       const now = Date.now()
       const eventId=typeof data.eventId==='string'&&data.eventId.length<=300?data.eventId:null
       const occurrence=eventId||`${data.eventType}:${data.title}:${Number.isFinite(data.observedAt)?data.observedAt:crypto.randomUUID()}`
@@ -104,7 +112,7 @@ export default function GameAlertsPanel() {
         read: Boolean(popoverRef.current)
       }
       setAlerts(previous => [alert, ...previous].slice(0, MAX_HISTORY))
-      if (prefsRef.current.windows) {
+      if (prefsRef.current.windows && prefsRef.current[data.eventType]) {
         bridge.postMessage({ type: 'gpokefarm:show-game-alert', accountId: alert.accountId,
           title: alert.title, alertId: alert.id, item: alert.item, itemId:alert.itemId,quantity: alert.quantity,trainerNick:alert.trainerNick,eventType:alert.eventType,pokemon:alert.pokemon,icon:alert.icon })
       }
@@ -214,7 +222,7 @@ export default function GameAlertsPanel() {
                 <button type="button" onClick={() => window.chrome?.webview?.postMessage({type:'gpokefarm:scan-session-stats',accountId:Number(id)})}>Atualizar</button>
               </div>)}
           </div>
-          <label><input type="checkbox" checked={prefs.item} onChange={() => toggle('item')}/> <span><b>Drops especiais</b><small>Fragmentos, Boss Tokens e Osso de Sacrifício. Pedras evolutivas comuns continuam sem avisos.</small></span></label>
+          <label><input type="checkbox" checked={prefs.item} onChange={() => toggle('item')}/> <span><b>Drops raros</b><small>Fragmentos, Boss Tokens e Osso de Sacrifício. Pedras evolutivas comuns continuam sem avisos.</small></span></label>
           <label><input type="checkbox" checked={prefs['shiny-seen']} onChange={() => toggle('shiny-seen')}/> <span><b>Shiny avistado</b><small>Avistamentos confirmados na tentativa de captura das suas contas abertas.</small></span></label>
           <label><input type="checkbox" checked={prefs['shiny-captured']} onChange={() => toggle('shiny-captured')}/> <span><b>Shiny capturado</b><small>Receba um aviso depois que a captura de um shiny for concluída.</small></span></label>
           <label><input type="checkbox" checked={prefs.windows} onChange={() => toggle('windows')}/> <span><b>Notificação do Windows</b><small>Avisos também das contas que estão em segundo plano, com som baixo.</small></span></label>

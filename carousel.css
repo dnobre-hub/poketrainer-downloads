@@ -11,3 +11,8 @@
 @media(max-width:600px){.gallery-carousel .gallery-track>figure{grid-template-columns:1fr;gap:18px;padding:12px;align-content:start}.gallery-carousel .shot-frame{height:255px}.gallery-carousel figcaption{padding:0 8px 15px}.gallery-carousel figcaption h3{font-size:26px;margin:10px 0}.gallery-carousel figcaption p{font-size:12px;max-width:100%}.gallery-carousel figcaption:after{margin-top:17px}.panel-number{font-size:7px}.gallery-controls{gap:10px;flex-wrap:wrap;padding-top:16px}.gallery-hint{display:none}.gallery-navigation{gap:11px}.gallery-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.gallery-tabs button{font-size:9px;padding:10px 10px 13px}.gallery-tabs button>span{margin-bottom:3px}.panel-pause{font-size:9px;padding:8px 10px}}
 @media(max-width:360px){.gallery-carousel .shot-frame{height:215px}.gallery-carousel figcaption h3{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.gallery-carousel .gallery-track,.gallery-tabs button,.feature-icon,.gallery-navigation button,.header nav a:after,.primary:after{transition:none}.gallery-carousel .is-current figcaption,.hero-copy,.field-label,.camp-art .camp-ball,.route-divider img{animation:none}}
+
+/* Eight current public panels; keep every label readable. */
+.trainer-gallery .gallery-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.download-files{display:flex;gap:16px;flex-wrap:wrap;font-size:12px}.download-files a{color:#f5d27f;text-underline-offset:4px}
+@media(max-width:600px){.trainer-gallery .gallery-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -3,7 +3,7 @@ using Microsoft.Web.WebView2.WinForms;
 namespace G_Pokefarm;
 public sealed partial class ShellForm
 {
-    private bool liveOutputMuted;
+    private bool liveOutputMuted=true;
     private void SetAllLiveOutputMuted(bool muted)
     {
         if(closingApplication||IsDisposed)return;

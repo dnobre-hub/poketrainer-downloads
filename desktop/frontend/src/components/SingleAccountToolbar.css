@@ -4,7 +4,7 @@
 .single-account-identity{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
 .single-account-identity strong{min-width:0;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
 .single-account-identity small{color:var(--muted,#c5a892);font-size:9px;white-space:nowrap}
-.single-account-controls button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:24px;padding:3px 7px;border:1px solid var(--tool-border,#896041);border-radius:5px;background:var(--tool-bg,#3d2b1d);color:var(--tool-text,#f4e0d0);font:650 9px 'Segoe UI',sans-serif;cursor:pointer;white-space:nowrap}
+.single-account-controls button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:24px;padding:3px 7px;border:1px solid var(--tool-border,#896041);border-radius:5px;background:var(--tool-bg,#3d2b1d);color:var(--tool-text,#f4e0d0);font:650 9px 'Montserrat',sans-serif;cursor:pointer;white-space:nowrap}
 .single-account-controls button[aria-pressed=true]{background:var(--tool-active,#785439);border-color:var(--tool-highlight,#e1aa80);color:white}
 .single-account-controls button:hover:enabled{filter:brightness(1.2)}.single-account-controls button:disabled{opacity:.45;cursor:default}
 .ultra-tool{--tool-border:#7351a1;--tool-bg:#2a1e3d;--tool-text:#e1c6ff;--tool-active:#6b3ca2;--tool-highlight:#c091ff}
@@ -22,7 +22,7 @@
 .single-account-controls button small{font-size:8px;opacity:.8}.single-account-controls button:focus-visible{outline:2px solid #edcdb4;outline-offset:2px}
 .single-account-saved{display:flex;color:#8bd8c3}.single-account-saved .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .single-account-note{font-size:9px;line-height:1.45;color:var(--muted,#c5a892);padding:0 8px 5px;margin:0;overflow-wrap:anywhere}
-.single-vote-notice{display:flex;gap:10px;align-items:center;padding:4px 8px;background:#302817;color:#ffe0a0;font-size:9px;border-top:1px solid #76603355}.single-vote-notice button{margin-left:auto;min-height:24px;padding:3px 7px;border:1px solid #a47c39;border-radius:4px;background:#57401b;color:#ffedca;font:600 9px 'Segoe UI',sans-serif;cursor:pointer}.single-vote-notice button:disabled{opacity:.45;cursor:default}.single-vote-notice button:focus-visible{outline:2px solid #ffe4ab;outline-offset:2px}.single-vote-status{font-size:9px;color:var(--muted,#c5a892);margin:0;padding:0 8px 5px;line-height:1.5}
+.single-vote-notice{display:flex;gap:10px;align-items:center;padding:4px 8px;background:#302817;color:#ffe0a0;font-size:9px;border-top:1px solid #76603355}.single-vote-notice button{margin-left:auto;min-height:24px;padding:3px 7px;border:1px solid #a47c39;border-radius:4px;background:#57401b;color:#ffedca;font:600 9px 'Montserrat',sans-serif;cursor:pointer}.single-vote-notice button:disabled{opacity:.45;cursor:default}.single-vote-notice button:focus-visible{outline:2px solid #ffe4ab;outline-offset:2px}.single-vote-status{font-size:9px;color:var(--muted,#c5a892);margin:0;padding:0 8px 5px;line-height:1.5}
 .single-account-surface{flex:1;min-width:0;min-height:0;position:relative;overflow:hidden}
 .single-account-surface>.game-placeholder{height:100%;min-height:0}
 .game-viewport:not(:has(>.single-account-toolbar))>.single-account-surface{height:100%}

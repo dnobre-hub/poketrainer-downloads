@@ -68,7 +68,7 @@ public partial class Form1 : Form
         Size = new Size(1510, 900);
         MinimumSize = new Size(1090, 670);
         StartPosition = FormStartPosition.CenterScreen;
-        Font = new Font("Segoe UI", 10);
+        Font = TrainerTypography.Create(10);
         Controls.Clear();
         BuildLayout();
         AddAccount();
@@ -102,7 +102,7 @@ public partial class Form1 : Form
 
     private Label TextLabel(string value, int size = 10, bool bold = false, Color? color = null)
         => new() { Text = value, AutoSize = true, ForeColor = color ?? ForegroundColor,
-            Font = new Font("Segoe UI", size, bold ? FontStyle.Bold : FontStyle.Regular), BackColor = Color.Transparent };
+            Font = TrainerTypography.Create(size, bold ? FontStyle.Bold : FontStyle.Regular), BackColor = Color.Transparent };
 
     private Button Btn(string value, int width = 110)
     {
@@ -110,7 +110,7 @@ public partial class Form1 : Form
         {
             Text = value, Width = width, Height = 36, FlatStyle = FlatStyle.Flat,
             BackColor = SurfaceColor, ForeColor = ForegroundColor,
-            Font = new Font("Segoe UI", 9, FontStyle.Regular), Cursor = Cursors.Hand,
+            Font = TrainerTypography.Create(9, FontStyle.Regular), Cursor = Cursors.Hand,
             Margin = new Padding(3), UseVisualStyleBackColor = false
         }, 17);
         button.FlatAppearance.BorderSize = 0;
@@ -246,7 +246,7 @@ public partial class Form1 : Form
             FlatStyle = FlatStyle.Flat,
             BackColor = SurfaceColor,
             ForeColor = ForegroundColor,
-            Font = new Font("Segoe UI", 9)
+            Font = TrainerTypography.Create(9)
         };
         filterCombo.Items.AddRange(new object[] { "Todas", "Conta 1", "Conta 2", "Conta 3", "Conta 4" });
         filterCombo.SelectedIndex = 0;
@@ -287,7 +287,7 @@ public partial class Form1 : Form
             FlatStyle = FlatStyle.Flat,
             BackColor = Color.Transparent,
             ForeColor = ForegroundColor,
-            Font = new Font("Segoe UI", 8, FontStyle.Bold),
+            Font = TrainerTypography.Create(8, FontStyle.Bold),
             Cursor = Cursors.Hand,
             Margin = Padding.Empty,
             Padding = Padding.Empty,

@@ -55,7 +55,7 @@
 .hunt-tour-highlight{outline:2px solid #efbd6a!important;outline-offset:-3px}
 #hunt-dropdown .hunt-tour{right:auto;bottom:auto;margin:0;box-sizing:border-box;overflow:auto;animation:none;transform:none;z-index:8;scrollbar-gutter:stable}
 .hunt-tour[data-placement=right]{border-left:4px solid #efbd6a}.hunt-tour[data-placement=left]{border-right:4px solid #efbd6a}.hunt-tour[data-placement=top]{border-bottom:4px solid #efbd6a}.hunt-tour[data-placement=bottom]{border-top:4px solid #efbd6a}
-.hunt-help-trigger{border:1px solid #a77d4c;background:#39251c;color:#ffe1ab;border-radius:8px;padding:9px 12px;font:650 12px 'Segoe UI',sans-serif;white-space:nowrap;cursor:pointer}
+.hunt-help-trigger{border:1px solid #a77d4c;background:#39251c;color:#ffe1ab;border-radius:8px;padding:9px 12px;font:650 12px 'Montserrat',sans-serif;white-space:nowrap;cursor:pointer}
 .hunt-help-trigger:hover{background:#604026}.hunt-help-trigger:focus-visible{outline:2px solid #efbd6a;outline-offset:3px}
 #hunt-dropdown .hunt-v2 .hunt-row-title{gap:15px;align-items:center}
 #hunt-dropdown .hunt-v2 .hunt-row-title img{width:104px;height:104px;min-width:104px;object-fit:contain;image-rendering:pixelated}

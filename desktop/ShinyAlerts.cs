@@ -13,6 +13,7 @@ public sealed partial class ShellForm
     private readonly Dictionary<string,bool> nativeAlertPrefs=new(){["windows"]=true,["item"]=true,["shiny-seen"]=true,["shiny-captured"]=true};
     private void ShowMinimizedOwnedAlert(int accountId,string eventId,string eventType,string title,string? icon,string? nick)
     {
+        if(!desktopPreferences.AllowsDesktopNotice(eventType))return;
         if((object)this is not Form form||form.WindowState!=FormWindowState.Minimized||!nativeAlertPrefs.GetValueOrDefault("windows")||!nativeAlertPrefs.GetValueOrDefault(eventType))return;
         string alertId=$"{accountId}:{eventId}";
         gameAlertToastHost??=new GameAlertToastHost();gameAlertToastHost.Show(form,accountId,title,()=>interfaceWebView.CoreWebView2?.PostWebMessageAsJson(JsonSerializer.Serialize(new{type="gpokefarm:dismiss-game-alert",alertId})),nick,alertId,eventType,icon);
